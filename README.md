@@ -20,6 +20,7 @@ evidence needed to examine its evolution.
 [Native resistance study protocol](docs/ENGAGEMENT_ANALYSE_NATIVE_R2_20261210.md) ·
 [Current status — C01 construction gates](docs/ETAT_RECHERCHE_C01.md) ·
 [Conditional classical FO argument](docs/ARGUMENT_FO_CONDITIONNEL_R1.md) ·
+[EasyCrypt FO replay and typed adapter](research/reproducibility/c01_fo/README.md) ·
 [Verification and test record](docs/TESTS_AND_EVIDENCE.md) ·
 [Historical M15 research archive](docs/ETAT_RECHERCHE_M15.md) ·
 [Frozen M15 Windows replay lot](research/reproducibility/m15/implementation/README.md) ·
@@ -39,10 +40,14 @@ implicit-rejection shape as the running engine. A separately checked game
 bridge covers the local prechallenge queries when the challenge derivation
 is ideal. The R1 PKE argument, bounded ideal-model correctness lemma and
 small Rust/reference correspondence check have been replayed and internally
-counter-read. The published proof has **not** been machine-instantiated for
-R1; full reduction resources, native hardness premises and transfer to the
-fixed derivation remain open. **Concrete C01 remains open, and R1 is
-experimental.** The detailed findings are in the
+counter-read. The generic proof has now been replayed from pinned sources,
+and a typed adapter for R1 object sizes has passed a separate EasyCrypt
+import check. An explicit 32-byte message enumeration and the required
+cardinality condition also have machine-checked lemmas. Its PKE and hash
+operations remain abstract: this is not a proof of the executed R1
+algorithms. Full reduction resources, native
+hardness premises and transfer to the fixed derivation remain open.
+**Concrete C01 remains open, and R1 is experimental.** The detailed findings are in the
 [C01 research status](docs/ETAT_RECHERCHE_C01.md) and the
 [conditional FO note](docs/ARGUMENT_FO_CONDITIONNEL_R1.md).
 

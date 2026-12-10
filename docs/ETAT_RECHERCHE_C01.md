@@ -23,6 +23,16 @@ The M16 note below is historical.
 
 ## FO resource and fixed-primitive follow-up — 10 December
 
+A pinned, fresh-environment EasyCrypt replay now checks the generic FO
+theorem and an R1-sized typed adapter, including an independent import of
+the resulting lemma. The explicit message enumeration and the theorem's
+cardinality premise are proved for the stated illustrative caps. The PKE
+operations, fixed hashes and rejection are
+still uninterpreted in that adapter; it proves no equivalence to the Rust
+engine or numerical R1 security bound. A separate resource audit gives
+deterministic table contracts for the reductions while leaving the full
+program budgets open. **Concrete C01 remains open.**
+
 A further source-pinned audit defines a **mathematical bounded-sampler
 comparison**, separate from the Rust engine. In the ideal matrix-role
 model, its termination event has an exact probability bound; transfer to
@@ -57,7 +67,8 @@ Episode V*](https://eprint.iacr.org/2024/843) has been checked against the
 R1 construction and current Rust source. Its abstract challenge,
 postchallenge decapsulation, public-key binding, reencryption and implicit-rejection shape
 match R1 at the level examined. The theorem is machine-checked for its own
-specification; **it has not been instantiated or machine-checked for R1**.
+specification. The later typed adapter above checks only the R1 object
+sizes and imports the abstract theorem; it does not formalize R1 algorithms.
 The comparison preserves the paper's advantage convention and the total
 oracle-query budget. An independent internal counter-reading checked the
 corrected conditional calculation.

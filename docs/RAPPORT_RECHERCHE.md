@@ -1,5 +1,16 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — rejeu machine de la voie FO.** Le théorème FO
+générique a été rejoué depuis ses sources épinglées ; un adaptateur
+EasyCrypt des tailles R1 passe également, y compris un import depuis un
+fichier indépendant. Une énumération explicite des messages de 32 octets
+et la condition cardinale du théorème sont aussi vérifiées pour les
+plafonds étudiés. Un second environnement a reproduit ce résultat.
+Les opérations PKE et les fonctions fixées sont encore abstraites dans
+l'adaptateur ; ce n'est pas une preuve du moteur Rust. Un audit distinct
+borne des opérations de tables de la réduction, sans coût physique complet.
+Le moteur reste inchangé et **C01 concret reste ouvert**.
+
 **10 décembre 2026 — totalisation conditionnelle et résistance native.**
 Une capsule privée relie, sous hypothèse chiffrée distincte, le R1 à une
 PKE mathématique de comparaison dont l'échantillonnage est borné. Le

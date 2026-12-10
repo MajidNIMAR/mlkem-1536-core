@@ -1,5 +1,16 @@
 # Journal de recherche — KEM 1536
 
+## 10 décembre 2026 — rejeu EasyCrypt et comptabilité FO
+
+Le théorème FO générique et un adaptateur de types et tailles R1 ont été
+rejoués dans un environnement épinglé, puis importés et contre-lus dans
+un second environnement. L'énumération explicite des messages et la
+condition cardinale requise passent également. Le résultat machine porte sur la structure
+abstraite du KEM ; il n'établit pas les algorithmes PKE R1 ni les fonctions
+SHA3/SHAKE fixées. Un audit séparé donne des plafonds pour des structures
+de données de la réduction, mais ne borne pas ses coûts complets.
+Les sources du moteur sont inchangées. **C01 concret reste ouvert.**
+
 ## 10 décembre 2026 — totalisation mathématique et jeux natifs exacts
 
 Une PKE de comparaison bornée, distincte du moteur Rust, rend explicite

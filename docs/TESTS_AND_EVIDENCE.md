@@ -5,6 +5,21 @@ The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
 
+A pinned [EasyCrypt replay](../research/reproducibility/c01_fo/README.md)
+passed 566 generic FO obligations, 45 finite-message obligations, 62
+cardinality obligations, 21 bound obligations, 37 explicit-enumeration
+obligations, 133 obligations in an R1-size adapter, and a 27-obligation
+separate import audit. A fresh public-package replay confirmed the result without cached
+proof objects. An independent V3 replay passed on its first attempt in a
+separate fresh tree. An earlier V2 review saw one first-pass failure in the
+upstream generic proof, then a successful retry with unchanged inputs;
+its original log was overwritten by the private replay script, so the
+public script now refuses to overwrite an existing replay log.
+The engine algorithms and fixed functions remain abstract in this proof;
+its symbolic theorem does not assign a concrete R1 security level. Two
+resource-accounting readers and their independent review also pass, with
+full reduction time and peak memory still open.
+
 The bounded mathematical sampler comparison and the exact seeded-matrix
 game audit each pass a pinned-source reader and an integrity check.
 Independent internal readings checked their stated arithmetic and scope.
