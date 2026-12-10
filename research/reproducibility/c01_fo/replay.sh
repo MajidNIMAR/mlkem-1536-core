@@ -20,6 +20,10 @@ for name in R1_Finite_Bytes32 R1_Enum_Card R1_Enum_Bound R1_Enum_Explicit R1_FO_
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
+for name in FO_Bounded_Prefix FO_Bounded_Explicit Audit_FO_Bounded_Explicit R1_Enum_Index Audit_R1_Enum_Index R1_ByteCodec R1_RingCodec R1_VectorCodec R1_Quantize R1_PolyCompression R1_MessageCodec R1_PKE_Codec_Semantics R1_FO_Codec_Adapter Audit_R1_Codec_FO R1_Two_Stage_Trace Audit_R1_Two_Stage_Trace R1_FO_Prephase_Envelope R1_FO_Prephase_Budget; do
+  cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
 if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unverified .eco cache present' >&2; exit 1
 fi
@@ -48,6 +52,26 @@ if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
 fi
 echo 'PASS explicit enumeration FO clone and cardinality premise'
 
+for name in FO_Bounded_Prefix FO_Bounded_Explicit Audit_FO_Bounded_Explicit R1_Enum_Index Audit_R1_Enum_Index; do
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$workdir/$name-enum.log" 2>&1 || {
+    tail -n 25 "$workdir/$name-enum.log" >&2
+    exit 1
+  }
+  if grep -q '\[critical\]' "$workdir/$name-enum.log"; then
+    echo "critical diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+grep -q '^lemma bounded_explicit_prefix' "$workdir/Audit_FO_Bounded_Explicit-enum.log"
+for name in nth_allpairs_block nth_alltuples_digit_step index_run_correct nth_explicit32_index_run nth_explicit32_prefix index_run_size; do
+  grep -Eq "^lemma ${name}([[:space:]]|:)" "$workdir/Audit_R1_Enum_Index-enum.log" || { echo "missing lemma: $name" >&2; exit 1; }
+done
+if grep -q '^axiom ' "$workdir/Audit_R1_Enum_Index-enum.log"; then
+  echo 'unexpected axiom in index audit' >&2; exit 1
+fi
+python3 "$here/prefix_control.py" > "$workdir/prefix-control.log"
+echo 'PASS bounded explicit prefix and direct indexed generation'
+
 for name in R1_Ring R1_PKE_Algebra R1_PKE_Semantics R1_FO_Semantic_Adapter Audit_R1_PKE_FO; do
   sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$workdir/$name-pke.log" 2>&1 || {
     tail -n 25 "$workdir/$name-pke.log" >&2
@@ -73,6 +97,25 @@ if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
 fi
 echo 'PASS conditional R1 PKE algebra and FO import audit'
 
+for name in R1_ByteCodec R1_RingCodec R1_VectorCodec R1_Quantize R1_PolyCompression R1_MessageCodec R1_PKE_Codec_Semantics R1_FO_Codec_Adapter Audit_R1_Codec_FO; do
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$workdir/$name-codec.log" 2>&1 || {
+    tail -n 25 "$workdir/$name-codec.log" >&2
+    exit 1
+  }
+  if grep -q '\[critical\]' "$workdir/$name-codec.log"; then
+    echo "critical diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+codec_audit="$workdir/Audit_R1_Codec_FO-codec.log"
+for name in encode13_decode13_coefficients decode_poly_encode_poly decode_vector_encode_vector residual5_bound residual5_attained coefficient_residual5_bound recover_message_message_poly bit_decision_with_exact_rounding fo_cardinal_premise conclusion_fo_mlkem; do
+  grep -q "^lemma $name:" "$codec_audit" || { echo "missing lemma: $name" >&2; exit 1; }
+done
+if grep -q '^axiom ' "$codec_audit"; then
+  echo 'unexpected axiom in codec audit' >&2; exit 1
+fi
+echo 'PASS defined R1 codecs and conditional FO import'
+
 for name in R1_PreChallenge_Hit Audit_R1_PreChallenge_Hit; do
   sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$workdir/$name.log" 2>&1 || {
     tail -n 25 "$workdir/$name.log" >&2
@@ -94,3 +137,25 @@ if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unexpected .eco cache after prechallenge replay' >&2; exit 1
 fi
 echo 'PASS conditional prechallenge hit and FO import audit'
+
+for name in R1_Two_Stage_Trace Audit_R1_Two_Stage_Trace R1_FO_Prephase_Envelope R1_FO_Prephase_Budget; do
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$workdir/$name-two-stage.log" 2>&1 || {
+    tail -n 25 "$workdir/$name-two-stage.log" >&2
+    exit 1
+  }
+  if grep -q '\[critical\]' "$workdir/$name-two-stage.log"; then
+    echo "critical diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+two_stage_audit="$workdir/Audit_R1_Two_Stage_Trace-two-stage.log"
+for name in independent_two_world_statement independent_reverse_statement two_world_advantage_with_correction two_world_advantage_with_correction_reverse; do
+  grep -q "^lemma $name:" "$two_stage_audit" || { echo "missing lemma: $name" >&2; exit 1; }
+done
+if grep -q '^axiom ' "$two_stage_audit"; then
+  echo 'unexpected axiom in two-stage audit' >&2; exit 1
+fi
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after replay' >&2; exit 1
+fi
+echo 'PASS abstract two-stage trace gap and typed envelope with conditional budget; concrete C01 remains open'

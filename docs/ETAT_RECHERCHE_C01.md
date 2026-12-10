@@ -23,23 +23,33 @@ The M16 note below is historical.
 
 ## FO resource and fixed-primitive follow-up — 10 December
 
-A pinned, fresh-environment EasyCrypt replay now checks the generic FO
-theorem and an R1-sized typed adapter, including an independent import of
-the resulting lemma. The explicit message enumeration and the theorem's
-cardinality premise are proved for the stated illustrative caps. A second
-adapter defines the exact R1 ring and rank-six PKE algebra and proves the
-decryption-error identity. Seeded sampling, codecs, fixed hashes and rejection
-are still uninterpreted interfaces; it proves no equivalence to the Rust
-engine or numerical R1 security bound. A separate resource audit gives
-deterministic table contracts for the reductions while leaving the full
-program budgets open. **Concrete C01 remains open.**
+A pinned, fresh-environment EasyCrypt replay checks the generic FO theorem
+and R1-sized typed adapters, including independent imports of the resulting
+lemmas. The explicit message enumeration and the theorem's cardinality
+premise are proved for the stated illustrative caps. Further modules prove a
+bounded first-free prefix and give a 32-step indexer equal to the exact
+enumeration for every valid index. The rank-six quotient-ring PKE algebra,
+decryption-error identity and 13/5/1-bit codecs are defined and checked in
+the formal model; the centered 5-bit compression residual has exact radius
+120. Seeded sampling, fixed hashes and rejection remain declared interfaces.
+No equivalence to the Rust engine or numerical R1 security bound follows.
+A separate resource audit gives deterministic table contracts for the
+reductions while leaving the full program budgets open.
+**Concrete C01 remains open.**
 
-A separate EasyCrypt lemma now bounds a prechallenge ciphertext encounter
-for a fixed prior list and challenge function chosen before a fresh uniform
-32-byte message. Its right-hand side retains the actual PKE decryption-error
-probability plus `q_pre/2^256`. An independent import and fresh replay pass.
-This does not machine-check the complete two-phase CCA game coupling or
-quantify the R1 correction term. **Concrete C01 remains open.**
+A separate EasyCrypt lemma bounds a prechallenge ciphertext encounter for a
+fixed prior list and challenge function chosen before a fresh uniform
+32-byte message. A further replayed trace model permits adaptive G and
+Decaps calls in both phases and proves both directions of the gap between
+ordinary and blocked prechallenge responses for the future challenge
+ciphertext. Both games retain the other prechallenge Decaps calls. The gap
+retains a symbolic joint PKE
+correction term and `q_pre/2^256`; an independent replay and counter-reading
+pass. The model's setup distribution, oracle semantics and operators have
+not been identified with the published FO source game or the executed R1.
+An envelope is typed in the FO interface; direct G-query budget and
+termination contracts compose, but full resources and game equivalence
+remain unproved. **Concrete C01 remains open.**
 
 A further source-pinned audit defines a **mathematical bounded-sampler
 comparison**, separate from the Rust engine. In the ideal matrix-role

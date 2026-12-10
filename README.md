@@ -20,7 +20,7 @@ evidence needed to examine its evolution.
 [Native resistance study protocol](docs/ENGAGEMENT_ANALYSE_NATIVE_R2_20261210.md) ·
 [Current status — C01 construction gates](docs/ETAT_RECHERCHE_C01.md) ·
 [Conditional classical FO argument](docs/ARGUMENT_FO_CONDITIONNEL_R1.md) ·
-[EasyCrypt FO replay and typed adapter](research/reproducibility/c01_fo/README.md) ·
+[EasyCrypt FO and R1 replay](research/reproducibility/c01_fo/README.md) ·
 [Verification and test record](docs/TESTS_AND_EVIDENCE.md) ·
 [Historical M15 research archive](docs/ETAT_RECHERCHE_M15.md) ·
 [Frozen M15 Windows replay lot](research/reproducibility/m15/implementation/README.md) ·
@@ -33,24 +33,19 @@ evidence needed to examine its evolution.
 
 ## Project checkpoint — 10 December 2026
 
-A newly examined [machine-checked FO security proof](https://eprint.iacr.org/2024/843)
-provides a promising **conditional classical** route for R1. Its generic
-construction has the same high-level key binding, reencryption and
-implicit-rejection shape as the running engine. A separately checked game
-bridge covers the local prechallenge queries when the challenge derivation
-is ideal. The R1 PKE argument, bounded ideal-model correctness lemma and
-small Rust/reference correspondence check have been replayed and internally
-counter-read. The generic proof has now been replayed from pinned sources,
-and a typed adapter for R1 object sizes has passed a separate EasyCrypt
-import check. An explicit 32-byte message enumeration and the required
-cardinality condition also have machine-checked lemmas. A second adapter
-defines the R1 ring and rank-six PKE algebra and checks the decryption-error
-identity. A separate machine-checked lemma bounds a prechallenge ciphertext
-encounter by the PKE correction term and the size of the prior query list;
-the complete two-phase CCA coupling remains a separate argument. Seeded
-sampling, codecs and fixed hash operations remain abstract:
-this is not a proof of the executed R1 algorithms. Full reduction resources, native
-hardness premises and transfer to the fixed derivation remain open.
+A [machine-checked FO security proof](https://eprint.iacr.org/2024/843)
+provides a **conditional classical** route for R1. The public, source-pinned
+replay imports its generic theorem into R1-sized adapters and proves the
+message-space cardinality premise. Further checked modules define the
+rank-six quotient-ring PKE algebra, its 13/5/1-bit codecs and the exact
+coefficient compression residual. They prove a bounded first-free message
+prefix and a 32-step indexer for the proof's explicit enumeration. A separate
+trace model bounds the difference between two abstract CCA games that give
+an ordinary or a blocked Decaps response for the future challenge ciphertext
+during the prechallenge phase, retaining a symbolic correction term.
+The correspondence of that model to the source FO game, the seeded sampler,
+fixed SHA3/SHAKE operations and the executed Rust program remains unproved.
+Full reduction resources and native hardness advantages also remain open.
 **Concrete C01 remains open, and R1 is experimental.** The detailed findings are in the
 [C01 research status](docs/ETAT_RECHERCHE_C01.md) and the
 [conditional FO note](docs/ARGUMENT_FO_CONDITIONNEL_R1.md).
@@ -76,7 +71,7 @@ They have not gone back to M15:
 | Track | Last numbered work | Meaning today |
 |---|---|---|
 | Delivered Rust engine | M10 | Working R1 KeyGen, Encaps, Decaps and rejection; experimental, not production-qualified |
-| Public reproducibility | M15 | Historical arithmetic/NTT replay lot pinned to its original source commit; this is why CI still shows M15 |
+| Public reproducibility | M15 numbered; FO unnumbered | Historical arithmetic/NTT replay pinned to its original source commit, plus a separate current EasyCrypt FO replay job |
 | Engine qualification | M23 | Latest numbered, scoped PC/AArch64 qualification work; detailed later records are local |
 | C01 security research | M28 | Latest numbered, scoped C01 work; subsequent Blocks 1–4 and the 20–21 November studies are unnumbered |
 
@@ -573,8 +568,9 @@ Selected local validation passed **18 jobs and 217 targeted tests for M17**,
 and **nine jobs and 42 targeted tests for the C01 work**, with no skipped
 tests in either selection. These are distinct internal research validations,
 not new public CI suites. Detailed instruments, acquisitions and reviews
-remain private. The public reproducible research lot remains the M15
-arithmetic/NTT subset described below.
+remain private. At that historical checkpoint, the public reproducible
+research lot was the M15 arithmetic/NTT subset described below; the later
+unnumbered FO replay is linked near the top of this README.
 
 M10 remains the delivered Rust engine. These studies preserve its sources,
 parameters, wire formats and canonical binary. The final profile freeze is

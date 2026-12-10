@@ -24,17 +24,33 @@ A second EasyCrypt adapter defines the R1 ring and PKE algebra. Its five
 modules and independent import audit replayed in a fresh tree after a
 source-level proof-tactic correction: 31, 53, 97, 125, and 18 obligations
 respectively. This proves an algebraic decryption-error identity and a
-compression-residual identity, while seeded sampling, codecs and Rust
-equivalence remain open. The dedicated Ubuntu FO replay CI job first passed
+compression-residual identity. A subsequent codec extension defines and
+checks the 13/5/1-bit encodings, coefficient compression and message
+recovery; seeded sampling, fixed functions and Rust equivalence remain open.
+The dedicated Ubuntu FO replay CI job first passed
 with the typed adapter on [commit `b665d62`](https://github.com/MajidNIMAR/mlkem-1536-core/actions/runs/48506435362)
 and then passed with both adapters on [commit `dab85ef`](https://github.com/MajidNIMAR/mlkem-1536-core/actions/runs/48509929235).
 
 The separate prechallenge encounter lemma passed 95/95 EasyCrypt obligations
 and a 24/24 independent import audit in a pinned fresh tree. A second reader
 replayed it on the first attempt, with no `.eco` proof cache. The result
-retains an unquantified R1 decryption-error term and does not formalize the
-complete two-phase CCA coupling. The public FO package includes the source
-and replay commands; hosted CI for this addition is pending on its next commit.
+retains an unquantified R1 decryption-error term. The public FO package
+includes the source and replay commands; the dedicated CI job passed on
+[commit `b1565bd`](https://github.com/MajidNIMAR/mlkem-1536-core/actions/runs/48513207336).
+
+A later abstract two-phase trace proof and its independent import audit pass
+in a fresh tree, including 427 and 45 obligations respectively; the typed
+FO envelope passes 29. The proof bounds both directions of the gap between
+the two trace games, but does not establish their equivalence to the source
+FO game or the program. A separate bounded-prefix and indexed-enumeration
+extension was checked and internally reviewed; its Python control traverses
+131,075 indices. The formal codec extension passed its author replay and
+an independent fresh replay of all nine modules (212, 75, 35, 76, 87,
+64, 103, 125 and 32 displayed obligations). The combined public package
+passed in a fresh tree with no `.eco` cache; the separately reviewed
+47-obligation envelope budget module was then compiled in that same tree.
+Hosted CI for the final combined script is pending. These results assign
+no concrete R1 security level.
 
 The bounded mathematical sampler comparison and the exact seeded-matrix
 game audit each pass a pinned-source reader and an integrity check.

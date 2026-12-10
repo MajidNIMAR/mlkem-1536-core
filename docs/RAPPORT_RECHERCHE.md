@@ -1,5 +1,21 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — extension vérifiable de la voie FO.** Le rejeu public
+inclut désormais une énumération indexée dont l'égalité avec l'objet du
+clone est prouvée, un préfixe borné pour la sélection d'un message libre,
+et les codecs 13/5/1 bits de la PKE mathématique R1. Un modèle de traces
+formalise les deux directions de l'écart entre la réponse Decaps ordinaire
+et la réponse bloquée pour le futur chiffré du défi pendant la préphase.
+Les autres requêtes Decaps pré-défi restent autorisées dans les deux jeux ;
+le terme de correction est conservé explicitement.
+Une enveloppe est typée dans la preuve FO ; les budgets directs et la
+terminaison se composent sous contrats de phase. Les sceaux, rejeux et
+contre-lectures de chaque lot sont indexés dans le dossier C01. Ces
+résultats ne prouvent ni l'équivalence des jeux au théorème FO source,
+ni celle du modèle au moteur compilé, ni les avantages des fonctions
+SHA3/SHAKE fixées et des jeux natifs aux ressources requises.
+**C01 concret reste ouvert et R1 demeure expérimental.**
+
 **10 décembre 2026 — rejeu machine de la voie FO.** Le théorème FO
 générique a été rejoué depuis ses sources épinglées ; un adaptateur
 EasyCrypt des tailles R1 passe également, y compris un import depuis un
@@ -8,8 +24,9 @@ et la condition cardinale du théorème sont aussi vérifiées pour les
 plafonds étudiés. Un second adaptateur vérifie l'anneau et l'algèbre PKE
 de R1, y compris l'identité du bruit de déchiffrement. Un environnement
 neuf a reproduit ce résultat après correction d'une tactique de preuve.
-Les fonctions d'échantillonnage, les codecs et les fonctions fixées restent
-abstraits ; ce n'est pas une preuve du moteur Rust. Un audit distinct
+À ce premier stade, les fonctions d'échantillonnage, les codecs et les
+fonctions fixées restaient abstraits ; ce n'était pas une preuve du moteur
+Rust. Un audit distinct
 borne des opérations de tables de la réduction, sans coût physique complet.
 Le moteur reste inchangé et **C01 concret reste ouvert**.
 
