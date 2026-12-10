@@ -21,6 +21,8 @@ evidence needed to examine its evolution.
 [Current status — C01 construction gates](docs/ETAT_RECHERCHE_C01.md) ·
 [Conditional classical FO argument](docs/ARGUMENT_FO_CONDITIONNEL_R1.md) ·
 [EasyCrypt FO and R1 replay](research/reproducibility/c01_fo/README.md) ·
+[R1 KEM control and source check](research/reproducibility/c01_kem_control/README.md) ·
+[R1 sampler model and replay](research/reproducibility/c01_sampler/README.md) ·
 [Verification and test record](docs/TESTS_AND_EVIDENCE.md) ·
 [Historical M15 research archive](docs/ETAT_RECHERCHE_M15.md) ·
 [Frozen M15 Windows replay lot](research/reproducibility/m15/implementation/README.md) ·
@@ -49,6 +51,20 @@ Full reduction resources and native hardness advantages also remain open.
 **Concrete C01 remains open, and R1 is experimental.** The detailed findings are in the
 [C01 research status](docs/ETAT_RECHERCHE_C01.md) and the
 [conditional FO note](docs/ARGUMENT_FO_CONDITIONNEL_R1.md).
+
+A separate public KEM control model now defines the three KEM operations
+over the checked mathematical PKE and codecs. It proves conditional honest
+key agreement and two limited encoding properties. A source-pinned reader
+and a separately transcribed check examine the Rust canonicality validator;
+the new Windows CI job repeats these checks with a pinned solver. This is a
+functional model and a restricted source check. It does not establish a
+Rust-to-model equivalence, a fixed-function bound or C01 closure.
+
+A sampler extension specifies the CBD(3) byte conversion and a bounded
+matrix rejection stream, then defines the noise conversion in a separate
+PKE/FO clone. Its exact ideal-stream calculations are replayable. The
+fixed SHAKE outputs and their law, the uncapped sampler's full behavior,
+and the program link remain open.
 
 A follow-up audit now bounds the source-visible PKE calls in the generic
 FO reductions and gives an efficient realization of one formal fallback.

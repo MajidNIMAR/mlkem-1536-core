@@ -2,6 +2,14 @@
 
 Ce lot rejoue la preuve générique FO publiée par [Almeida et al.](https://eprint.iacr.org/2024/843), puis vérifie des adaptateurs pour le profil expérimental R1 : tailles et types, algèbre de la PKE, codecs 13/5/1 bits et énumération bornée des messages. Les audits importent les théorèmes depuis un second fichier : cette étape détecte notamment une preuve laissée ouverte à la fin d'un clone. Un modèle de traces à deux phases et une enveloppe typée sont rejoués séparément ; leur équivalence au jeu FO source n'est pas établie.
 
+Le script compile aussi le [contrôle KEM R1](../c01_kem_control/README.md),
+qui définit les opérations sur la PKE mathématique et les codecs. Ses
+lemmes fonctionnels ont une prémisse explicite de correction ; ils ne
+convertissent pas la preuve FO générique en borne pour le programme Rust.
+Il compile enfin une [variante d'échantillonnage](../c01_sampler/README.md)
+où la conversion des octets de bruit est définie, tandis que leurs sources
+SHAKE et la matrice restent déclarées.
+
 La preuve concerne un jeu classique à dérivation aléatoire. L'adaptateur PKE prouve l'identité algébrique du bruit de déchiffrement avant décodage ; l'extension codec définit les encodages et prouve un résidu centré maximal de 120 pour la compression 5 bits. Les fonctions SHA3/SHAKE fixées, l'échantillonnage seedé, le rejet et le programme Rust restent des interfaces non démontrées. Pour les plafonds illustratifs choisis, l'énumération des messages, sa condition de cardinalité et un préfixe calculable sont prouvés. Le théorème conserve des prémisses sur les requêtes de l'adversaire, la terminaison, la correction, l'avantage CPA et le rejet. **Ce lot ne ferme pas C01 concret et ne donne aucun niveau de sécurité à R1.**
 
 ## Rejeu
@@ -18,6 +26,8 @@ sh "$package/replay.sh" "$work"
 ```
 
 Utiliser un nouveau nom de sous-dossier pour chaque rejeu indépendant. Sur un autre PC, choisir une autre valeur de `C01_WORK_ROOT` en dehors du dépôt. Le script refuse de réutiliser un dossier non créé par ce lot. Il ne supprime aucun fichier. Les journaux du rejeu restent dans le sous-dossier choisi.
+Le rejeu combiné copie uniquement les sources KEM et échantillonnage ; il
+n'écrit aucun journal dans ces dossiers ni dans les capsules privées.
 
 Une contre-lecture a observé un échec au premier passage sur une obligation de la preuve générique amont, puis un succès avec les mêmes sources et la même configuration. La cause exacte n'a pas été établie. Le script public refuse d'écraser un journal existant : en cas d'échec, conserver le dossier et choisir un nouveau sous-dossier pour un autre essai. La réussite du rejeu public a été constatée dans un dossier neuf sur le PC du projet.
 

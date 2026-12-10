@@ -96,9 +96,17 @@ pour les plafonds illustratifs. Un second adaptateur fixe l'anneau
 l'identité du bruit de déchiffrement avant décodage. Les codecs 13/5/1 bits
 et le résidu coefficientiel de compression sont maintenant définis et
 vérifiés dans ce modèle ; une réalisation indexée du préfixe de messages
-est aussi reliée à l'énumération du clone. L'échantillonnage seedé, les
-fonctions de hachage et le rejet restent des interfaces déclarées ; le
-programme Rust n'est pas formellement rattaché. Son
+est aussi reliée à l'énumération du clone. Un
+[modèle de contrôle KEM](../research/reproducibility/c01_kem_control/README.md)
+définit KeyGen, Encaps et Decaps sur cette PKE et vérifie l'accord honnête
+sous correction explicite. Son lecteur de source épinglé contrôle une
+partie limitée du validateur Rust. Une
+[variante d'échantillonnage](../research/reproducibility/c01_sampler/README.md)
+définit aussi la conversion des octets du rôle `N` en bruit CBD(3), ainsi
+qu'une comparaison mathématique plafonnée pour le rôle `A`. La source des
+octets XOF, sa distribution et la matrice dans le clone restent déclarées.
+Les fonctions de hachage et le rejet restent des interfaces déclarées ; le programme
+Rust n'est pas formellement rattaché. Son
 [lot public de rejeu](../research/reproducibility/c01_fo/README.md)
 permet de vérifier cette portée. Un inventaire des opérations
 visibles de ses réductions existe ; un complément borne leurs appels PKE

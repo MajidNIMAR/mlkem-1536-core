@@ -23,6 +23,27 @@ The M16 note below is historical.
 
 ## FO resource and fixed-primitive follow-up — 10 December
 
+An additional public [R1 KEM control model](../research/reproducibility/c01_kem_control/README.md)
+defines KeyGen, Encaps and Decaps over the mathematical R1 PKE and codecs.
+Its checked results cover honest key binding, canonical generated ciphertext
+rows, rejection for a noncanonical serialized `u`, and key agreement under
+an explicit PKE correctness premise. A source-pinned reader checks a
+restricted shape and order in the Rust implementation and proves 30
+bitvector obligations for the canonicality validator; an independent finite
+transcription check agrees. This is not a universal Rust-to-model or binary
+equivalence. The hash and rejection functions remain declared, and the model
+does not yield a failure probability or an IND-CCA bound. **Concrete C01
+remains open.**
+
+The public [sampler extension](../research/reproducibility/c01_sampler/README.md)
+defines the conversion of XOF bytes to CBD(3) coefficients and a bounded
+matrix rejection stream. A distinct PKE/FO clone uses the defined noise
+conversion; it still declares the underlying XOF byte source and matrix
+operator. The ideal-stream stop calculation does not bound fixed SHAKE128
+or prove equality of the mathematical capped sampler and all Rust paths.
+It therefore does not assign a correction or CCA bound to the executed
+engine. **Concrete C01 remains open.**
+
 A pinned, fresh-environment EasyCrypt replay checks the generic FO theorem
 and R1-sized typed adapters, including independent imports of the resulting
 lemmas. The explicit message enumeration and the theorem's cardinality

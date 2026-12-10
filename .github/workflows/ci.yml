@@ -95,6 +95,37 @@ jobs:
           C01_WORK_ROOT: ${{ runner.temp }}
         run: sh research/reproducibility/c01_fo/replay.sh "$C01_WORK_ROOT/c01-fo-public-ci"
 
+  c01-kem-source-check:
+    name: Check R1 KEM source contract (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Install pinned Z3 in runner temporary storage
+        shell: pwsh
+        run: |
+          $wheelDir = Join-Path $env:RUNNER_TEMP 'c01-kem-wheel'
+          $site = Join-Path $env:RUNNER_TEMP 'c01-kem-z3'
+          New-Item -ItemType Directory -Path $wheelDir -Force | Out-Null
+          python -m pip download --only-binary=:all: --no-deps --dest $wheelDir z3-solver==4.13.4.0
+          if ($LASTEXITCODE -ne 0) { throw 'pinned Z3 wheel download failed' }
+          $wheels = @(Get-ChildItem -LiteralPath $wheelDir -File -Filter '*.whl')
+          if ($wheels.Count -ne 1) { throw 'expected exactly one Z3 wheel' }
+          $digest = (Get-FileHash -LiteralPath $wheels[0].FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'fafb65d7bb04db93e4a46f4357042fd53b420b412db66f0a0053612ed15024ca') {
+            throw 'pinned Z3 wheel hash mismatch'
+          }
+          python -m pip install --no-deps --no-index --target $site $wheels[0].FullName
+          if ($LASTEXITCODE -ne 0) { throw 'pinned Z3 wheel installation failed' }
+          python -I -S -B research/reproducibility/c01_kem_control/verify.py --z3-path $site verify
+          if ($LASTEXITCODE -ne 0) { throw 'R1 KEM source contract failed' }
+          python -I -S -B research/reproducibility/c01_kem_control/countercheck.py
+          if ($LASTEXITCODE -ne 0) { throw 'R1 KEM independent transcription control failed' }
+
   m15-reproducibility-windows:
     name: Historical M15 replay (Windows)
     runs-on: windows-latest

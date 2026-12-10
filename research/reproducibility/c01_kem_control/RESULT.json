@@ -1,0 +1,152 @@
+{
+  "checks": [
+    {
+      "claim": "validator_coefficient_0_equals_bitdecode13",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_flag_0_iff_noncanonical",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_coefficient_1_equals_bitdecode13",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_flag_1_iff_noncanonical",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_coefficient_2_equals_bitdecode13",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_flag_2_iff_noncanonical",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_coefficient_3_equals_bitdecode13",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_flag_3_iff_noncanonical",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_coefficient_4_equals_bitdecode13",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_flag_4_iff_noncanonical",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_coefficient_5_equals_bitdecode13",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_flag_5_iff_noncanonical",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_coefficient_6_equals_bitdecode13",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_flag_6_iff_noncanonical",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_coefficient_7_equals_bitdecode13",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_flag_7_iff_noncanonical",
+      "result": "unsat"
+    },
+    {
+      "claim": "repack_decoded_group_byte_0",
+      "result": "unsat"
+    },
+    {
+      "claim": "repack_decoded_group_byte_1",
+      "result": "unsat"
+    },
+    {
+      "claim": "repack_decoded_group_byte_2",
+      "result": "unsat"
+    },
+    {
+      "claim": "repack_decoded_group_byte_3",
+      "result": "unsat"
+    },
+    {
+      "claim": "repack_decoded_group_byte_4",
+      "result": "unsat"
+    },
+    {
+      "claim": "repack_decoded_group_byte_5",
+      "result": "unsat"
+    },
+    {
+      "claim": "repack_decoded_group_byte_6",
+      "result": "unsat"
+    },
+    {
+      "claim": "repack_decoded_group_byte_7",
+      "result": "unsat"
+    },
+    {
+      "claim": "repack_decoded_group_byte_8",
+      "result": "unsat"
+    },
+    {
+      "claim": "repack_decoded_group_byte_9",
+      "result": "unsat"
+    },
+    {
+      "claim": "repack_decoded_group_byte_10",
+      "result": "unsat"
+    },
+    {
+      "claim": "repack_decoded_group_byte_11",
+      "result": "unsat"
+    },
+    {
+      "claim": "repack_decoded_group_byte_12",
+      "result": "unsat"
+    },
+    {
+      "claim": "validator_group_or_iff_any_bad_coefficient",
+      "result": "unsat"
+    }
+  ],
+  "scope": "source-level control-flow and 13-byte validator; no Rust/MIR/binary equivalence",
+  "solver": "4.13.4",
+  "source_contract": {
+    "checked_routines": [
+      "keygen_internal",
+      "encaps_internal",
+      "decapsulate",
+      "seed_tail",
+      "assign_shared_secret_into",
+      "EncapsulationKey::from_bytes",
+      "DecapsulationKey::from_bytes",
+      "Ciphertext::from_bytes",
+      "validate_vector_encoding",
+      "noncanonical_13"
+    ],
+    "object_bytes": {
+      "ct": 2656,
+      "dk": 5088,
+      "ek": 2528,
+      "u": 2496,
+      "v": 160
+    },
+    "sha256": {
+      "model": "ce14cc988818d631de9a683122dd05d37faa5c30a56b0960c5a150448373b4db",
+      "rust": "8c4a307103bb1338344986e2426c1ae5d8b04a5bcd614a2842b99dec495c0a28",
+      "spec": "f9174d6daa5fc8e06513579c366279970c775d79cf85d9d8ed2e6b16cb89d47a"
+    }
+  }
+}

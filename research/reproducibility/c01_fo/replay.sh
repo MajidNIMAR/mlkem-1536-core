@@ -8,6 +8,8 @@ case "$workdir" in
   *) echo 'work directory must be under C01_WORK_ROOT' >&2; exit 2 ;;
 esac
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+kem_here=$(CDPATH= cd -- "$here/../c01_kem_control" && pwd)
+sampler_here=$(CDPATH= cd -- "$here/../c01_sampler" && pwd)
 if [ -e "$workdir/FO_MLKEM-v3.log" ]; then
   echo 'replay logs already exist; choose a fresh work directory to preserve them' >&2
   exit 2
@@ -23,6 +25,14 @@ done
 for name in FO_Bounded_Prefix FO_Bounded_Explicit Audit_FO_Bounded_Explicit R1_Enum_Index Audit_R1_Enum_Index R1_ByteCodec R1_RingCodec R1_VectorCodec R1_Quantize R1_PolyCompression R1_MessageCodec R1_PKE_Codec_Semantics R1_FO_Codec_Adapter Audit_R1_Codec_FO R1_Two_Stage_Trace Audit_R1_Two_Stage_Trace R1_FO_Prephase_Envelope R1_FO_Prephase_Budget; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
+for name in R1_KEM_Control Audit_R1_KEM_Control; do
+  cp "$kem_here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$kem_here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
+for name in R1_Sampler_Core R1_Matrix_Cap R1_Noise_Adapter Audit_R1_Sampler R1_PKE_Sampler_Semantics R1_FO_Sampler_Adapter Audit_R1_Sampler_FO; do
+  cp "$sampler_here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$sampler_here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
 if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unverified .eco cache present' >&2; exit 1
@@ -115,6 +125,48 @@ if grep -q '^axiom ' "$codec_audit"; then
   echo 'unexpected axiom in codec audit' >&2; exit 1
 fi
 echo 'PASS defined R1 codecs and conditional FO import'
+
+for name in R1_KEM_Control Audit_R1_KEM_Control; do
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$workdir/$name-kem.log" 2>&1 || {
+    tail -n 25 "$workdir/$name-kem.log" >&2
+    exit 1
+  }
+  if grep -q '\[critical\]' "$workdir/$name-kem.log"; then
+    echo "critical diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+grep -q '^lemma independent_noncanonical_rejection:' "$workdir/Audit_R1_KEM_Control-kem.log"
+if grep -q '^axiom ' "$workdir/Audit_R1_KEM_Control-kem.log"; then
+  echo 'unexpected axiom in KEM audit' >&2; exit 1
+fi
+echo 'PASS conditional R1 KEM control model and import audit'
+
+for name in R1_Sampler_Core R1_Matrix_Cap R1_Noise_Adapter Audit_R1_Sampler R1_PKE_Sampler_Semantics R1_FO_Sampler_Adapter Audit_R1_Sampler_FO; do
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$workdir/$name-sampler.log" 2>&1 || {
+    tail -n 25 "$workdir/$name-sampler.log" >&2
+    exit 1
+  }
+  if grep -q '\[critical\]' "$workdir/$name-sampler.log"; then
+    echo "critical diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+sampler_audit="$workdir/Audit_R1_Sampler-sampler.log"
+for name in candidate_range capped_row_size cbd3_coeff_range cbd3_canonical_exact nonce_disjoint matrix_index_injective capped_matrix_row_size capped_row_matches_first_accepted noise_poly_coefficient keygen_nonce_schedule independent_capped_size independent_noise_range; do
+  grep -q "^lemma $name:" "$sampler_audit" || { echo "missing lemma: $name" >&2; exit 1; }
+done
+grep -q '^op noise_poly ' "$workdir/Audit_R1_Sampler_FO-sampler.log"
+grep -q '^lemma conclusion_fo_mlkem:' "$workdir/Audit_R1_Sampler_FO-sampler.log"
+grep -q '^lemma sampler_fo_loaded:' "$workdir/Audit_R1_Sampler_FO-sampler.log"
+if grep -q '^axiom ' "$sampler_audit" "$workdir/Audit_R1_Sampler_FO-sampler.log"; then
+  echo 'unexpected axiom in sampler audit' >&2; exit 1
+fi
+python3 "$sampler_here/sampler_control.py" --verify > "$workdir/sampler-control.log"
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after sampler replay' >&2; exit 1
+fi
+echo 'PASS bounded sampler, defined CBD conversion and conditional FO clone'
 
 for name in R1_PreChallenge_Hit Audit_R1_PreChallenge_Hit; do
   sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$workdir/$name.log" 2>&1 || {

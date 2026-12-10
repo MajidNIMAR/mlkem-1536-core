@@ -1,5 +1,27 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — sémantique bornée de l'échantillonnage.** Le
+[lot de rejeu](../research/reproducibility/c01_sampler/README.md) définit
+la conversion des octets XOF en bruit CBD(3), un préfixe plafonné du rejet
+des candidats de matrice et les plages de nonces. Une variante de la PKE
+et du clone FO emploie la conversion de bruit ainsi définie. Le calcul
+exact du modèle à octets idéaux est séparé de SHAKE fixé. La source des
+octets, le raccord complet au Rust non plafonné et les avantages CCA
+restent à établir. **C01 concret reste ouvert.**
+
+**10 décembre 2026 — contrôle fonctionnel du KEM R1.** Un nouveau
+[lot public](../research/reproducibility/c01_kem_control/README.md) définit
+les trois opérations du KEM sur la PKE mathématique et ses codecs. Les
+lemmes vérifiés couvrent la liaison honnête de la clé, la forme canonique
+des lignes produites, un rejet pour une entrée `u` hors de cette forme,
+et l'accord des clés sous une prémisse explicite de correction. Un lecteur
+du source Rust épinglé vérifie un contrat limité et 30 obligations Z3 sur
+le validateur de canonicité ; une transcription indépendante finie le
+contre-vérifie. Le modèle ne démontre ni l'équivalence complète au programme
+ou au binaire, ni les fonctions fixées, ni la borne CCA. Les rejeux et la
+contre-lecture internes passent dans cette portée. **C01 concret reste
+ouvert ; R1 demeure expérimental.**
+
 **10 décembre 2026 — extension vérifiable de la voie FO.** Le rejeu public
 inclut désormais une énumération indexée dont l'égalité avec l'objet du
 clone est prouvée, un préfixe borné pour la sélection d'un message libre,

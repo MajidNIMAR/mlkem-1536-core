@@ -5,6 +5,30 @@ The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
 
+The public [R1 KEM control lot](../research/reproducibility/c01_kem_control/README.md)
+passed 69/69 EasyCrypt obligations and a separate 17/17 import audit in a
+fresh tree. Its source-pinned validator check passed 30 Z3 obligations, and
+an independently transcribed finite check passed 108 selected byte groups
+and 65,536 single-field cases. An internal counter-review confirmed the
+result after a wording correction to the operational call count. These
+checks cover a mathematical KEM control model and a restricted Rust source
+contract; they do not prove full program equivalence or C01 security.
+
+The sealed [sampler extension](../research/reproducibility/c01_sampler/README.md)
+passed seven new EasyCrypt modules in a fresh tree: 120, 55, 69, 30, 104,
+125 and 14 displayed obligations, respectively. Its source-pinned Python
+control also passed exact ideal-stream arithmetic, nonce addresses and
+finite byte-convention checks. The first attempt stopped in the unchanged
+upstream FO proof at a five-second solver timeout; its log is retained.
+One fresh retry with a 30-second local timeout passed without changing the
+theorem statements. This does not establish a fixed-SHAKE distribution or
+an IND-CCA advantage for the Rust engine.
+An independent full replay reproduced all seven new module logs byte for
+byte and passed the sealed verifier. The combined public FO, KEM and sampler
+script also passed from a separate fresh tree with no `.eco` proof cache.
+Hosted CI for this combined second lot is assessed on the publication
+commit, separately from the local result.
+
 A pinned [EasyCrypt replay](../research/reproducibility/c01_fo/README.md)
 passed 566 generic FO obligations, 45 finite-message obligations, 62
 cardinality obligations, 21 bound obligations, 37 explicit-enumeration
@@ -49,7 +73,9 @@ an independent fresh replay of all nine modules (212, 75, 35, 76, 87,
 64, 103, 125 and 32 displayed obligations). The combined public package
 passed in a fresh tree with no `.eco` cache; the separately reviewed
 47-obligation envelope budget module was then compiled in that same tree.
-Hosted CI for the final combined script is pending. These results assign
+The full four-job [public CI run 48527258645](https://github.com/MajidNIMAR/mlkem-1536-core/actions/runs/48527258645)
+passed for commit `9982244`, including the combined FO replay, both engine
+platforms and the historical M15 replay. These results assign
 no concrete R1 security level.
 
 The bounded mathematical sampler comparison and the exact seeded-matrix

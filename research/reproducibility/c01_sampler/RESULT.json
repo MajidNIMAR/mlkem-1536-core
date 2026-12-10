@@ -1,0 +1,69 @@
+{
+  "fixed_function_fixture_control": {
+    "matrix_fixture_addresses": 36,
+    "max_candidates_fixture": 281,
+    "noise_fixture_addresses": 13,
+    "noise_fixture_coefficients_checked": 3328,
+    "note": "finite fixtures; no distribution or fixed-SHAKE bound"
+  },
+  "ideal_stream_arithmetic": {
+    "cbd3_counts_over_64_six_bit_strings": {
+      "-1": 15,
+      "-2": 6,
+      "-3": 1,
+      "0": 20,
+      "1": 15,
+      "2": 6,
+      "3": 1
+    },
+    "ideal_36_stream_union_bound_log2_interval": "(-540,-539)",
+    "ideal_tail_parameters": {
+      "candidates_per_stream": 512,
+      "required_accepts": 256,
+      "streams": 36
+    },
+    "pair_acceptance": "7681/8192",
+    "pair_mask_uniform_multiplicity": 8
+  },
+  "nonce_schedule": {
+    "encryption_e1": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "encryption_e2": 12,
+    "encryption_r": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "keygen_e": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "keygen_s": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "same_seed_same_nonce_reuses_output": true
+  },
+  "scope": "source-pinned finite sampler and ideal-stream arithmetic only; no fixed-SHAKE security claim",
+  "source": {
+    "dev_kem_sha256": "8c4a307103bb1338344986e2426c1ae5d8b04a5bcd614a2842b99dec495c0a28",
+    "spec_sha256": "f9174d6daa5fc8e06513579c366279970c775d79cf85d9d8ed2e6b16cb89d47a"
+  }
+}
