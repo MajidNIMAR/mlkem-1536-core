@@ -1,5 +1,33 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — étude d'une construction R2 distincte.** Après le
+criblage des paramètres, nous avons spécifié une famille mathématique à
+chiffré unique qui mutualise une partie du calcul entre plusieurs blocs de
+message. La correction a été recalculée par fractions exactes et confrontée
+à une contre-lecture interne distincte. Une réduction passive conditionnelle
+identifie les problèmes de résistance propres à cette nouvelle vue publique ;
+les estimations antérieures du seul profil R1 ne peuvent pas y être
+substituées. Certains termes explicites d'un théorème IND-CCA en modèles
+d'oracles ont été évalués à titre diagnostique, mais les hypothèses de
+résistance et de primitives fixes n'ont pas de borne suffisante. Le dossier local scellé
+`r2-multilane-architecture-001` conserve spécification, sources,
+calculateur, résultats et revue. L'étude est exploratoire, distincte de la
+grille R2 préenregistrée : **aucune construction R2 n'est sélectionnée**.
+Le moteur R1, ses formats et C01 concret restent inchangés.
+
+**10 décembre 2026 — contrôle du modèle natif à dimension réelle.** Un
+protocole distinct a été engagé au commit de recherche `f25d07e` avant
+sept calculs sur la grille précédente. La structure algébrique du module
+et les sorties des modèles analytiques ont été recalculées au degré 256,
+avec comparaison homogène aux témoins et rejeu indépendant sous Sage.
+Trois outils récents ont été audités dans leurs versions épinglées : aucun
+ne fournit, sans adaptation ni calibration nouvelle, un coût et un avantage
+Module-LWE natifs utilisables à ce profil exact. Les seuils analytiques
+conservés ne sont ni des coûts d'attaque ni une borne de sécurité. Le
+dossier local `r2-native-module-screen-001` est vérifié et scellé ; sa
+décision est **résistance native incomplète**. Il ne couvre pas encore la
+nouvelle construction à plusieurs blocs, dont la vue publique diffère.
+
 **10 décembre 2026 — campagne de sélection paramétrique R2 préenregistrée.**
 Le [protocole](PROTOCOLE_SELECTION_R2.md) a été figé au commit de recherche
 `6883370` puis publié au commit `2babfbc` avant l'acquisition des nouvelles

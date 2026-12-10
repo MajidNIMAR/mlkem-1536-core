@@ -5,7 +5,8 @@ The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
 
-The most recent work is the unnumbered R2 parameter campaign of 10 December,
+The most recent work is the unnumbered R2 architecture and native-resistance
+screens of 10 December, following the R2 parameter campaign of the same day,
 following the R2 architecture study of 21 November and the unnumbered C01
 proof studies. M24–M28
 are the latest numbered scoped C01 research blocks; M20–M23 are the latest
@@ -13,6 +14,21 @@ numbered scoped engine qualification cycles. Post-M28 Blocks 1–4 and the
 later C01 studies are separate research work. M10 remains the delivered
 engine reference. M15 is the historical public replay lot, not the current
 project milestone. M18 and M19 retain their historical outcomes.
+
+The separate architecture capsule verifies seven exploratory mathematical
+rows, exact correction fractions, structural sizes and selected terms of
+a published conditional theorem. A second internal reader checked
+the new correction case and the theorem's scope. Its verifier and seal
+pass. These are mathematical checks in an ideal model; they are not new
+engine tests, a measured security level or a complete IND-CCA bound.
+The private capsule remains outside the public export.
+
+The separate native-resistance capsule covers seven exact-dimension tuples
+under a protocol committed before acquisition. Its full Sage verifier,
+portable reader and seal passed; a separate internal review checked the scope.
+It records a source audit and analytical diagnostics, not calibrated native
+attack costs, physical resource measurements or security bits. Its verdict
+is incomplete, and its detailed local evidence is excluded from GitHub.
 
 The December correction capsule checks a frozen eight-profile grid, exact
 rational bounds in its ideal independent-sampler model, all residues of the

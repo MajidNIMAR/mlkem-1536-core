@@ -17,6 +17,7 @@ evidence needed to examine its evolution.
 [Research report](docs/RAPPORT_RECHERCHE.md) ·
 [R2 selection protocol](docs/PROTOCOLE_SELECTION_R2.md) ·
 [R2 sensitivity addendum](docs/ADDENDUM_SELECTION_R2_20261210.md) ·
+[Native resistance study protocol](docs/ENGAGEMENT_ANALYSE_NATIVE_R2_20261210.md) ·
 [Current status — C01 construction gates](docs/ETAT_RECHERCHE_C01.md) ·
 [Verification and test record](docs/TESTS_AND_EVIDENCE.md) ·
 [Historical M15 research archive](docs/ETAT_RECHERCHE_M15.md) ·
@@ -40,7 +41,22 @@ They have not gone back to M15:
 | Engine qualification | M23 | Latest numbered, scoped PC/AArch64 qualification work; detailed later records are local |
 | C01 security research | M28 | Latest numbered, scoped C01 work; subsequent Blocks 1–4 and the 20–21 November studies are unnumbered |
 
-The **latest work** is a pre-registered R2 parameter comparison across eight
+The **latest work** evaluates a separate single-ciphertext R2 architecture
+after the parameter screen. Its mathematical correction and selected
+conditional proof terms have been recomputed and separately checked internally.
+The larger public view still lacks a resource-matched resistance bound,
+and the fixed-function instantiation is unqualified. **No R2 construction
+is selected or implemented; concrete C01 for R1 remains open.**
+
+A separate, precommitted native-resistance study replayed the exact
+rank-six, degree-256 structure and seven earlier parameter tuples. Its
+calculated diagnostics passed independent checks, but the reviewed tools
+do not yet yield an applicable native Module-LWE attack cost and advantage
+for those exact distributions. The new architecture has a different
+public view and needs its own evaluation. These results assign no security
+level and do not change the R2 or C01 decisions.
+
+The preceding work is a pre-registered R2 parameter comparison across eight
 profiles, including ML-KEM-1024 and R1 as separate witnesses. Its correction
 screen was independently checked within an ideal independent-noise model.
 The first resistance screen completed all 28 planned jobs and passed local
@@ -61,6 +77,14 @@ snapshot. See the [C01 scope](docs/ETAT_RECHERCHE_C01.md) and
 [verification record](docs/TESTS_AND_EVIDENCE.md).
 
 ## Current research status — C01 construction gates, 10 December 2026
+
+The new architecture screen studies a distinct mathematical PKE with one
+ciphertext and shared internal work across message blocks. An exact
+correction calculation, a conditional passive-security reduction and a
+published-theorem interface were recorded with a separate internal
+review. The private evidence capsule is reproducible locally. This is a
+candidate for further analysis, not a finished R2 KEM or a proof for fixed
+SHA3/SHAKE. See the [research report](docs/RAPPORT_RECHERCHE.md).
 
 The December [R2 selection protocol](docs/PROTOCOLE_SELECTION_R2.md) fixes
 the profiles, model pairing, correction target and verdict vocabulary before

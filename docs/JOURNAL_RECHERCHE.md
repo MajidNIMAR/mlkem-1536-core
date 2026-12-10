@@ -1,5 +1,36 @@
 # Journal de recherche — KEM 1536
 
+## 10 décembre 2026 — construction R2 exploratoire à chiffré unique
+
+Le résultat `NO_R2_SELECTED` de la grille paramétrique a conduit à une
+étude d'architecture séparée, sans modifier rétrospectivement cette grille.
+Une famille de PKE à rang 6 et degré 256 a été formalisée avec une partie de
+chiffré partagée entre plusieurs blocs. La correction, les tailles et les
+termes explicites d'une réduction IND-CCA ont été recalculés ; une seconde
+lecture interne a vérifié les comptes et les limites. Le dossier local
+`r2-multilane-architecture-001` est scellé et son lecteur passe.
+
+Le calcul donne un candidat de recherche plus précis, pas une preuve de
+sécurité du KEM exécuté : il manque des avantages de résistance adaptés à
+sa vue publique, les coûts complets de réduction et le passage aux
+fonctions fixées. Aucun R2 n'est sélectionné ni implémenté. R1 demeure le
+moteur de recherche exécutable et C01 concret reste ouvert.
+
+## 10 décembre 2026 — évaluation native à dimension réelle
+
+Un [protocole distinct](ENGAGEMENT_ANALYSE_NATIVE_R2_20261210.md) a été
+engagé au commit `f25d07e` avant l'acquisition des sept tuples de la
+grille paramétrique. La structure exacte au degré 256, les calculs
+analytiques et leurs témoins ont été rejoués sous Sage. Le lecteur portable
+et le sceau du dossier local `r2-native-module-screen-001` passent aussi.
+
+L'examen de trois outils récents ne fournit pas de coût de résistance natif
+avec avantage, temps et mémoire calibrés pour ces profils exacts. La
+résistance native reste **incomplète** ; les sorties analytiques ne sont
+pas des bits de sécurité. Cette étude ne couvre pas encore la vue publique
+de la nouvelle architecture exploratoire. Aucun R2 n'est sélectionné et
+C01 concret reste ouvert.
+
 ## 10 décembre 2026 — sélection R2, protocole figé et correction contrôlée
 
 La grille de huit profils et les conventions de comparaison ont été

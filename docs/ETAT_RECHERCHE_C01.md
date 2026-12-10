@@ -14,11 +14,37 @@ M24–M28 are the latest numbered, scoped **C01 research** blocks. M23 remains
 the latest numbered engine qualification cycle, following M20–M22. Neither
 kind of result closes concrete C01.
 Later post-M28 blocks, the 20–21 November C01/R2 studies and the 10 December
-R2 parameter campaign are unnumbered; the December campaign is the newest
-research. M10 remains the delivered engine reference. M15 is
+R2 parameter, architecture and native-resistance studies are unnumbered;
+the two latter studies are the newest research. M10 remains the delivered
+engine reference. M15 is
 the frozen public replay lot, not the project's current milestone. These
 numbers label work packages rather than engine versions or security levels.
 The M16 note below is historical.
+
+## R2 architecture screen — 10 December
+
+A separate, exploratory rank-six construction was specified after the
+parameter campaign's `NO_R2_SELECTED` result. It uses one mathematical
+ciphertext with shared work across several message blocks. Exact
+correction arithmetic, a conditional passive reduction and selected terms
+of a ROM/QROM IND-CCA theorem have been checked, including an independent
+internal reading. The necessary native resistance advantages, full
+reduction resources, rejection primitive and fixed-function transfer are
+not established. The local capsule is sealed and replayable, but it does
+not select or implement R2. The running R1 engine and concrete C01 status
+are unchanged.
+
+## Native-resistance screen — 10 December
+
+The [separately committed protocol](ENGAGEMENT_ANALYSE_NATIVE_R2_20261210.md)
+preceded seven exact-dimension calculations for the earlier parameter
+grid. Its algebraic and analytical records passed Sage replay, a portable
+reader and sealing checks. The pinned tools examined here do not provide
+an admissible, calibrated native Module-LWE cost and advantage for these
+exact profiles. The analytical diagnostics do not constitute security
+bits. The new shared-ciphertext architecture has a different public view
+and is outside this calculation. Native resistance remains incomplete;
+no R2 is selected and concrete C01 remains open.
 
 ## R2 parameter campaign — 10 December
 
