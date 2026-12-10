@@ -25,6 +25,21 @@ compression. They do not prove fixed-SHAKE behavior, IND-CCA security or
 an R2 implementation. No R2 is selected by this screen. The current R1
 engine, its formats and production status are unchanged.
 
+The first resistance lot completed all 28 planned jobs, with local source
+and result checks. One classical cost fit is outside its documented range
+for every rank-six profile, so it cannot support a firm ranking there.
+Two profiles are disfavored in a separate paired sensitivity model;
+this is not an observed break or a global security claim. Three other
+candidate profiles remain incomplete. A precommitted
+[addendum](docs/ADDENDUM_SELECTION_R2_20261210.md) records an additional,
+separate classical sensitivity study. Concrete C01 remains open.
+
+That separately committed study completed 14/14 jobs, with independent
+comparison and seal checks. Its asymptotic result has the same directional
+screen in the examined families, but neither a complete memory bound nor
+an exposed reduction-work component. It does not repair the missing
+construction-specific CCA argument or qualify an R2 engine.
+
 The latest R2 study proves universal correction only for a *revised
 mathematical* rank-six PKE with `q=13313`, `CBD(1)` and no compression.
 Its Naor–Yung and KEM security argument is conditional on as-yet

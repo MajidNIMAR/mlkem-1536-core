@@ -26,6 +26,30 @@ replay an R2 engine, test fixed SHAKE as an ideal source, or prove a CCA
 security level. The detailed capsule remains local and excluded from
 GitHub; R1 code and binary are unchanged.
 
+The first pinned estimator lot completed **28/28** jobs across seven
+distinct parameter tuples, two families and two separately interpreted
+cost models. Its reader verified source archive and runtime provenance,
+the fixed 0.99 target, each tuple, job labels, costs and reported solver
+memory; the sealed capsule passed replay. The integrated gate verified
+both source capsules and recomputed the scoped decision. Independent
+counter-reading checked the relative comparisons and exclusion of
+classical outputs beyond the documented fit. There were no job errors or
+timeouts. These are heuristic costs under a flattened IID surrogate,
+without a complete memory cap or native Module-LWE/fixed-function
+transfer. The result is no R2 selection and C01 still open. Detailed
+recipes and job records remain local; a separate
+[addendum](ADDENDUM_SELECTION_R2_20261210.md) was committed before a
+second classical sensitivity acquisition.
+
+That separate lot finished **14/14** jobs without error or timeout. Its
+verifier and manifest passed, and another reader recalculated the paired
+relative costs within each family. All 14 rows explicitly mark the
+reduction-work component as unavailable from the estimator return; the
+total modeled cost is retained. The model is asymptotic and its memory
+field is not a full memory requirement. No numerical combination across
+the two lots, no engine tests and no C01 closure are credited to this
+second acquisition.
+
 The R2 candidate's parameter reader checked primality, a 512th root,
 structural byte counts, a negative control at the preceding NTT-friendly
 prime and 12,294 decoder cases. A separate conditional theorem reader

@@ -41,10 +41,17 @@ They have not gone back to M15:
 | C01 security research | M28 | Latest numbered, scoped C01 work; subsequent Blocks 1–4 and the 20–21 November studies are unnumbered |
 
 The **latest work** is a pre-registered R2 parameter comparison across eight
-profiles, including ML-KEM-1024 and R1 as separate witnesses. Its completed
-correction screen has been replayed and independently checked within an
-ideal independent-noise model; resistance and construction security are
-separate gates. The November R2 architecture study also proves universal
+profiles, including ML-KEM-1024 and R1 as separate witnesses. Its correction
+screen was independently checked within an ideal independent-noise model.
+The first resistance screen completed all 28 planned jobs and passed local
+verification, but the initial classical cost model is outside its documented
+fit for every rank-six profile. The frozen decision selects **no R2**;
+three candidate profiles remain incomplete and two are disfavored only in
+a paired sensitivity model. A separate, precommitted classical sensitivity
+study completed all 14 planned jobs and returned the same directional
+screen; its model is asymptotic and has no complete memory bound. Its costs
+are kept separate from the first lot. The November R2 architecture study
+also proves universal
 decoding correctness for a revised mathematical rank-six PKE, but gives no
 complete security bound. The concrete R1 security argument **C01 remains
 open**. Later M numbers do not
@@ -58,9 +65,11 @@ snapshot. See the [C01 scope](docs/ETAT_RECHERCHE_C01.md) and
 The December [R2 selection protocol](docs/PROTOCOLE_SELECTION_R2.md) fixes
 the profiles, model pairing, correction target and verdict vocabulary before
 new resistance acquisition. The correction capsule and an independent
-decoder review agree within the stated ideal model. A candidate that passes
-this screen is **not** an R2 KEM choice: its matched resistance and an
-applicable construction-specific IND-CCA argument remain separate gates.
+decoder review agree within the stated ideal model. The first estimator lot
+completed 28/28 jobs; its fit limit prevents a firm classical ranking of
+the rank-six candidates. A candidate that passes the scoped screen is
+**not** an R2 KEM choice: an applicable construction-specific IND-CCA
+argument remains a separate gate.
 R1 code, formats and API are unchanged, and concrete C01 stays open.
 
 A revised mathematical rank-six, degree-256 base PKE now has a universal

@@ -35,8 +35,18 @@ ciphertexts required for that route. These are distinct proof scopes,
 not a combined security level.
 
 The parameter comparison must also pass matched resistance estimates and
-a construction-specific security argument. **No R2 is selected by the
-correction screen. Concrete C01 for the running R1 engine remains open.**
+a construction-specific security argument. The initial estimator lot now
+contains 28/28 completed jobs, verified and sealed. Its classical fit is
+outside the documented range for all rank-six profiles; it cannot give
+them a firm classical ranking. Two profiles are disfavored in matched
+sensitivity-model comparisons, while three remain incomplete under the
+frozen gate. The [separate addendum](ADDENDUM_SELECTION_R2_20261210.md)
+commits another classical sensitivity before its own acquisition and does
+not replace the initial result. Its 14/14 jobs are now complete, verified
+and sealed. They reproduce the same qualitative direction in an
+asymptotic model, without a complete memory bound or separately exposed
+reduction component. The component is recorded as incomplete. **No R2 is
+selected. Concrete C01 for the running R1 engine remains open.**
 The engine, key and ciphertext formats and API are unchanged. The local
 evidence capsule is outside the public export.
 

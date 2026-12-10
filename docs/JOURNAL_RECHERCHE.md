@@ -21,6 +21,27 @@ supplémentaire a été engagée dans un [addendum public](ADDENDUM_SELECTION_R2
 avant les nouveaux jobs correspondants. Ce second volet ne modifie aucun
 résultat du premier.
 
+Le banc initial a fini ses 28/28 calculs sans erreur ni délai. Son lecteur,
+le sceau et la décision intégrée passent ; une contre-lecture a vérifié
+les paires réelles. Un modèle classique initial dépasse sa plage
+documentée pour tous les rangs 6 et ne soutient pas leur classement.
+Deux profils sont défavorisés seulement dans un autre modèle de
+sensibilité ; les trois autres profils R2 restent incomplets. La décision
+figée est **aucun R2 sélectionné**, sans fermeture de C01. Les détails
+des calculs restent dans les capsules locales.
+
+L'addendum classique est également complet : 14/14 jobs, sans erreur ni
+délai, vérifiés et scellés. Une seconde lecture retrouve les mêmes signes
+de comparaison relative face aux témoins dans ses deux familles. Il
+s'agit d'une sensibilité asymptotique ; la mémoire complète et la
+composante de réduction séparée ne sont pas établies. La dernière est
+marquée incomplète dans les 14 lignes, sans reconstruction. Aucune
+combinaison numérique avec le banc initial n'est faite. La priorité de
+recherche se resserre sur les profils encore compatibles avec la
+correction et sans régression dans les sensibilités examinées, mais
+**aucun paramètre ni moteur R2 n'est sélectionné** avant un argument de
+construction applicable et une cryptanalyse native.
+
 ## 21 novembre 2026 — piste R2 Naor–Yung, condition de correction acquise
 
 Le tri R2 précédent a été prolongé par une construction mathématique

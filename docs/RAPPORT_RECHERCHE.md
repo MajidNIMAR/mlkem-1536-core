@@ -20,9 +20,9 @@ dans cette borne, tandis que A6 en a `12,78` pour 32 octets de chiffré
 structurel supplémentaires. A et A6 partagent le même tuple de clé pour
 le banc de résistance ; la compression du chiffré change toutefois le KEM
 à analyser et ne permet pas de déclarer A6 supérieur globalement. Pour B,
-la borne supérieure
-obtenue ne suffit pas à décider C05 ; elle ne prouve aucun échec réel. Le
-témoin P0 est rejeté dans son modèle antérieur et le témoin Naor–Yung garde
+la borne supérieure obtenue ne suffit pas à décider C05 ; elle ne prouve
+aucun échec réel. Le témoin P0 est rejeté dans son modèle antérieur et le
+témoin Naor–Yung garde
 sa correction algébrique universelle dans son support déclaré, avec deux
 chiffrés dans la construction envisagée. Le calcul des tailles est
 structurel, avant un éventuel habillage KEM et une preuve non interactive.
@@ -38,9 +38,45 @@ modèles classiques initiaux est hors de sa plage d'ajustement documentée
 pour R1. Le coût affiché est conservé comme exploratoire et ne sert pas au
 verdict ferme. Un [addendum public](ADDENDUM_SELECTION_R2_20261210.md)
 engage l'empreinte d'une seconde analyse classique, figée avant ses propres
-calculs ; elle ne remplace ni le premier protocole ni ses résultats. La
+calculs au commit public `0625ad6` ; sa
+[CI](https://github.com/MajidNIMAR/mlkem-1536-core/actions/runs/48451721808)
+a réussi. Elle ne remplace ni le premier protocole ni ses résultats. La
 méthode détaillée reste locale conformément au périmètre de publication,
 ce qui limite la reproductibilité publique de ce volet.
+
+Le premier banc est désormais **complet : 28 jobs sur 28**, sans erreur ni
+délai expiré. Les entrées, versions, résultats, mémoires de solveur et
+empreintes ont passé le lecteur de la capsule `r2-modern-estimator-001`.
+Le lecteur de décision `r2-selection-gate-001` a ensuite recomposé les
+portes C05 et résistance ; son sceau passe et une contre-lecture séparée
+a retrouvé les verdicts. Au rang 6, toutes les lignes du modèle classique
+initial sortent de la plage d'ajustement documentée de ce modèle. Elles
+sont donc conservées comme exploratoires et **exclues du classement
+admissible**. Dans l'autre modèle de sensibilité, deux profils ont un coût
+relatif moins favorable dans des paires comparables. Les trois autres
+profils R2 de la grille restent incomplets, soit par la porte de
+correction, soit par l'absence de comparaison classique dans sa plage.
+Le verdict préenregistré est `NO_R2_SELECTED`, sans liste courte, et
+`C01` concret de R1 reste ouvert. Ce criblage heuristique ne démontre ni
+une attaque réussie, ni la supériorité globale d'un profil, ni la
+sécurité de SHA3/SHAKE fixés. Le modèle classique complémentaire de
+l'addendum est un travail séparé et ne réécrit pas ce résultat.
+
+Cet addendum a maintenant produit **14 jobs sur 14** avec le même jeu de
+clé, la même grille et une cible de succès identique. Le vérificateur a
+contrôlé les entrées, les versions et les mémoires rapportées ; une
+contre-lecture indépendante a recalculé les écarts relatifs dans chacune
+des deux familles. Le tri qualitatif est cohérent avec le premier lot :
+deux profils restent défavorisés *face à R1* dans ce modèle, deux autres
+n'y montrent pas de régression de coût total par rapport aux témoins et
+le dernier conserve une correction C05 indécidable. Le modèle est
+**asymptotique**, sans calibration expérimentale à ces dimensions ni
+plafond de mémoire complète. L'outil ne restitue pas séparément la
+composante de réduction de son coût total ; cette composante est marquée
+incomplète, sans reconstruction approximative. Les coûts des deux lots
+ne sont pas combinés. Ce résultat aide à prioriser une étude de
+construction et de cryptanalyse native, mais ne change ni la décision
+`NO_R2_SELECTED`, ni le statut expérimental de R1, ni C01 concret ouvert.
 
 **21 novembre 2026 — piste R2 à correction universelle et conversion KEM conditionnelle.**
 Une nouvelle PKE mathématique sur le module `6 × 256` a été définie avec

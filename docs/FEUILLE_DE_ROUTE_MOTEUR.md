@@ -6,11 +6,27 @@ sept jeux distincts, mêmes conventions par modèle. La correction et les
 tailles ont été calculées, rejouées et contre-vérifiées dans une capsule
 locale. Plusieurs profils passent C05 sous CBD idéal indépendant, sans
 preuve pour SHAKE fixé ; un autre reste indécidable avec la borne obtenue.
-Le banc de résistance doit maintenant remplir ses paires et la décision
-intégrée doit conserver les cas non calculés. Même un profil prometteur
+Le premier banc de résistance a rempli ses 28/28 cases et passé les
+contrôles, mais son modèle classique
+initial sort de sa plage d'ajustement pour tous les rangs 6. Deux profils
+sont défavorisés dans un autre modèle de sensibilité, tandis que trois
+restent incomplets. Un [addendum](ADDENDUM_SELECTION_R2_20261210.md)
+préenregistré ouvre une seconde sensibilité classique sans changer ce
+premier verdict. Cette seconde étude a rempli 14/14 cases et retrouvé le
+même tri directionnel, dans les limites d'un modèle asymptotique sans
+borne complète de mémoire ni composante de réduction exposée. La
+prochaine grande porte est un argument de construction IND-CCA applicable
+au profil exact, accompagné d'une cryptanalyse native au rang 6 et d'un
+budget de ressources complet. Même un profil prometteur
 restera à soumettre à une preuve propre à la construction, aux coûts et à
 la décapsulation adaptative avant tout moteur R2. **Aucun R2 n'est encore
 sélectionné ; R1 demeure inchangé et C01 concret ouvert.**
+
+Dans la grille étudiée, A6 mérite d'être examiné en priorité pour cette
+prochaine preuve : il partage le tuple de clé de A et gagne de la marge
+de correction dans le modèle idéal pour 32 octets de chiffré structurel
+de plus. La compression modifiée change cependant le chiffré à analyser ;
+cette priorité de recherche n'est ni un choix de R2 ni un feu vert de code.
 
 **21 novembre 2026 — nouvelle piste R2, sélection suspendue.** Une PKE
 mathématique révisée sur `6 × 256`, `q=13313`, `CBD(1)` et chiffré non
