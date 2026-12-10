@@ -1,6 +1,6 @@
 # Current research scope and the conditional C01 argument
 
-Scope statement updated 21 November 2026. **MLKEM-1536 Core** develops the
+Scope statement updated 10 December 2026. **MLKEM-1536 Core** develops the
 working experimental profile `KEM1536-DEV-Q7681-R1`, with six polynomials
 of 256 coefficients. The number 1536 counts coefficients; it is not a
 security-bit rating or a standardized ML-KEM parameter set.
@@ -13,11 +13,32 @@ its final cryptographic freeze is deferred, and it is not production-qualified.*
 M24–M28 are the latest numbered, scoped **C01 research** blocks. M23 remains
 the latest numbered engine qualification cycle, following M20–M22. Neither
 kind of result closes concrete C01.
-Later post-M28 blocks and the 20–21 November C01/R2 studies are unnumbered;
-they are the newest research. M10 remains the delivered engine reference. M15 is
+Later post-M28 blocks, the 20–21 November C01/R2 studies and the 10 December
+R2 parameter campaign are unnumbered; the December campaign is the newest
+research. M10 remains the delivered engine reference. M15 is
 the frozen public replay lot, not the project's current milestone. These
 numbers label work packages rather than engine versions or security levels.
 The M16 note below is historical.
+
+## R2 parameter campaign — 10 December
+
+The [pre-registered selection protocol](PROTOCOLE_SELECTION_R2.md) fixes
+eight profiles and seven distinct hardness tuples, with ML-KEM-1024 and R1
+as separate references. Its correction/size screen has passed local replay,
+seal verification and independent decoder review. Under ideal independent
+CBD sampling and lossless `u`, R1 and three revised parameter profiles
+meet the project C05 bound; one revised profile's available upper bound
+does not decide C05. A prior compressed profile remains a negative
+control under its earlier model. The November Naor–Yung design retains
+universal algebraic correctness on its stated support, with two
+ciphertexts required for that route. These are distinct proof scopes,
+not a combined security level.
+
+The parameter comparison must also pass matched resistance estimates and
+a construction-specific security argument. **No R2 is selected by the
+correction screen. Concrete C01 for the running R1 engine remains open.**
+The engine, key and ciphertext formats and API are unchanged. The local
+evidence capsule is outside the public export.
 
 ## R2 architecture hypothesis — 21 November
 

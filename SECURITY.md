@@ -13,8 +13,17 @@ The `M` numbers identify work packages, not versions or certification levels.
 M10 remains the delivered engine reference. M15 is the historical public
 replay lot pinned to its original source commit. M23 is the latest numbered
 engine qualification cycle; M28 is the latest numbered C01 research cycle.
-Post-M28 blocks and the 20–21 November 2026 C01/R2 studies are unnumbered and are
-the most recent work. **Concrete C01 is still open; R1 is experimental.**
+Post-M28 blocks, the 20–21 November 2026 C01/R2 studies and the 10 December
+R2 parameter campaign are unnumbered. The December campaign is the newest
+work. **Concrete C01 is still open; R1 is experimental.**
+
+The December [R2 selection protocol](docs/PROTOCOLE_SELECTION_R2.md) was
+published before new resistance acquisitions. Its local correction screen
+passes replay, source checks and independent decoder review, but its
+probabilistic certificates apply to ideal independent noise and specified
+compression. They do not prove fixed-SHAKE behavior, IND-CCA security or
+an R2 implementation. No R2 is selected by this screen. The current R1
+engine, its formats and production status are unchanged.
 
 The latest R2 study proves universal correction only for a *revised
 mathematical* rank-six PKE with `q=13313`, `CBD(1)` and no compression.

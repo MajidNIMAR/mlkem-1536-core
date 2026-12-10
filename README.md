@@ -15,6 +15,8 @@ evidence needed to examine its evolution.
 [Specification](docs/SPECIFICATION_DEV_Q7681_R1.md) ·
 [Engine and API guide](docs/MOTEUR_KEM_R1.md) ·
 [Research report](docs/RAPPORT_RECHERCHE.md) ·
+[R2 selection protocol](docs/PROTOCOLE_SELECTION_R2.md) ·
+[R2 sensitivity addendum](docs/ADDENDUM_SELECTION_R2_20261210.md) ·
 [Current status — C01 construction gates](docs/ETAT_RECHERCHE_C01.md) ·
 [Verification and test record](docs/TESTS_AND_EVIDENCE.md) ·
 [Historical M15 research archive](docs/ETAT_RECHERCHE_M15.md) ·
@@ -26,7 +28,7 @@ evidence needed to examine its evolution.
 
 [![Main-branch checks](https://github.com/MajidNIMAR/mlkem-1536-core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MajidNIMAR/mlkem-1536-core/actions/workflows/ci.yml)
 
-## Project checkpoint — 21 November 2026
+## Project checkpoint — 10 December 2026
 
 The `M` numbers identify **work packages, not releases or engine versions**.
 They have not gone back to M15:
@@ -38,17 +40,28 @@ They have not gone back to M15:
 | Engine qualification | M23 | Latest numbered, scoped PC/AArch64 qualification work; detailed later records are local |
 | C01 security research | M28 | Latest numbered, scoped C01 work; subsequent Blocks 1–4 and the 20–21 November studies are unnumbered |
 
-The **latest work** is a conditional R2 architecture study following the
-21 November two-world CCA reduction and R2 candidate screen. It proves
-universal decoding correctness for a revised mathematical rank-six PKE,
-but gives no complete security bound. The concrete R1 security argument
-**C01 remains open**. Later M numbers do not
+The **latest work** is a pre-registered R2 parameter comparison across eight
+profiles, including ML-KEM-1024 and R1 as separate witnesses. Its completed
+correction screen has been replayed and independently checked within an
+ideal independent-noise model; resistance and construction security are
+separate gates. The November R2 architecture study also proves universal
+decoding correctness for a revised mathematical rank-six PKE, but gives no
+complete security bound. The concrete R1 security argument **C01 remains
+open**. Later M numbers do not
 certify security or change the experimental status of R1. The two engine CI
 jobs check current `main`; the separate M15 job replays its historical
 snapshot. See the [C01 scope](docs/ETAT_RECHERCHE_C01.md) and
 [verification record](docs/TESTS_AND_EVIDENCE.md).
 
-## Current research status — C01 construction gates, 21 November 2026
+## Current research status — C01 construction gates, 10 December 2026
+
+The December [R2 selection protocol](docs/PROTOCOLE_SELECTION_R2.md) fixes
+the profiles, model pairing, correction target and verdict vocabulary before
+new resistance acquisition. The correction capsule and an independent
+decoder review agree within the stated ideal model. A candidate that passes
+this screen is **not** an R2 KEM choice: its matched resistance and an
+applicable construction-specific IND-CCA argument remain separate gates.
+R1 code, formats and API are unchanged, and concrete C01 stays open.
 
 A revised mathematical rank-six, degree-256 base PKE now has a universal
 correction certificate for `q=13313`, independent `CBD(1)` noise and

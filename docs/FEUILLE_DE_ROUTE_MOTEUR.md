@@ -1,5 +1,17 @@
 # Du dossier de faisabilité au moteur KEM
 
+**10 décembre 2026 — porte paramétrique R2.** La comparaison a été
+préenregistrée avant les nouvelles estimations de résistance : huit profils,
+sept jeux distincts, mêmes conventions par modèle. La correction et les
+tailles ont été calculées, rejouées et contre-vérifiées dans une capsule
+locale. Plusieurs profils passent C05 sous CBD idéal indépendant, sans
+preuve pour SHAKE fixé ; un autre reste indécidable avec la borne obtenue.
+Le banc de résistance doit maintenant remplir ses paires et la décision
+intégrée doit conserver les cas non calculés. Même un profil prometteur
+restera à soumettre à une preuve propre à la construction, aux coûts et à
+la décapsulation adaptative avant tout moteur R2. **Aucun R2 n'est encore
+sélectionné ; R1 demeure inchangé et C01 concret ouvert.**
+
 **21 novembre 2026 — nouvelle piste R2, sélection suspendue.** Une PKE
 mathématique révisée sur `6 × 256`, `q=13313`, `CBD(1)` et chiffré non
 compressé possède maintenant une preuve de correction pour tout son

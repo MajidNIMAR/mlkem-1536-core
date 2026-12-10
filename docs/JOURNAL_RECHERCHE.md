@@ -1,5 +1,26 @@
 # Journal de recherche — KEM 1536
 
+## 10 décembre 2026 — sélection R2, protocole figé et correction contrôlée
+
+La grille de huit profils et les conventions de comparaison ont été
+préenregistrées dans [le protocole R2](PROTOCOLE_SELECTION_R2.md) au commit
+`6883370`, publié séparément au commit public `2babfbc` avant les nouveaux
+calculs de résistance. Les trois jobs de la CI de ce commit ont réussi.
+Le volet correction/tailles a été exécuté et scellé localement, puis relu
+indépendamment. Dans son modèle CBD idéal indépendant, R1, A, A6 et C
+franchissent C05 ; A est proche du seuil et B reste indécidable avec la
+borne supérieure acquise. P0 et le profil Naor–Yung jouent leurs rôles de
+contrôles dans leurs périmètres respectifs. Aucun profil R2 n'est choisi
+sur la seule correction. Le moteur R1, ses formats et API sont inchangés ;
+C01 concret reste ouvert.
+
+Les quatre premiers jobs témoins ont confirmé que le modèle classique
+initial sort de sa plage d'ajustement pour R1. Il est donc conservé sans
+classement ferme. L'empreinte d'un protocole local de sensibilité
+supplémentaire a été engagée dans un [addendum public](ADDENDUM_SELECTION_R2_20261210.md)
+avant les nouveaux jobs correspondants. Ce second volet ne modifie aucun
+résultat du premier.
+
 ## 21 novembre 2026 — piste R2 Naor–Yung, condition de correction acquise
 
 Le tri R2 précédent a été prolongé par une construction mathématique

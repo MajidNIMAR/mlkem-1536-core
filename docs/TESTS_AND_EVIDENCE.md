@@ -1,17 +1,30 @@
 # Selected verification and test record
 
-Documentation updated 21 November 2026 for `KEM1536-DEV-Q7681-R1`.
+Documentation updated 10 December 2026 for `KEM1536-DEV-Q7681-R1`.
 The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
 
-The most recent work is the unnumbered R2 architecture study of 21 November,
-following the unnumbered C01 proof studies. M24–M28
+The most recent work is the unnumbered R2 parameter campaign of 10 December,
+following the R2 architecture study of 21 November and the unnumbered C01
+proof studies. M24–M28
 are the latest numbered scoped C01 research blocks; M20–M23 are the latest
 numbered scoped engine qualification cycles. Post-M28 Blocks 1–4 and the
 later C01 studies are separate research work. M10 remains the delivered
 engine reference. M15 is the historical public replay lot, not the current
 project milestone. M18 and M19 retain their historical outcomes.
+
+The December correction capsule checks a frozen eight-profile grid, exact
+rational bounds in its ideal independent-sampler model, all residues of the
+final compression and structural ciphertext sizes. Its separate verifier
+and SHA-256 seal pass. An independent reader reconstructed the decoding
+intervals and compression errors for the revised moduli, and confirmed
+that the close-to-threshold profile has only about 0.68 bit of certified
+margin. The pre-registration was published before the new resistance
+acquisition and its three GitHub CI jobs passed. These checks do **not**
+replay an R2 engine, test fixed SHAKE as an ideal source, or prove a CCA
+security level. The detailed capsule remains local and excluded from
+GitHub; R1 code and binary are unchanged.
 
 The R2 candidate's parameter reader checked primality, a 512th root,
 structural byte counts, a negative control at the preceding NTT-friendly

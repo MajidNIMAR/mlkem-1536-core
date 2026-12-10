@@ -1,5 +1,47 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — campagne de sélection paramétrique R2 préenregistrée.**
+Le [protocole](PROTOCOLE_SELECTION_R2.md) a été figé au commit de recherche
+`6883370` puis publié au commit `2babfbc` avant l'acquisition des nouvelles
+estimations ; les trois jobs de sa [CI](https://github.com/MajidNIMAR/mlkem-1536-core/actions/runs/48443560293)
+ont réussi. Il fixe
+huit profils, dont ML-KEM-1024, R1 et deux contrôles négatifs, pour sept jeux
+distincts de paramètres de résistance. Les tailles, la correction et les
+coûts modélisés sont des portes distinctes ; aucune moyenne entre elles ne
+peut sélectionner une construction.
+
+Le premier volet est terminé et conservé dans la capsule locale
+`r2-candidate-correction-001`. Son lecteur et son sceau passent ; une
+contre-lecture a vérifié séparément les intervalles du décodeur et les
+erreurs de compression. Sous un échantillonnage CBD **idéal indépendant**,
+avec `u` non compressé, R1 et les profils A, A6 et C satisfont la borne de
+correction C05 dans le modèle indiqué. A n'a qu'environ `0,68` bit de marge
+dans cette borne, tandis que A6 en a `12,78` pour 32 octets de chiffré
+structurel supplémentaires. A et A6 partagent le même tuple de clé pour
+le banc de résistance ; la compression du chiffré change toutefois le KEM
+à analyser et ne permet pas de déclarer A6 supérieur globalement. Pour B,
+la borne supérieure
+obtenue ne suffit pas à décider C05 ; elle ne prouve aucun échec réel. Le
+témoin P0 est rejeté dans son modèle antérieur et le témoin Naor–Yung garde
+sa correction algébrique universelle dans son support déclaré, avec deux
+chiffrés dans la construction envisagée. Le calcul des tailles est
+structurel, avant un éventuel habillage KEM et une preuve non interactive.
+
+Ces certificats portent sur la correction honnête de PKE mathématiques,
+pas sur SHAKE fixé, la décapsulation adaptative ni une sécurité IND-CCA.
+Le volet de résistance doit être apparié aux mêmes conventions pour chaque
+profil, puis confronté à une preuve propre à la construction avant tout
+choix ou code R2. R1 et son C01 concret restent inchangés et expérimentaux.
+
+Les quatre premières cases témoins de résistance ont révélé qu'un des
+modèles classiques initiaux est hors de sa plage d'ajustement documentée
+pour R1. Le coût affiché est conservé comme exploratoire et ne sert pas au
+verdict ferme. Un [addendum public](ADDENDUM_SELECTION_R2_20261210.md)
+engage l'empreinte d'une seconde analyse classique, figée avant ses propres
+calculs ; elle ne remplace ni le premier protocole ni ses résultats. La
+méthode détaillée reste locale conformément au périmètre de publication,
+ce qui limite la reproductibilité publique de ce volet.
+
 **21 novembre 2026 — piste R2 à correction universelle et conversion KEM conditionnelle.**
 Une nouvelle PKE mathématique sur le module `6 × 256` a été définie avec
 `q=13313`, des coefficients de bruit `CBD(1)` indépendants et des chiffrés
