@@ -83,6 +83,18 @@ jobs:
         shell: bash
         run: .tools/research-venv/bin/python -B research/smoke_m10_package.py
 
+  c01-fo-replay:
+    name: Replay conditional FO proof (Ubuntu)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Replay pinned EasyCrypt proof and R1 adapter
+        shell: bash
+        env:
+          C01_WORK_ROOT: ${{ runner.temp }}
+        run: sh research/reproducibility/c01_fo/replay.sh "$C01_WORK_ROOT/c01-fo-public-ci"
+
   m15-reproducibility-windows:
     name: Historical M15 replay (Windows)
     runs-on: windows-latest
