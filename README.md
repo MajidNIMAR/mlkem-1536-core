@@ -19,6 +19,7 @@ evidence needed to examine its evolution.
 [R2 sensitivity addendum](docs/ADDENDUM_SELECTION_R2_20261210.md) ·
 [Native resistance study protocol](docs/ENGAGEMENT_ANALYSE_NATIVE_R2_20261210.md) ·
 [Current status — C01 construction gates](docs/ETAT_RECHERCHE_C01.md) ·
+[Conditional classical FO argument](docs/ARGUMENT_FO_CONDITIONNEL_R1.md) ·
 [Verification and test record](docs/TESTS_AND_EVIDENCE.md) ·
 [Historical M15 research archive](docs/ETAT_RECHERCHE_M15.md) ·
 [Frozen M15 Windows replay lot](research/reproducibility/m15/implementation/README.md) ·
@@ -32,17 +33,18 @@ evidence needed to examine its evolution.
 ## Project checkpoint — 10 December 2026
 
 A newly examined [machine-checked FO security proof](https://eprint.iacr.org/2024/843)
-provides a promising **conditional classical** route for a R1 KEM game
-with decapsulation after the challenge. Its generic construction has the same high-level key binding,
-reencryption and implicit-rejection shape as the running engine. A separate
-R1 PKE argument, a bounded ideal-model correctness lemma and a small
-Rust/reference correspondence check have been replayed and internally
-counter-read. The published proof has **not** been instantiated or
-machine-checked for R1; extending its one-stage game to the project's
-prechallenge decapsulation game, the reduction resources, native hardness premises
-and transfer to fixed SHA3/SHAKE remain open. **Concrete C01 remains open,
-and R1 is experimental.** The detailed findings are in the
-[C01 research status](docs/ETAT_RECHERCHE_C01.md).
+provides a promising **conditional classical** route for R1. Its generic
+construction has the same high-level key binding, reencryption and
+implicit-rejection shape as the running engine. A separately checked game
+bridge covers the local prechallenge queries when the challenge derivation
+is ideal. The R1 PKE argument, bounded ideal-model correctness lemma and
+small Rust/reference correspondence check have been replayed and internally
+counter-read. The published proof has **not** been machine-instantiated for
+R1; full reduction resources, native hardness premises and transfer to the
+fixed derivation remain open. **Concrete C01 remains open, and R1 is
+experimental.** The detailed findings are in the
+[C01 research status](docs/ETAT_RECHERCHE_C01.md) and the
+[conditional FO note](docs/ARGUMENT_FO_CONDITIONNEL_R1.md).
 
 The `M` numbers identify **work packages, not releases or engine versions**.
 They have not gone back to M15:

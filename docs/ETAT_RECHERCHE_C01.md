@@ -15,8 +15,8 @@ the latest numbered engine qualification cycle, following M20–M22. Neither
 kind of result closes concrete C01.
 Later post-M28 blocks, the 20–21 November C01/R2 studies and the 10 December
 R2 and exact-R1 C01 audits are unnumbered. The native and fixed-function
-theorem screen below precedes the formal FO route. M10 remains the delivered engine
-reference. M15 is the frozen public replay lot, not the project's current
+theorem screen follows the newer formal FO route. M10 remains the delivered
+engine reference. M15 is the frozen public replay lot, not the project's current
 milestone. These numbers label work packages rather than engine versions or
 security levels.
 The M16 note below is historical.
@@ -34,7 +34,10 @@ oracle-query budget. An independent internal counter-reading checked the
 corrected conditional calculation.
 The published CCA game starts the adversary after the challenge; the local
 two-stage game also permits decapsulation before it. A separate game bridge
-and its probability and resource costs remain to be established.
+now bounds this difference under PKE correctness in the ideal-derivation
+game. The [conditional FO note](ARGUMENT_FO_CONDITIONNEL_R1.md) gives the
+resulting classical formula and a reproducible arithmetic check. Its
+cryptographic advantage premises and complete reduction costs remain open.
 
 A separate R1 PKE IND-CPA bridge now distinguishes uniform-matrix ideal
 games from the exact seeded, fixed-function setting. A bounded ideal-role
@@ -45,10 +48,11 @@ reference on a small synthetic corpus. These results connect the proof
 route to the construction and tested program behavior, but they do not prove
 universal program equivalence or qualify the compiled engine.
 
-The generic proof still needs an R1-specific instantiation with shared
-public roles, complete reduction time and memory, quantitative native and
-generator assumptions, and an independent argument for the fixed
-SHA3/SHAKE functions. A separate [Isabelle/AFP PKE
+The fixed-PKE route still needs an R1-specific formal instantiation,
+complete reduction time and memory, quantitative native and generator
+assumptions, and an independent argument for fixed `G`. The separate
+uniform-matrix ideal route additionally requires a proof with shared
+public roles. A separate [Isabelle/AFP PKE
 formalization](https://isa-afp.org/entries/CRYSTALS-Kyber_Security.html)
 was also screened; its model is different from R1 and supplies no direct
 KEM IND-CCA bound here. Recent MLWE-method publications likewise provide

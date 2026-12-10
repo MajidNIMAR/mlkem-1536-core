@@ -1,12 +1,24 @@
 # Journal de recherche — KEM 1536
 
+## 10 décembre 2026 — pont pré-défi et note FO conditionnelle
+
+Un pont de jeux distinct compare le jeu CCA local à deux étapes et le jeu
+à défi initial de la preuve FO, lorsque la dérivation `G` est idéale.
+Le lecteur et la contre-lecture du lemme passent dans ce périmètre. La
+[note FO publique](ARGUMENT_FO_CONDITIONNEL_R1.md) donne la borne composée
+du PKE R1 fixé avec ses hypothèses CPA, COR et PRF séparées ; un script
+rejoue son arithmétique rationnelle. Les avantages chiffrés, les ressources
+des réductions et le passage à la dérivation fixée restent ouverts.
+**C01 concret reste ouvert.**
+
 ## 10 décembre 2026 — voie FO formelle, PKE et programme R1
 
 Une preuve générique EasyCrypt du KEM complet a été confrontée à la
 construction R1. La correspondance de forme a été contrôlée, avec le
 plafond total de requêtes et la convention d'avantage du texte primaire.
 La lecture du jeu source précise que sa décapsulation adversariale commence
-après le défi ; le jeu local à requêtes préalables exige un pont distinct.
+après le défi ; le jeu local à requêtes préalables reçoit le pont distinct
+consigné ci-dessus.
 Une première valeur de plafond a été corrigée avant scellement ; la
 contre-lecture indépendante confirme le calcul corrigé dans son périmètre.
 Un pont IND-CPA du PKE distingue les modèles de matrice et de graines ; un

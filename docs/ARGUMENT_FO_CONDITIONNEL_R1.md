@@ -1,0 +1,99 @@
+# R1 — argument FO classique conditionnel
+
+**État : argument de construction conditionnel ; C01 concret ouvert.**
+Cette note présente un résultat pour `KEM1536-DEV-Q7681-R1` avec une seule
+clé honnête et un adversaire classique. Elle ne donne aucun niveau de
+sécurité acquis pour le moteur Rust ou pour SHA3/SHAKE fixés.
+
+## Jeu et source du théorème
+
+R1 emploie le PKE exact de la [spécification](SPECIFICATION_DEV_Q7681_R1.md) :
+rang 6, degré 256, `q=7681`, bruit CBD(3), `u` exact et `v` comprimé.
+Dans le jeu analysé ici, `KG`, `A`, `N`, `H` et `J` sont les fonctions
+déterministes du programme. **Seule** la dérivation `G(m,H(ek))`, qui
+produit la clé et la graine de chiffrement, est remplacée par une
+fonction aléatoire indépendante. Cette substitution définit un jeu de
+recherche ; elle n'est pas une propriété démontrée de SHA3-512.
+
+Le [théorème 4 d'Almeida et al.](https://eprint.iacr.org/2024/843)
+borne la transformation FO pour un PKE correct et IND-CPA et une fonction
+de rejet satisfaisant son hypothèse PRF. Sa preuve EasyCrypt porte sur
+sa spécification générique et ses instanciations, pas sur notre code R1.
+Son jeu CCA donne le défi avant l'activation de l'adversaire et permet
+ensuite la décapsulation adaptative. Le jeu local autorise également des
+requêtes avant le défi. Un lemme de couplage distinct borne le passage
+entre ces deux jeux, sous correction du PKE et message de défi uniforme.
+
+## Borne de construction
+
+Soit `Δ` l'écart absolu entre les probabilités de sortie dans les deux
+mondes du défi. Le théorème publié utilise le biais de victoire ; la
+conversion vers `Δ` multiplie son membre droit par deux. Posons
+`q_G` le nombre **total** de requêtes directes à la dérivation,
+`q_D,pre` le nombre maximal de requêtes Decaps avant le défi, et
+`Q=6q_G+10`. Pour le jeu à dérivation idéale et le PKE fixé, la
+composition papier donne, sous les conditions de jeu et de terminaison :
+
+```text
+Δ_deux_étapes ≤ 2 ε_J + 2(Q+1) δ_COR
+                + 4(2q_G+2)/2^256 + 2q_D,pre/2^256
+                + 8 ε_CPA.
+```
+
+`ε_CPA` borne le biais IND-CPA du PKE exact pour tous les adversaires
+induits par la réduction. `δ_COR` borne l'échec de chiffrement pour
+ces adversaires de correction **et** celui créé par le pont pré-défi ;
+ils reçoivent la clé PKE privée et choisissent le message avant le tirage
+des coins. `ε_J` est l'avantage PRF contextuel du rejet `J(z,c)` avec
+`z` uniforme secret. Les trois avantages doivent être évalués aux
+ressources complètes des adversaires produits, pas seulement à celles
+de l'adversaire CCA initial. Le coefficient `Q` est une perte de preuve,
+pas un compte d'opérations. Le plafond `q_D` des requêtes Decaps
+**totales** (avant et après le défi) entre dans ces ressources, même
+s'il n'apparaît pas explicitement dans le membre droit de la formule.
+
+Deux ponts de jeux précisent les hypothèses du PKE :
+
+```text
+ε_CPA ≤ ε_KG,CPA + ε_Enc,CPA + ε_HMLWE6 + ε_HMLWE7
+δ_COR ≤ δ_004 + ε_KG,COR + ε_Enc,COR,   δ_004 < 2^-310.
+```
+
+Les termes `HMLWE6/7` concernent la matrice produite par SHAKE128 à
+partir de la graine publique R1 ; ils ne sont pas les jeux à matrice
+uniforme. Les avantages `KG` et `Enc` mesurent leurs expansions dans
+les **contextes différents** CPA et COR, avec les autres fonctions
+publiques accessibles. La seconde ligne ne reprend pas une hypothèse
+CPA dans un jeu où l'adversaire connaît la clé privée. La borne
+`δ_004` est le [certificat de bruit](LIEN_CERTIFICAT_PROGRAMME_R1.md)
+pour des bruits CBD(3) indépendants ; les deux avantages COR sont
+nécessaires pour revenir aux sorties fixées du programme.
+
+Sous les plafonds illustratifs `q_G=2^16`, `q_D≤2^16` et donc
+`q_D,pre≤2^16`, on a
+`Q=393226`. Le [lecteur arithmétique](../research/check_fo_conditional.py)
+vérifie que la partie connue de la borne est très inférieure à `2^-130`.
+Par exemple, les trois **conditions supplémentaires** suivantes
+suffiraient à obtenir `Δ_deux_étapes<2^-128` dans ce seul jeu à `G` idéal :
+
+```text
+ε_J < 2^-131
+ε_KG,COR + ε_Enc,COR < 2^-130 / [2(Q+1)]
+ε_KG,CPA + ε_Enc,CPA + ε_HMLWE6 + ε_HMLWE7 < 2^-133.
+```
+
+**Aucune de ces trois conditions n'est établie pour R1 aux ressources
+composées.** Le nombre `128` est ici un seuil de calcul conditionnel,
+pas un niveau de sécurité mesuré, prouvé ou revendiqué.
+
+## Périmètre restant à établir
+
+La preuve générique n'a pas été instanciée et vérifiée mécaniquement pour
+les types, distributions et encodages R1. Un inventaire des opérations
+visibles de ses réductions existe, mais il manque un budget complet en
+temps, mémoire, préparation et requêtes sur une cible précise. Un petit
+rejeu Rust/référence confirme des cas de fonctionnement sans prouver
+l'équivalence universelle du programme. Le transfert de `G` aléatoire
+vers SHA3-512 fixé, les avantages cryptographiques ci-dessus et une
+analyse quantique applicable restent ouverts. **C01 concret demeure
+ouvert ; R1 reste expérimental et non qualifié pour la production.**

@@ -14,8 +14,12 @@ synthetic full exchanges and 25 modified-ciphertext cases. The finite replay
 does not establish formal equivalence, fixed-function security or a native
 hardness bound. A source-pinned Isabelle PKE screen and a recent MLWE-method
 screen also passed their readers without supplying a direct R1 CCA theorem.
-The published FO game exposes decapsulation after the challenge; the local
-prechallenge game requires an additional reduction not verified in this lot.
+The published FO game exposes decapsulation after the challenge. A separate,
+source-pinned bridge now accounts for the local prechallenge queries in the
+ideal-derivation game; its limited checker and an independent reading pass.
+The [public conditional FO note](ARGUMENT_FO_CONDITIONNEL_R1.md) has a
+standalone exact-fraction arithmetic reader. These checks do not assign
+values to the remaining cryptographic advantages.
 No engine code or format changed; concrete C01 remains open.
 
 Three additional private C01 dossiers have passing source-pinned arithmetic

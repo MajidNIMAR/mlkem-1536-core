@@ -1,10 +1,20 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — borne FO conditionnelle à deux étapes.** Un pont de
+jeux distinct raccorde les requêtes de décapsulation préalables au jeu
+FO publié lorsque la dérivation du défi est idéale. Sa preuve, son lecteur
+et sa contre-lecture sont conservés localement. La
+[note publique](ARGUMENT_FO_CONDITIONNEL_R1.md) expose la formule pour
+le PKE R1 fixé et un vérificateur de son arithmétique. Les avantages
+PRG, Hashed-MLWE et PRF requis n'ont pas de borne validée aux ressources
+composées, et `G` fixé n'est pas couvert. **C01 concret reste ouvert.**
+
 **10 décembre 2026 — nouvelle voie de composition IND-CCA.** Une preuve
 générique [EasyCrypt FO](https://eprint.iacr.org/2024/843) a été confrontée
 au KEM R1 exact et à son programme. Sa forme couvre le défi et la
 décapsulation adaptative après celui-ci ; le passage au jeu local qui
-autorise aussi la décapsulation préalable reste à démontrer. Les conventions d'avantage et le
+autorise aussi la décapsulation préalable est traité dans la note
+conditionnelle ci-dessus. Les conventions d'avantage et le
 plafond total de requêtes ont été corrigés puis contre-lus. Un pont IND-CPA
 du PKE R1 distingue les jeux idéaux des hypothèses nécessaires pour les
 fonctions fixées. Un lemme de correction à rôles idéaux et un contrôle
