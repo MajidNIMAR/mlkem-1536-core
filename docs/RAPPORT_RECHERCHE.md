@@ -1,5 +1,25 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — décision sur une voie de preuve C01.** Un lemme
+propre au R1 fixé montre que la simulation de Decaps par un extracteur
+qui ne voit que l'état public indépendant du message ne suffit pas à
+rendre le saut adaptatif
+petit sous la seule hypothèse que la clé du défi passif est cachée. Cette
+hypothèse passive n'est pas démontrée pour R1 et ne remplace pas une
+hypothèse Module-LWE indépendante. Le résultat ne couvre ni les
+simulateurs disposant d'une interface plus riche ni une réduction directe ;
+il ne décrit aucun défaut du moteur. Le dossier local conserve trois
+versions, un contrôle fini et son sceau. **C01 concret reste ouvert.**
+
+**10 décembre 2026 — criblage quantique complémentaire et erratum.**
+Les autres énoncés du résultat primaire récent ont été confrontés aux
+jeux idéaux exacts de R1. Un résultat partiel s'applique à un sous-problème,
+mais le passage au défi complet et un coût quantique chiffrable ne sont pas
+établis. La contre-lecture a détecté une condition omise dans la première
+version locale ; celle-ci est conservée et un erratum versionné, relu et
+scellé remplace son verdict. Aucun niveau de résistance ou d'attaque pour
+R1 n'est déduit de ce criblage. **C01 concret reste ouvert.**
+
 **10 décembre 2026 — simulateur physique de référence.** Une réalisation
 exécutable de la partie publique de l'inverseur de la réduction a été
 comparée à un petit corpus Rust historique gelé et à la référence Python.

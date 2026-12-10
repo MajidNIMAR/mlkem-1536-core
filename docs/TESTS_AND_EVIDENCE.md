@@ -5,6 +5,17 @@ The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
 
+A fixed-function proof-route lemma passed its pinned-source reader, a
+finite convention check and an integrity seal. It narrows the class of
+public-view Decaps simulators that can close the adaptive hop under a
+passive premise of the same KEM. It does not derive that premise from
+Module-LWE, exclude richer reductions or establish C01.
+
+A further quantum-theorem screen has a preserved first seal, a versioned
+erratum, a second seal and an independent arithmetic countercheck. The
+correction changes one scoped applicability verdict but supplies no
+complete R1 challenge cost, fixed-function argument or C01 bound.
+
 The public-simulator adapter has 84 functional assertions on three frozen
 historical Rust cases and an independent Python oracle. Its 40 timing,
 eight memory and nine scan processes were rerun with the same conventions;
@@ -39,7 +50,8 @@ project milestone. M18 and M19 retain their historical outcomes.
 The December quantum-literature screen pins a primary PDF and checks the
 stated applicability conditions of one theorem for both R1 ideal games.
 Its local reader and seal pass. It supplies no R1 quantum attack cost or
-upper bound on resistance; other theorem routes are unassessed.
+upper bound on resistance; a separate screen addresses other statements
+without deriving a complete cost.
 
 Five more private C01 capsules have passing readers and seals: the
 classical ideal-game numerical composition, the shared-random-permutation

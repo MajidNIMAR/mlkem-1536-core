@@ -1,5 +1,24 @@
 # Journal de recherche — KEM 1536
 
+## 10 décembre 2026 — limite d'une route de simulation C01
+
+Le dossier privé `c01-fixed-decaps-barrier-20261210` formalise une limite
+conditionnelle de la simulation publique dans le jeu adaptatif de R1 fixé.
+Le résultat porte sur une interface précise et ne prouve ni faiblesse du
+KEM ni impossibilité des voies plus riches. La prémisse passive reste une
+obligation du même KEM, sans borne autonome acquise. Les trois versions,
+le rejeu fini et les sceaux sont conservés. **C01 concret reste ouvert.**
+
+## 10 décembre 2026 — criblage complémentaire et correction conservée
+
+Un dossier local examine les autres énoncés du résultat quantique récent.
+La contre-lecture a trouvé une condition manquante dans le premier
+calcul. Le dossier initial scellé reste intact. Son dossier v2 conserve
+l'erratum, les nouveaux calculs et un second sceau.
+Un contrôle indépendant confirme la correction. La portée positive reste
+limitée à un sous-problème idéal : aucun coût quantique complet pour R1
+ni borne IND-CCA du moteur n'en suit. **C01 concret reste ouvert.**
+
 ## 10 décembre 2026 — adaptateur exécutable et mesures locales
 
 Le dossier privé `c01-physical-adapter-20261210` réalise la partie publique

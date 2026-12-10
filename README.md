@@ -68,9 +68,19 @@ binary qualification.
 A newly published quantum-lattice result is now included in the literature
 screen. Two theorem applicability checks found no direct numerical
 instantiation for the exact R1 games. This is not a bound on R1's quantum
-resistance; other routes require separate analysis. A separately pinned
+resistance. A separately pinned
 modern native-attack estimator failed its predeclared witness calibration,
 so no R1 cost or security level was imported from it.
+The remaining theorem statements in that paper were also screened in a
+separate local study. A counter-reading corrected an omitted condition in
+its initial version; both versions are retained. The corrected scope gives
+no complete R1 attack cost or IND-CCA bound.
+
+A separate fixed-function proof study rules out one narrowly specified
+public-view Decaps simulation as a route to a small adaptive error under
+its own passive-security premise. It leaves richer simulations and direct
+proofs open and does not identify a defect in the engine. **Concrete C01
+remains open.**
 
 An unnumbered **exact-R1 C01 audit** now joins the existing conditional
 argument, a quantified resistance gate and the six fixed primitive roles

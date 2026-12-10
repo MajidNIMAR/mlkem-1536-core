@@ -22,6 +22,14 @@ The M16 note below is historical.
 
 ## Quantitative C01 follow-up — 10 December
 
+A construction-specific lemma checks one proposed path from passive
+security to adaptive Decaps for fixed SHA3/SHAKE R1. Under its explicitly
+limited public-view simulator interface, the error cannot be made small
+merely by assuming the passive key is hidden. That passive premise is
+itself unproved for R1; the lemma does not rule out stronger simulators,
+non-black-box arguments or a direct reduction. It is a decision about a
+proof route, not a finding of KEM weakness or a C01 closure.
+
 A second checked theorem in the recent quantum-lattice paper also fails
 to instantiate directly at the two exact ideal R1 game dimensions. Its
 primary theorem, arithmetic replay and independent counter-reading are
@@ -31,6 +39,13 @@ was also acquired under a protocol fixed before results. Its published
 witness was not reproduced within the declared tolerance; the protocol
 therefore stopped before generating R1 cost claims. Both negative outcomes
 are preserved. Neither supplies the native advantage bounds needed for C01.
+
+A separate scan of the paper's remaining theorem statements found a scoped
+partial result for an ideal subproblem, without a justified transfer to
+R1's full challenge or a concrete quantum cost. An independent reading
+found an omitted condition in the first local screen. The original sealed
+record is preserved; a versioned erratum, replay and counter-reading pass.
+Neither the initial screen nor its correction closes C01.
 
 An executable public simulator for the reduction's cache and Decaps replies
 has been checked against a small frozen historical Rust corpus and the
@@ -45,8 +60,9 @@ as a whole.
 
 A recent [primary quantum-lattice publication](https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf)
 was checked against the exact R1 dimensions. The scoped local reader
-finds no direct numerical instantiation from one examined theorem; other
-routes and an R1-specific quantum cost remain unassessed. The
+finds no direct numerical instantiation from one examined theorem; the
+other statements have the separate scoped screen above, while an
+R1-specific quantum cost remains unavailable. The
 [CIRG assessment](https://cirg.org/statements/1/) concerns standardized
 parameter sets and is not imported as an R1 security finding.
 
