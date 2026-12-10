@@ -14,14 +14,30 @@ M24–M28 are the latest numbered, scoped **C01 research** blocks. M23 remains
 the latest numbered engine qualification cycle, following M20–M22. Neither
 kind of result closes concrete C01.
 Later post-M28 blocks, the 20–21 November C01/R2 studies and the 10 December
-R2 and exact-R1 C01 audits are unnumbered; the C01 audit is the newest
-research line, now extended by the quantitative follow-up below. M10 remains the delivered
-engine reference. M15 is
+R2 and exact-R1 C01 audits are unnumbered. The C01 audit and its quantitative
+follow-up are the newest research. M10 remains the delivered engine reference. M15 is
 the frozen public replay lot, not the project's current milestone. These
 numbers label work packages rather than engine versions or security levels.
 The M16 note below is historical.
 
 ## Quantitative C01 follow-up — 10 December
+
+A recent [primary quantum-lattice publication](https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf)
+was checked against the exact R1 dimensions. The scoped local reader
+finds no direct numerical instantiation from one examined theorem; other
+routes and an R1-specific quantum cost remain unassessed. The
+[CIRG assessment](https://cirg.org/statements/1/) concerns standardized
+parameter sets and is not imported as an R1 security finding.
+
+The source envelope is now connected to the existing classical ideal-game
+reduction in a checked conditional numerical gate. A separate shared-random-
+permutation calculation now charges the sampler stop event explicitly; it
+also has a separately checked pathwise cap for the stopped KEM game under
+its typed roles and adversary budgets. A
+fixed-function seeded-PKE lemma covers only passive one-wayness under four
+unquantified independent premises. These statements have different games;
+they do not combine into fixed-function, adaptive IND-CCA security. Internal
+readers and counter-readings passed. **Concrete C01 remains open.**
 
 Three further local, sealed studies bound the classical reduction's source
 operations and joint correction budget under explicit ideal-game caps,

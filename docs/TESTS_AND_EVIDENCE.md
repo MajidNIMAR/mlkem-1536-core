@@ -16,6 +16,22 @@ later C01 studies are separate research work. M10 remains the delivered
 engine reference. M15 is the historical public replay lot, not the current
 project milestone. M18 and M19 retain their historical outcomes.
 
+The December quantum-literature screen pins a primary PDF and checks the
+stated applicability conditions of one theorem for both R1 ideal games.
+Its local reader and seal pass. It supplies no R1 quantum attack cost or
+upper bound on resistance; other theorem routes are unassessed.
+
+Five more private C01 capsules have passing readers and seals: the
+classical ideal-game numerical composition, the shared-random-permutation
+conditional calculation, the explicit stop accounting in that ideal
+model, the pathwise cap for its stopped KEM game, and the fixed-function
+seeded-PKE one-wayness lemma. Internal
+counter-readings checked their separate games and arithmetic. The first
+requires native advantage bounds at full resources; the ideal-permutation
+route has a scoped pathwise call cap for the KEM game; the PKE lemma
+does not cover the KEM challenge or adaptive Decaps. None is a security
+level for the executed R1 engine.
+
 Three additional local C01 readers and SHA-256 seals passed for the source
 operation envelope, fixed-function theorem screen and two exact native
 games. A separate internal reader checked their stated scope. The native

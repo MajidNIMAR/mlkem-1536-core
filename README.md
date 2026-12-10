@@ -49,6 +49,19 @@ resource costs, native advantage bounds and fixed-function transfer are
 still missing; one evaluated method is not a security level. **Concrete
 C01 remains open; R1 is experimental.** The engine is unchanged.
 
+Further checked conditional work connects those source counts to the
+classical ideal-game reduction, examines a shared random-permutation model,
+accounts for the sampler stop event in that model, and isolates a passive
+seeded-PKE statement for fixed functions. The ideal model's stopped KEM
+call cap is also checked under its declared interface and budgets. Their
+premises remain unproved and their games do not combine into an IND-CCA
+claim for the executed R1. The [research status](docs/ETAT_RECHERCHE_C01.md)
+tracks the precise boundaries.
+
+A newly published quantum-lattice result is now included in the literature
+screen. No R1-specific quantum cost follows from the theorem checked here;
+the remaining routes require separate analysis.
+
 An unnumbered **exact-R1 C01 audit** now joins the existing conditional
 argument, a quantified resistance gate and the six fixed primitive roles
 under one source scope. Its three local dossiers have passing readers and
@@ -63,7 +76,7 @@ Its parameters and construction differ from R1, so its
 correctness and resistance results do not transfer here. This project
 makes no claim of exclusive use of extended ML-KEM dimensions.
 
-The **latest work** evaluates a separate single-ciphertext R2 architecture
+A separate December study evaluates a single-ciphertext R2 architecture
 after the parameter screen. Its mathematical correction was recomputed.
 **Erratum, 10 December:** a recheck of the source theorem found a
 transcription error in the initial quantitative proof-term screen. Its

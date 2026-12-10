@@ -1,5 +1,36 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — veille quantique actualisée.** Le
+[résultat primaire publié fin novembre](https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf)
+et l'[évaluation indépendante du CIRG](https://cirg.org/statements/1/)
+ont été confrontés à la dimension et aux distributions de R1. Un
+théorème précis du texte ne s'instancie pas directement aux deux jeux
+retenus ; les autres voies du travail et leur coût pour R1 n'ont pas
+été établis. L'appréciation publique concernant les paramètres
+standardisés ne se transfère pas automatiquement à notre profil.
+Le dossier local conserve le PDF épinglé, le contrôle exact, son lecteur
+et son sceau. **Aucune borne quantique R1 nouvelle n'est créditée.**
+
+**10 décembre 2026 — composition conditionnelle et raccord semé.** La
+réduction classique à fonctions idéales et son vecteur de ressources ont
+été intégrés dans une condition numérique contrôlée et contre-lue. Ce
+calcul dit quelle borne il faudrait démontrer pour les deux jeux de
+résistance au budget composé ; il ne démontre pas cette borne. Un corollaire
+séparé en permutation aléatoire partagée a été calculé sous les mêmes
+plafonds. Un dossier ultérieur facture explicitement l'événement d'arrêt
+du sampler dans ce modèle. Un inventaire séparé, contrôlé et relu,
+établit que le plafond total des appels n'est pas atteint dans le jeu
+KEM arrêté pour la classe d'adversaires, les rôles typés et les budgets
+pathwise déclarés. Ce résultat ne calibre pas les ressources physiques
+des réductions et ne s'étend pas aux appels bruts de longueur arbitraire.
+Le pont vers Keccak-f fixé n'en découle pas. Un lemme distinct établit une
+chaîne conditionnelle pour la résistance passive du PKE semé avec fonctions
+fixées, sous quatre hypothèses autonomes non chiffrées ; il ne traite ni
+la clé du défi KEM ni la décapsulation adaptative. Les lecteurs, sceaux et
+contre-lectures internes passent dans leurs portées respectives. Ces
+résultats ne donnent aucun niveau de sécurité au programme ; **C01 concret
+reste ouvert**.
+
 **10 décembre 2026 — prolongement quantitatif du dossier C01.** Un lecteur
 déterministe borne les opérations source de la réduction classique et le
 budget de correction des deux trajectoires dans un jeu idéal explicitement

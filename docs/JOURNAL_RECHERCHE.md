@@ -1,5 +1,35 @@
 # Journal de recherche — KEM 1536
 
+## 10 décembre 2026 — veille quantique de décembre
+
+La publication primaire récente sur les réseaux de module et
+l'[évaluation du CIRG](https://cirg.org/statements/1/) ont été ajoutées
+à la veille C01. Le dossier local `c01-quantum-watch-20261210` épingle
+la source et contrôle l'applicabilité d'un de ses théorèmes aux deux
+jeux R1. Cette voie précise ne fournit pas de coût directement
+instanciable ; les autres voies et tout coût R1 restent non évalués.
+Aucune conclusion tirée des paramètres ML-KEM standardisés n'est
+appliquée par analogie à R1. **C01 concret reste ouvert.**
+
+## 10 décembre 2026 — intégration conditionnelle et PKE semé
+
+Le dossier local `c01-integrated-bound-20261210` raccorde le budget source
+à la formule CCA idéale classique et chiffre une condition suffisante sur
+deux avantages MLWE encore inconnus. Le dossier
+`c01-ip-composed-20261210` compose ce résultat avec la borne multidébit
+en permutation aléatoire partagée. Le dossier
+`c01-stop-closure-20261210` comptabilise ensuite l'événement d'arrêt
+du sampler en jeu idéal. `c01-pathwise-n-20261210` ferme le compte du
+plafond externe dans le seul orchestrateur KEM arrêté, sous rôles
+typés et caps adverses pathwise ; le ledger des réductions reste séparé.
+Le dossier `c01-seeded-pke-bridge-20261210`
+formalise une chaîne passive pour le PKE semé avec fonctions fixées, sous
+quatre avantages autonomes sans valeur acquise. Les lecteurs, sceaux et
+contre-lectures internes passent. Ces trois énoncés ont des modèles
+différents et ne se combinent pas en une preuve du moteur R1 : la clé du
+défi avec coins corrélés, Decaps adaptative, les budgets physiques et le
+passage à Keccak-f fixé restent ouverts. **C01 concret reste ouvert.**
+
 ## 10 décembre 2026 — ressources, primitives fixées et jeux natifs
 
 Trois capsules locales supplémentaires prolongent l'audit C01 :
