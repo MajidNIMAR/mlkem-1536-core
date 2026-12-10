@@ -16,7 +16,7 @@ sh "$here/bootstrap.sh" "$workdir"
 export C01_WORKDIR="$workdir"
 export PATH="$workdir/cvc5-extract/cvc5-Linux-x86_64-static/bin:$workdir/z3-extract/z3-4.13.4-x64-glibc-2.35/bin:$PATH"
 
-for name in R1_Finite_Bytes32 R1_Enum_Card R1_Enum_Bound R1_Enum_Explicit R1_FO_Explicit Audit_R1_FO_Explicit R1_Ring R1_PKE_Algebra R1_PKE_Semantics R1_FO_Semantic_Adapter Audit_R1_PKE_FO; do
+for name in R1_Finite_Bytes32 R1_Enum_Card R1_Enum_Bound R1_Enum_Explicit R1_FO_Explicit Audit_R1_FO_Explicit R1_Ring R1_PKE_Algebra R1_PKE_Semantics R1_FO_Semantic_Adapter Audit_R1_PKE_FO R1_PreChallenge_Hit Audit_R1_PreChallenge_Hit; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
@@ -72,3 +72,25 @@ if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unexpected .eco cache after PKE replay' >&2; exit 1
 fi
 echo 'PASS conditional R1 PKE algebra and FO import audit'
+
+for name in R1_PreChallenge_Hit Audit_R1_PreChallenge_Hit; do
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$workdir/$name.log" 2>&1 || {
+    tail -n 25 "$workdir/$name.log" >&2
+    exit 1
+  }
+  if grep -q '\[critical\]' "$workdir/$name.log"; then
+    echo "critical diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+hit_audit="$workdir/Audit_R1_PreChallenge_Hit.log"
+for name in eps_msg_exact point_mass list_message_bound good_hit_implies_message_in_decryptions good_prechallenge_hit_bound prechallenge_hit_bound_with_correction independent_hit_bound; do
+  grep -q "^lemma $name:" "$hit_audit" || { echo "missing lemma: $name" >&2; exit 1; }
+done
+if grep -q '^axiom ' "$hit_audit"; then
+  echo 'unexpected axiom in printed prechallenge audit' >&2; exit 1
+fi
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after prechallenge replay' >&2; exit 1
+fi
+echo 'PASS conditional prechallenge hit and FO import audit'

@@ -23,13 +23,24 @@ Une contre-lecture a observé un échec au premier passage sur une obligation de
 
 L'extension algébrique a rencontré le même arrêt intermittent dans la preuve amont avant d'atteindre ses nouveaux fichiers. Le bootstrap porte le délai local du solveur de 5 à 30 secondes par obligation, sans modifier les sources du théorème ; l'essai interrompu est conservé séparément. Ce réglage sert à stabiliser le rejeu sous charge, pas à renforcer l'énoncé cryptographique.
 
-Le rejeu compile les sources génériques épinglées, les lemmes de finitude, d'énumération explicite et de cardinalité des 32 octets, puis les deux adaptateurs et leurs audits d'import. Il exige l'absence de cache `.eco` avant et après compilation et vérifie que les neuf obligations techniques du premier clone, `conclusion_fo_mlkem` et le lemme cardinal sont présentés comme **lemmes**. Le second audit vérifie les définitions de `kg_total`, `enc_total` et `decrypt_total`, ainsi que les identités algébriques importées. Les autres prémisses ne deviennent pas des conclusions numériques par cette opération.
+Le rejeu compile les sources génériques épinglées, les lemmes de finitude, d'énumération explicite et de cardinalité des 32 octets, puis les deux adaptateurs et leurs audits d'import. Il vérifie ensuite un lemme séparé de rencontre pré-défi et son import indépendant. Il exige l'absence de cache `.eco` avant et après compilation et vérifie que les neuf obligations techniques du premier clone, `conclusion_fo_mlkem` et le lemme cardinal sont présentés comme **lemmes**. Le second audit vérifie les définitions de `kg_total`, `enc_total` et `decrypt_total`, ainsi que les identités algébriques importées. Les autres prémisses ne deviennent pas des conclusions numériques par cette opération.
 
 ## Pont PKE algébrique
 
 `R1_Ring.ec` fixe `q=7681` et le quotient par `X^256+1`. `R1_PKE_Algebra.ec` fixe le rang 6 et les équations de génération, chiffrement et déchiffrement ; son lemme de bruit annule le produit matrice–secret. `R1_PKE_Semantics.ec` compose ces équations avec les tailles sérialisées et la suite de nonces R1. Le second clone FO utilise ces fonctions définies, et `Audit_R1_PKE_FO.ec` les importe séparément.
 
 Les fonctions d'expansion et d'échantillonnage, les codecs 13/5 bits, l'encodage du message, le hachage de la clé publique et le rejet sont encore **déclarés**. Il manque notamment la preuve de terminaison de l'échantillonneur, les allers-retours des codecs, une borne de correction pour les sorties effectives, les avantages CPA/COR au budget induit et l'équivalence au moteur Rust. Le modèle QROM et les fonctions fixées ne sont pas couverts par ce lot.
+
+## Rencontre pré-défi : portée du lemme
+
+`R1_PreChallenge_Hit.ec` traite un message uniforme de 32 octets tiré **après** la liste des chiffrés déjà demandés. Pour une clé secrète, une liste de taille au plus `q_pre` et une fonction de défi fixées avant ce tirage, il prouve :
+
+```text
+Pr[le chiffré du défi figure dans la liste]
+  ≤ Pr[erreur de déchiffrement sur ce défi] + q_pre/2^256.
+```
+
+Le résultat est valable pour une fonction de défi arbitraire dans cette portée. `Audit_R1_PreChallenge_Hit.ec` l'importe dans un second fichier. Le conditionnement sur un prétranscript adaptatif et le couplage des deux jeux CCA restent un argument séparé, non vérifié par ce lemme. Le terme de correction n'est pas chiffré pour la PKE fixée de R1 ; aucune borne IND‑CCA finale n'en découle.
 
 ## Sources et portée
 

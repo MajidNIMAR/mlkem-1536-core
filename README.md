@@ -45,7 +45,10 @@ and a typed adapter for R1 object sizes has passed a separate EasyCrypt
 import check. An explicit 32-byte message enumeration and the required
 cardinality condition also have machine-checked lemmas. A second adapter
 defines the R1 ring and rank-six PKE algebra and checks the decryption-error
-identity. Seeded sampling, codecs and fixed hash operations remain abstract:
+identity. A separate machine-checked lemma bounds a prechallenge ciphertext
+encounter by the PKE correction term and the size of the prior query list;
+the complete two-phase CCA coupling remains a separate argument. Seeded
+sampling, codecs and fixed hash operations remain abstract:
 this is not a proof of the executed R1 algorithms. Full reduction resources, native
 hardness premises and transfer to the fixed derivation remain open.
 **Concrete C01 remains open, and R1 is experimental.** The detailed findings are in the

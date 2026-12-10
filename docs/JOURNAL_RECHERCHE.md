@@ -13,6 +13,14 @@ Un audit séparé donne des plafonds pour des structures
 de données de la réduction, mais ne borne pas ses coûts complets.
 Les sources du moteur sont inchangées. **C01 concret reste ouvert.**
 
+Un lemme EasyCrypt supplémentaire traite un message de défi frais après
+une liste préalable fixée. Il borne la rencontre avec le futur chiffré par
+la probabilité d'erreur de déchiffrement plus `q_pre/2^256`. Son import
+indépendant et un rejeu neuf depuis archive Git épinglée passent ; les
+tentatives interrompues restent consignées. Le couplage des jeux CCA à
+deux phases n'est pas formalisé par ce lemme, et la correction R1 exacte
+reste sans borne applicable.
+
 ## 10 décembre 2026 — totalisation mathématique et jeux natifs exacts
 
 Une PKE de comparaison bornée, distincte du moteur Rust, rend explicite

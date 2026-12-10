@@ -25,9 +25,16 @@ modules and independent import audit replayed in a fresh tree after a
 source-level proof-tactic correction: 31, 53, 97, 125, and 18 obligations
 respectively. This proves an algebraic decryption-error identity and a
 compression-residual identity, while seeded sampling, codecs and Rust
-equivalence remain open. The dedicated Ubuntu [FO replay CI job](https://github.com/MajidNIMAR/mlkem-1536-core/actions/runs/48506435362)
-first passed on commit `b665d62`; its initial version covered the typed
-adapter, and the next published run will also cover this algebraic adapter.
+equivalence remain open. The dedicated Ubuntu FO replay CI job first passed
+with the typed adapter on [commit `b665d62`](https://github.com/MajidNIMAR/mlkem-1536-core/actions/runs/48506435362)
+and then passed with both adapters on [commit `dab85ef`](https://github.com/MajidNIMAR/mlkem-1536-core/actions/runs/48509929235).
+
+The separate prechallenge encounter lemma passed 95/95 EasyCrypt obligations
+and a 24/24 independent import audit in a pinned fresh tree. A second reader
+replayed it on the first attempt, with no `.eco` proof cache. The result
+retains an unquantified R1 decryption-error term and does not formalize the
+complete two-phase CCA coupling. The public FO package includes the source
+and replay commands; hosted CI for this addition is pending on its next commit.
 
 The bounded mathematical sampler comparison and the exact seeded-matrix
 game audit each pass a pinned-source reader and an integrity check.

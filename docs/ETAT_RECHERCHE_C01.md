@@ -34,6 +34,13 @@ engine or numerical R1 security bound. A separate resource audit gives
 deterministic table contracts for the reductions while leaving the full
 program budgets open. **Concrete C01 remains open.**
 
+A separate EasyCrypt lemma now bounds a prechallenge ciphertext encounter
+for a fixed prior list and challenge function chosen before a fresh uniform
+32-byte message. Its right-hand side retains the actual PKE decryption-error
+probability plus `q_pre/2^256`. An independent import and fresh replay pass.
+This does not machine-check the complete two-phase CCA game coupling or
+quantify the R1 correction term. **Concrete C01 remains open.**
+
 A further source-pinned audit defines a **mathematical bounded-sampler
 comparison**, separate from the Rust engine. In the ideal matrix-role
 model, its termination event has an exact probability bound; transfer to

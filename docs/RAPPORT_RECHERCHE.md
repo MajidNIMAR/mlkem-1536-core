@@ -13,6 +13,13 @@ abstraits ; ce n'est pas une preuve du moteur Rust. Un audit distinct
 borne des opérations de tables de la réduction, sans coût physique complet.
 Le moteur reste inchangé et **C01 concret reste ouvert**.
 
+**10 décembre 2026 — événement pré-défi.** Un lemme EasyCrypt vérifie,
+pour une liste et une fonction de défi fixées avant le message uniforme,
+`Pr[rencontre] ≤ Pr[erreur de déchiffrement] + q_pre/2^256`. L'import depuis
+un second fichier et un rejeu indépendant d'une archive épinglée passent.
+Ce lemme ne formalise pas le couplage complet du jeu CCA à deux phases et
+ne fournit pas la probabilité d'erreur de la PKE fixée. **C01 reste ouvert.**
+
 **10 décembre 2026 — totalisation conditionnelle et résistance native.**
 Une capsule privée relie, sous hypothèse chiffrée distincte, le R1 à une
 PKE mathématique de comparaison dont l'échantillonnage est borné. Le

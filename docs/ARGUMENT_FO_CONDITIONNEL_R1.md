@@ -100,6 +100,11 @@ abstraites ; le programme Rust n'est pas formellement rattaché. Son
 permet de vérifier cette portée. Un inventaire des opérations
 visibles de ses réductions existe ; un complément borne leurs appels PKE
 source-visibles et une branche de repli, après contre-lecture interne.
+Un lemme EasyCrypt séparé borne désormais la rencontre pré-défi pour une
+liste et une fonction de défi fixées avant un message uniforme de 32 octets :
+`Pr[rencontre] ≤ Pr[erreur de déchiffrement] + q_pre/2^256`. Il n'intègre pas
+l'état de l'adversaire et les deux phases du jeu CCA ; ce raccord reste un
+argument papier conditionnel, avec correction R1 non chiffrée.
 Il manque toujours un budget complet en
 temps, mémoire, préparation et requêtes sur une cible précise. Un petit
 rejeu Rust/référence confirme des cas de fonctionnement sans prouver
