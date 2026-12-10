@@ -5,6 +5,15 @@ The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
 
+The bounded mathematical sampler comparison and the exact seeded-matrix
+game audit each pass a pinned-source reader and an integrity check.
+Independent internal readings checked their stated arithmetic and scope.
+A further adversarial reading reran the conditional FO and sampler
+calculations without finding a material discrepancy in the classical
+ideal-derivation scope. The comparison PKE is not the shipped Rust engine;
+its fixed-function event, the native advantages, composed resources and
+program equivalence remain unproved. Concrete C01 remains open.
+
 A further private lot has passing source-pinned readers and integrity
 checks for the source-visible FO reduction call caps, the numerical
 thresholds of fixed-function premises, and the applicability scope of a

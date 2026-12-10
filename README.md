@@ -54,6 +54,13 @@ checks do not supply those assumptions, a complete physical reduction
 budget, or a proof for fixed SHA3/SHAKE. The research status and test record
 state the exact limits.
 
+A further bounded mathematical comparison clarifies the sampler's
+termination condition without changing the shipped engine. A separate
+review of the exact seeded-matrix games keeps their unknown advantages
+distinct from historical attack-cost estimates. An adversarial internal
+reading found no material error in the declared conditional classical
+argument. None of these results supplies a concrete C01 security level.
+
 The `M` numbers identify **work packages, not releases or engine versions**.
 They have not gone back to M15:
 

@@ -1,5 +1,18 @@
 # Journal de recherche — KEM 1536
 
+## 10 décembre 2026 — totalisation mathématique et jeux natifs exacts
+
+Une PKE de comparaison bornée, distincte du moteur Rust, rend explicite
+une obligation de terminaison de la voie FO. Son calcul idéal et son
+couplage conditionnel sont vérifiés puis contre-lus ; la valeur requise
+pour les fonctions fixées demeure inconnue. Une seconde capsule remet
+les deux jeux de résistance sur la matrice semée exacte de R1, sans
+transformer le coût d'une méthode connue en borne générale d'avantage.
+Une contre-lecture contradictoire de la chaîne FO ne relève pas d'écart
+matériel dans son périmètre classique conditionnel. Les lecteurs et
+sceaux passent. Aucun code ni format du moteur n'a changé ; **C01
+concret reste ouvert.**
+
 ## 10 décembre 2026 — ressources FO et hypothèses fixées
 
 Trois dossiers locaux complémentaires ont été vérifiés et contre-lus.

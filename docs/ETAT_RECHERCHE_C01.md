@@ -23,6 +23,17 @@ The M16 note below is historical.
 
 ## FO resource and fixed-primitive follow-up — 10 December
 
+A further source-pinned audit defines a **mathematical bounded-sampler
+comparison**, separate from the Rust engine. In the ideal matrix-role
+model, its termination event has an exact probability bound; transfer to
+the fixed sampler remains an unproved assumption. A distinct native-game
+audit retains the seeded matrix actually used by R1 and declines to turn
+costs of known methods into a bound on all adversaries. A new adversarial
+internal reading recomputed the FO coefficients and the sampler coupling
+without finding a material issue in the declared classical ideal-`G`
+scope. All three reviews preserve the open fixed-function, full-resource,
+program-equivalence and quantum obligations. **Concrete C01 remains open.**
+
 Three locally retained, source-pinned studies have now been counter-read
 separately. The first gives a bounded paper-level realization of a formal
 fallback in the generic FO proof and counts the PKE calls visible in its

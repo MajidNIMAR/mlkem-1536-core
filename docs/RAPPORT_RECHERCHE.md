@@ -1,5 +1,17 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — totalisation conditionnelle et résistance native.**
+Une capsule privée relie, sous hypothèse chiffrée distincte, le R1 à une
+PKE mathématique de comparaison dont l'échantillonnage est borné. Le
+lecteur et une contre-lecture indépendante vérifient le calcul dans le
+modèle idéal ; aucune borne de l'événement correspondant n'est acquise
+pour les fonctions fixées. Une capsule native distincte définit les jeux
+à matrice semée exacte et précise les ressources encore nécessaires ;
+elle ne tire pas de niveau de sécurité d'estimateurs d'attaque. Une
+nouvelle lecture contradictoire recalcule la chaîne FO et ses limites
+sans écart matériel dans la portée classique conditionnelle. Le moteur
+reste inchangé et **C01 concret reste ouvert**.
+
 **10 décembre 2026 — compléments à la voie FO.** Une capsule privée
 épingle les sources de la réduction générique, donne des plafonds pour
 ses appels PKE visibles et remplace sur papier un repli formel par un
