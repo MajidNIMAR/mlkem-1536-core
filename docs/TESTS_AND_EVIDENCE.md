@@ -5,22 +5,36 @@ The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
 
-The most recent work is the unnumbered R2 architecture and native-resistance
-screens of 10 December, following the R2 parameter campaign of the same day,
-following the R2 architecture study of 21 November and the unnumbered C01
-proof studies. M24–M28
+The most recent unnumbered work is the exact-R1 C01 audit and the R2
+architecture and native-resistance screens of 10 December. The parameter
+campaign preceded them, following the 21 November R2 study and C01 proof
+studies. M24–M28
 are the latest numbered scoped C01 research blocks; M20–M23 are the latest
 numbered scoped engine qualification cycles. Post-M28 Blocks 1–4 and the
 later C01 studies are separate research work. M10 remains the delivered
 engine reference. M15 is the historical public replay lot, not the current
 project milestone. M18 and M19 retain their historical outcomes.
 
+The three exact-R1 C01 dossiers have passing proof-route, native-gate and
+fixed-role readers and SHA-256 seals. They check source bindings, a
+conditional resource formula, theorem applicability and the distinction
+between ideal and fixed primitives. The missing quantitative premises are
+explicit. These checks do not prove a concrete IND-CCA level; details stay
+in the local retained dossiers.
+
+A pinned primary-paper and repository check records the recent Kaiburr
+comparison. The paper and public repository descriptions were read;
+its proof files and tests were not independently rerun. Its different
+parameters are not used as R1 evidence.
+
 The separate architecture capsule recorded seven exploratory mathematical
 rows, exact correction fractions and structural sizes. A second internal
 reading of the source theorem found a transcription error in the initial
 quantitative theorem-term screen. Those threshold verdicts are withdrawn;
-its reader and seal are being corrected. The algebraic checks remain
-separate. These are mathematical checks in an ideal model; they are not new
+the corrected reader, a separate internal recalculation and the new seal pass.
+None of the seven original splits meets the first illustrative bound
+threshold. The algebraic checks remain separate. These are mathematical
+checks in an ideal model; they are not new
 engine tests, a measured security level or a complete IND-CCA bound.
 The private capsule remains outside the public export.
 

@@ -41,11 +41,28 @@ They have not gone back to M15:
 | Engine qualification | M23 | Latest numbered, scoped PC/AArch64 qualification work; detailed later records are local |
 | C01 security research | M28 | Latest numbered, scoped C01 work; subsequent Blocks 1–4 and the 20–21 November studies are unnumbered |
 
+An unnumbered **exact-R1 C01 audit** now joins the existing conditional
+argument, a quantified resistance gate and the six fixed primitive roles
+under one source scope. Its three local dossiers have passing readers and
+seals. No independent native advantage bound or applicable fixed-function
+transfer was obtained; the newer theorem examined is not a direct proof
+for R1. **Concrete C01 therefore remains open.**
+
+[Kaiburr](https://eprint.iacr.org/2026/2730) is relevant public prior work:
+its authors study the 6 × 256 dimension and publish
+[implementations](https://github.com/cryptojedi/kaiburr) for larger ranks.
+Its parameters and construction differ from R1, so its
+correctness and resistance results do not transfer here. This project
+makes no claim of exclusive use of extended ML-KEM dimensions.
+
 The **latest work** evaluates a separate single-ciphertext R2 architecture
 after the parameter screen. Its mathematical correction was recomputed.
 **Erratum, 10 December:** a recheck of the source theorem found a
 transcription error in the initial quantitative proof-term screen. Its
-threshold verdicts are withdrawn pending corrected replay.
+original threshold verdicts are withdrawn. The corrected local replay and
+a separate recalculation agree: none of the seven initially displayed
+splits passes the first illustrative theorem-term threshold. This result
+concerns the bound, not a measured weakness of the KEM.
 The larger public view still lacks a resource-matched resistance bound,
 and the fixed-function instantiation is unqualified. **No R2 construction
 is selected or implemented; concrete C01 for R1 remains open.**
@@ -85,9 +102,9 @@ ciphertext and shared internal work across message blocks. An exact
 correction calculation and a conditional passive-security reduction were
 recorded with a separate internal review. The initial quantitative use
 of a published theorem has been withdrawn under the erratum above and is
-being recalculated. This is a candidate for further analysis, not a finished
-R2 KEM or a proof for fixed
-SHA3/SHAKE. See the [research report](docs/RAPPORT_RECHERCHE.md).
+replaced by the corrected local replay. This is a candidate for further
+analysis, not a finished R2 KEM or a proof for fixed SHA3/SHAKE. See the
+[research report](docs/RAPPORT_RECHERCHE.md).
 
 The December [R2 selection protocol](docs/PROTOCOLE_SELECTION_R2.md) fixes
 the profiles, model pairing, correction target and verdict vocabulary before

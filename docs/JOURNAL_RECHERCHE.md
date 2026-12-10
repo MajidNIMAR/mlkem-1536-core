@@ -1,5 +1,23 @@
 # Journal de recherche — KEM 1536
 
+## 10 décembre 2026 — audit consolidé C01 du R1 exécuté
+
+La construction exacte, les ressources de la réduction, les deux hypothèses
+de résistance nécessaires et les rôles SHA3/SHAKE fixés ont été recroisés
+dans trois dossiers locaux `c01-closure-audit-20261210/{proof,native,fixed}`.
+Leurs lecteurs et sceaux passent. L'examen d'un théorème plus récent a
+écarté son application directe à R1. Il manque toujours une borne native
+au budget complet et un passage non circulaire aux fonctions fixées.
+La preuve conditionnelle antérieure garde sa portée ; **C01 concret n'est
+pas fermé**. Le code moteur, les formats et les paramètres sont inchangés.
+
+La veille a ajouté la publication primaire
+[Kaiburr](https://eprint.iacr.org/2026/2730) et son code public comme
+comparateur de rangs étendus. Elle analyse la dimension 6 × 256 sans
+livrer ce profil précis comme moteur sélectionné. Les paramètres et la
+preuve de correction de ce travail ne sont pas ceux de R1 ; aucune
+transposition n'est créditée.
+
 ## 10 décembre 2026 — construction R2 exploratoire à chiffré unique
 
 Le résultat `NO_R2_SELECTED` de la grille paramétrique a conduit à une
@@ -9,7 +27,9 @@ chiffré partagée entre plusieurs blocs. La correction, les tailles et les
 termes explicites d'une réduction IND-CCA ont été calculés initialement.
 **Erratum du 10 décembre :** le contrôle du théorème primaire a trouvé une
 erreur de transcription dans cette dernière partie ; ses seuils sont
-retirés et son lecteur est en correction. La correction algébrique et les
+retirés. Le lecteur corrigé, un recalcul distinct et le nouveau sceau
+passent ; aucun des sept découpages initiaux ne franchit le premier seuil
+diagnostique sous le budget illustratif. La correction algébrique et les
 tailles restent séparément vérifiées. Le dossier local
 `r2-multilane-architecture-001` conserve cette correction de manière traçable.
 

@@ -14,12 +14,29 @@ M24–M28 are the latest numbered, scoped **C01 research** blocks. M23 remains
 the latest numbered engine qualification cycle, following M20–M22. Neither
 kind of result closes concrete C01.
 Later post-M28 blocks, the 20–21 November C01/R2 studies and the 10 December
-R2 parameter, architecture and native-resistance studies are unnumbered;
-the two latter studies are the newest research. M10 remains the delivered
+R2 and exact-R1 C01 audits are unnumbered; the C01 audit is the newest
+research. M10 remains the delivered
 engine reference. M15 is
 the frozen public replay lot, not the project's current milestone. These
 numbers label work packages rather than engine versions or security levels.
 The M16 note below is historical.
+
+## Exact-R1 C01 closure audit — 10 December
+
+Three sealed local dossiers now check the proof route, the exact-dimension
+resistance gate and the fixed SHA3/SHAKE roles against the running R1 source.
+The earlier conditional ROM/QROM argument retains its reviewed scope in
+the declared model. The required native advantages are not bounded at the complete
+post-reduction budget, and no noncircular transfer to the fixed functions
+was established. A newly examined theorem is not a direct fit for R1's
+PKE format. These are limits of the examined proof routes, not evidence
+of a break. **Concrete C01 remains open**; the engine is unchanged.
+
+The recent [Kaiburr study](https://eprint.iacr.org/2026/2730) examines
+the 6 × 256 dimension and releases implementations at larger ranks. It is
+a useful comparator, but its parameters and proof do not establish R1's
+correctness, native resistance or fixed-function IND-CCA bound. No claim
+of uniqueness follows from the present literature screen.
 
 ## R2 architecture screen — 10 December
 
@@ -29,10 +46,13 @@ ciphertext with shared work across several message blocks. Exact
 correction arithmetic and a conditional passive reduction were checked.
 **Erratum, 10 December:** the initial quantitative screen of a ROM/QROM
 IND-CCA theorem contained a transcription error. Its threshold verdicts
-are withdrawn until corrected replay. The necessary native resistance
+are withdrawn and replaced by corrected local replay and a separate
+recalculation. None of the seven original splits passes the first
+illustrative theorem-term threshold. This limits the proof bound, not the
+measured security of the KEM. The necessary native resistance
 advantages, full reduction resources, rejection primitive and fixed-function
-transfer are not established. The local capsule records the initial study,
-with its quantitative reader under correction; it does
+transfer are not established. The local capsule records the original
+calculation and its amendment, with a passing reader and seal; it does
 not select or implement R2. The running R1 engine and concrete C01 status
 are unchanged.
 

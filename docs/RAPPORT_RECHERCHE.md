@@ -1,5 +1,24 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — audit de fermeture C01 pour R1 exact.** Trois dossiers
+locaux distincts contrôlent la route de preuve, la porte de résistance
+quantitative et les six rôles SHA3/SHAKE réellement utilisés. Leurs lecteurs
+et sceaux passent. La réduction conditionnelle conserve sa portée annoncée,
+mais les avantages de résistance requis ne sont pas bornés au budget composé
+et le transfert aux primitives fixées n'est pas établi. Un théorème récent
+examiné ne s'applique pas directement au format PKE du R1 exécuté. Les
+conclusions négatives portent sur ces voies de preuve, pas sur une attaque
+ou une faiblesse démontrée du moteur. **C01 concret reste ouvert** ; aucun
+niveau de sécurité supplémentaire n'est attribué.
+
+La veille primaire inclut désormais
+[Kaiburr (2026/2730)](https://eprint.iacr.org/2026/2730), qui étudie aussi
+la dimension 6 × 256 et [publie des moteurs](https://github.com/cryptojedi/kaiburr)
+pour des rangs plus élevés.
+Son modulus, sa loi de bruit et ses formats diffèrent de R1 : ses bornes
+ne sont pas transférées à notre moteur. L'existence de ce travail interdit
+toute revendication générale d'exclusivité sur les dimensions étendues.
+
 **10 décembre 2026 — étude d'une construction R2 distincte.** Après le
 criblage des paramètres, nous avons spécifié une famille mathématique à
 chiffré unique qui mutualise une partie du calcul entre plusieurs blocs de
@@ -10,13 +29,16 @@ les estimations antérieures du seul profil R1 ne peuvent pas y être
 substituées. **Erratum du 10 décembre :** une nouvelle lecture du théorème
 primaire a révélé une erreur de transcription dans le calcul initial de
 ses termes quantitatifs. Les verdicts de seuil correspondants sont retirés
-jusqu'au rejeu corrigé ; la correction algébrique reste un résultat distinct.
+et remplacés par un rejeu corrigé, contrôlé séparément. Aucun des sept
+découpages initiaux ne franchit le premier seuil diagnostique de ce théorème
+sous le budget illustratif. C'est une limite de cette borne, pas une mesure
+de la sécurité du KEM ; la correction algébrique reste un résultat distinct.
 Les hypothèses de résistance et de primitives fixes n'ont pas de borne
 suffisante. Le dossier local initial
 `r2-multilane-architecture-001` conserve spécification, sources,
-calculateur, résultats et revue ; sa partie théorème est en correction.
-L'étude est exploratoire, distincte de la
-grille R2 préenregistrée : **aucune construction R2 n'est sélectionnée**.
+calculateur, résultats, amendement et revue corrigée ; lecteur et sceau
+passent. L'étude est exploratoire, distincte de la grille R2 préenregistrée :
+**aucune construction R2 n'est sélectionnée**.
 Le moteur R1, ses formats et C01 concret restent inchangés.
 
 **10 décembre 2026 — contrôle du modèle natif à dimension réelle.** Un
