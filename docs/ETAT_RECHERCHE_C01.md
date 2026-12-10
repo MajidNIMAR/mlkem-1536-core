@@ -22,6 +22,27 @@ The M16 note below is historical.
 
 ## Quantitative C01 follow-up — 10 December
 
+A second checked theorem in the recent quantum-lattice paper also fails
+to instantiate directly at the two exact ideal R1 game dimensions. Its
+primary theorem, arithmetic replay and independent counter-reading are
+retained locally. This is a theorem-applicability result, not a finding of
+quantum resistance or absence of attack. A recent native-attack estimator
+was also acquired under a protocol fixed before results. Its published
+witness was not reproduced within the declared tolerance; the protocol
+therefore stopped before generating R1 cost claims. Both negative outcomes
+are preserved. Neither supplies the native advantage bounds needed for C01.
+
+An executable public simulator for the reduction's cache and Decaps replies
+has been checked against a small frozen historical Rust corpus and the
+independent Python reference. Its 84 functional assertions and 57 fresh
+measurement processes have local replay and an integrity seal. The memory
+report distinguishes resident working set, private committed usage and
+Python-traced allocations. The measurements do not certify worst-case time,
+full D6/D7 resources or fixed-function IND-CCA. A separate sealed check
+compiles the current Rust source and compares three synthetic cases with
+the adapter and reference; its small corpus does not qualify the binary
+as a whole.
+
 A recent [primary quantum-lattice publication](https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf)
 was checked against the exact R1 dimensions. The scoped local reader
 finds no direct numerical instantiation from one examined theorem; other

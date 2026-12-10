@@ -1,5 +1,30 @@
 # Journal de recherche — KEM 1536
 
+## 10 décembre 2026 — adaptateur exécutable et mesures locales
+
+Le dossier privé `c01-physical-adapter-20261210` réalise la partie publique
+du simulateur utilisé par l'argument conditionnel. Son lecteur rejoue
+84 contrôles sur un corpus Rust historique gelé et une référence Python ;
+57 processus frais fournissent des mesures de temps et de mémoire locales.
+Les campagnes pilotes, les trois notions de mémoire et les limites de
+provenance sont conservées. Le dossier ne mesure pas un pire cas universel
+ni le binaire Rust courant. Une capsule sœur compile la source Rust actuelle
+et confirme trois cas synthétiques contre l'adaptateur et la référence,
+sans conclure à une conformité générale. Le rattachement aux avantages natifs
+et aux fonctions fixées demeure ouvert : **C01 concret reste ouvert**.
+
+## 10 décembre 2026 — contrôle de théorème et calibration native
+
+Le dossier local `c01-quantum-theorem-c-20261210` épingle et rejoue
+l'applicabilité d'un second théorème du résultat quantique récent aux
+deux jeux R1. Sa condition préalable échoue aux paramètres fixés ; la
+contre-lecture indépendante confirme cette conclusion limitée. Le dossier
+`c01-ogilvie-20261210` conserve la calibration préfixée d'un estimateur
+natif récent. Le témoin publié n'est pas entièrement reproduit dans la
+tolérance annoncée ; aucun coût R1 n'a été retenu. Les verdicts et
+résultats négatifs sont conservés sans ajustement rétrospectif des critères.
+Le code moteur reste inchangé et **C01 concret reste ouvert**.
+
 ## 10 décembre 2026 — veille quantique de décembre
 
 La publication primaire récente sur les réseaux de module et

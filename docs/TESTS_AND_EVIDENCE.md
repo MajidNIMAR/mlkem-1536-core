@@ -5,6 +5,26 @@ The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
 
+The public-simulator adapter has 84 functional assertions on three frozen
+historical Rust cases and an independent Python oracle. Its 40 timing,
+eight memory and nine scan processes were rerun with the same conventions;
+its reader and seal pass. The report separates resident, committed private
+and Python-traced memory. That measurement does not execute the current
+Rust binary or establish a worst-case resource bound for the full reduction.
+A separate sealed current-source build matched the adapter and Python
+reference on three synthetic cases (30 assertions); this is a narrow
+source-to-adapter check, not full binary qualification.
+
+A second quantum-theorem applicability capsule passed its arithmetic reader,
+independent integer countercheck, source-pinning seal and separate internal
+counter-reading. Its theorem does not instantiate directly for the two exact
+R1 ideal games; it supplies no R1 quantum security bound. A pinned modern
+native-estimator capsule passed its integrity reader and seal, but failed
+the witness calibration set before acquisition. Its 24 declared states
+include no R1 cost. A separate internal reader checked the source witness,
+archived candidates and stop decision; it did not rerun a global search.
+Neither result closes C01 or changes the engine.
+
 The most recent unnumbered work is the quantitative C01 follow-up to the
 exact-R1 audit, following the R2 architecture and native-resistance screens
 of 10 December. The parameter

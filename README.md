@@ -44,9 +44,9 @@ They have not gone back to M15:
 The newest unnumbered C01 follow-up bounds source operations for the
 classical reduction under explicit ideal-game caps, checks candidate proof
 routes for the fixed functions, and examines both native Module-LWE games.
-The local readers, seals and internal counter-reading pass. The physical
-resource costs, native advantage bounds and fixed-function transfer are
-still missing; one evaluated method is not a security level. **Concrete
+The local readers, seals and internal counter-reading pass. Complete
+physical resource bounds, native advantage bounds and fixed-function
+transfer are still missing; one evaluated method is not a security level. **Concrete
 C01 remains open; R1 is experimental.** The engine is unchanged.
 
 Further checked conditional work connects those source counts to the
@@ -58,9 +58,19 @@ premises remain unproved and their games do not combine into an IND-CCA
 claim for the executed R1. The [research status](docs/ETAT_RECHERCHE_C01.md)
 tracks the precise boundaries.
 
+A local executable reference for the public decapsulation simulator has
+also been checked against frozen historical Rust vectors and an independent
+Python oracle. Its measured time and memory are machine observations,
+not bounds on the full reduction. A separate three-case check ties the
+adapter to a fresh build of the current Rust source; it is not a full
+binary qualification.
+
 A newly published quantum-lattice result is now included in the literature
-screen. No R1-specific quantum cost follows from the theorem checked here;
-the remaining routes require separate analysis.
+screen. Two theorem applicability checks found no direct numerical
+instantiation for the exact R1 games. This is not a bound on R1's quantum
+resistance; other routes require separate analysis. A separately pinned
+modern native-attack estimator failed its predeclared witness calibration,
+so no R1 cost or security level was imported from it.
 
 An unnumbered **exact-R1 C01 audit** now joins the existing conditional
 argument, a quantified resistance gate and the six fixed primitive roles

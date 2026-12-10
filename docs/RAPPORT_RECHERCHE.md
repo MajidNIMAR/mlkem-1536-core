@@ -1,5 +1,31 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — simulateur physique de référence.** Une réalisation
+exécutable de la partie publique de l'inverseur de la réduction a été
+comparée à un petit corpus Rust historique gelé et à la référence Python.
+Le lecteur relève 84 contrôles fonctionnels ; une campagne de 57 processus
+frais mesure séparément certaines opérations et la mémoire de ce PC.
+Le compte rendu distingue mémoire résidente, mémoire privée engagée et
+allocations Python, et conserve les campagnes pilotes. Le scellement, le
+rejeu et une contre-lecture interne séparée passent. Ces
+observations ne bornent pas le pire cas de la réduction complète, ni
+l'avantage des adversaires natifs. Une capsule sœur compare trois cas
+synthétiques d'une compilation fraîche du Rust courant avec l'adaptateur
+et la référence ; elle ne qualifie pas le binaire dans son ensemble.
+**C01 concret reste ouvert.**
+
+**10 décembre 2026 — contrôle complémentaire des modèles d'attaque.**
+Un second théorème du travail quantique récent a été vérifié sur les
+deux jeux idéaux exacts de R1. Le théorème examiné ne donne pas
+d'instanciation numérique directe à ces paramètres. Un contrôle séparé
+d'un estimateur natif récent a échoué à reproduire tous ses témoins
+publiés dans la tolérance fixée avant les résultats. Son protocole a donc
+arrêté l'acquisition avant tout coût R1. Les lecteurs, les sceaux et des
+contre-lectures internes séparées passent. La calibration a recalculé des
+candidats archivés, pas relancé une optimisation globale. Ces résultats ne bornent pas
+la résistance de R1 ni les avantages requis par la réduction. **C01
+concret reste ouvert.**
+
 **10 décembre 2026 — veille quantique actualisée.** Le
 [résultat primaire publié fin novembre](https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf)
 et l'[évaluation indépendante du CIRG](https://cirg.org/statements/1/)
