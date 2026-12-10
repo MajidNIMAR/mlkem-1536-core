@@ -91,10 +91,12 @@ pas un niveau de sécurité mesuré, prouvé ou revendiqué.
 Un adaptateur EasyCrypt typé a depuis été vérifié et importé séparément :
 il fixe les tailles des objets R1, la loi uniforme des messages et une
 énumération explicite dont le cardinal satisfait la condition du théorème
-pour les plafonds illustratifs. Les opérations PKE, les fonctions de
-hachage et le rejet restent abstraits. Il ne
-formalise ni les coefficients, ni les encodages canoniques, ni le programme
-Rust. Son [lot public de rejeu](../research/reproducibility/c01_fo/README.md)
+pour les plafonds illustratifs. Un second adaptateur fixe l'anneau
+`Z_7681[X]/(X^256+1)` et le rang 6, définit l'algèbre PKE et prouve
+l'identité du bruit de déchiffrement avant décodage. L'échantillonnage,
+les codecs, les fonctions de hachage et le rejet restent des interfaces
+abstraites ; le programme Rust n'est pas formellement rattaché. Son
+[lot public de rejeu](../research/reproducibility/c01_fo/README.md)
 permet de vérifier cette portée. Un inventaire des opérations
 visibles de ses réductions existe ; un complément borne leurs appels PKE
 source-visibles et une branche de repli, après contre-lecture interne.

@@ -26,9 +26,10 @@ The M16 note below is historical.
 A pinned, fresh-environment EasyCrypt replay now checks the generic FO
 theorem and an R1-sized typed adapter, including an independent import of
 the resulting lemma. The explicit message enumeration and the theorem's
-cardinality premise are proved for the stated illustrative caps. The PKE
-operations, fixed hashes and rejection are
-still uninterpreted in that adapter; it proves no equivalence to the Rust
+cardinality premise are proved for the stated illustrative caps. A second
+adapter defines the exact R1 ring and rank-six PKE algebra and proves the
+decryption-error identity. Seeded sampling, codecs, fixed hashes and rejection
+are still uninterpreted interfaces; it proves no equivalence to the Rust
 engine or numerical R1 security bound. A separate resource audit gives
 deterministic table contracts for the reductions while leaving the full
 program budgets open. **Concrete C01 remains open.**

@@ -5,9 +5,11 @@ générique a été rejoué depuis ses sources épinglées ; un adaptateur
 EasyCrypt des tailles R1 passe également, y compris un import depuis un
 fichier indépendant. Une énumération explicite des messages de 32 octets
 et la condition cardinale du théorème sont aussi vérifiées pour les
-plafonds étudiés. Un second environnement a reproduit ce résultat.
-Les opérations PKE et les fonctions fixées sont encore abstraites dans
-l'adaptateur ; ce n'est pas une preuve du moteur Rust. Un audit distinct
+plafonds étudiés. Un second adaptateur vérifie l'anneau et l'algèbre PKE
+de R1, y compris l'identité du bruit de déchiffrement. Un environnement
+neuf a reproduit ce résultat après correction d'une tactique de preuve.
+Les fonctions d'échantillonnage, les codecs et les fonctions fixées restent
+abstraits ; ce n'est pas une preuve du moteur Rust. Un audit distinct
 borne des opérations de tables de la réduction, sans coût physique complet.
 Le moteur reste inchangé et **C01 concret reste ouvert**.
 

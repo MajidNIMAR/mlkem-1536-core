@@ -43,9 +43,10 @@ small Rust/reference correspondence check have been replayed and internally
 counter-read. The generic proof has now been replayed from pinned sources,
 and a typed adapter for R1 object sizes has passed a separate EasyCrypt
 import check. An explicit 32-byte message enumeration and the required
-cardinality condition also have machine-checked lemmas. Its PKE and hash
-operations remain abstract: this is not a proof of the executed R1
-algorithms. Full reduction resources, native
+cardinality condition also have machine-checked lemmas. A second adapter
+defines the R1 ring and rank-six PKE algebra and checks the decryption-error
+identity. Seeded sampling, codecs and fixed hash operations remain abstract:
+this is not a proof of the executed R1 algorithms. Full reduction resources, native
 hardness premises and transfer to the fixed derivation remain open.
 **Concrete C01 remains open, and R1 is experimental.** The detailed findings are in the
 [C01 research status](docs/ETAT_RECHERCHE_C01.md) and the

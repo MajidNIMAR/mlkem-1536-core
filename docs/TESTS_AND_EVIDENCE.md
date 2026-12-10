@@ -20,6 +20,15 @@ its symbolic theorem does not assign a concrete R1 security level. Two
 resource-accounting readers and their independent review also pass, with
 full reduction time and peak memory still open.
 
+A second EasyCrypt adapter defines the R1 ring and PKE algebra. Its five
+modules and independent import audit replayed in a fresh tree after a
+source-level proof-tactic correction: 31, 53, 97, 125, and 18 obligations
+respectively. This proves an algebraic decryption-error identity and a
+compression-residual identity, while seeded sampling, codecs and Rust
+equivalence remain open. The dedicated Ubuntu [FO replay CI job](https://github.com/MajidNIMAR/mlkem-1536-core/actions/runs/48506435362)
+first passed on commit `b665d62`; its initial version covered the typed
+adapter, and the next published run will also cover this algebraic adapter.
+
 The bounded mathematical sampler comparison and the exact seeded-matrix
 game audit each pass a pinned-source reader and an integrity check.
 Independent internal readings checked their stated arithmetic and scope.

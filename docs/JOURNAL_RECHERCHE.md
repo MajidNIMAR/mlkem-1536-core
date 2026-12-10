@@ -5,9 +5,11 @@
 Le théorème FO générique et un adaptateur de types et tailles R1 ont été
 rejoués dans un environnement épinglé, puis importés et contre-lus dans
 un second environnement. L'énumération explicite des messages et la
-condition cardinale requise passent également. Le résultat machine porte sur la structure
-abstraite du KEM ; il n'établit pas les algorithmes PKE R1 ni les fonctions
-SHA3/SHAKE fixées. Un audit séparé donne des plafonds pour des structures
+condition cardinale requise passent également. Un second adaptateur
+formalise l'algèbre PKE du rang 6 dans l'anneau R1 et prouve l'identité du
+bruit de déchiffrement. Les interfaces SHA3/SHAKE, l'échantillonnage et les
+codecs restent abstraits ; le résultat n'établit pas le programme Rust.
+Un audit séparé donne des plafonds pour des structures
 de données de la réduction, mais ne borne pas ses coûts complets.
 Les sources du moteur sont inchangées. **C01 concret reste ouvert.**
 

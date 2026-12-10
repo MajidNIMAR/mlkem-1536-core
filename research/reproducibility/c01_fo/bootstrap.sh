@@ -75,7 +75,12 @@ needle = 'idirs = JazzEC:../arrays\n'
 extra = f'idirs = Jasmin:{jasmin}\n'
 if extra not in s:
     assert needle in s, 'unexpected EasyCrypt project syntax'
-    p.write_text(s.replace(needle, needle + extra, 1))
+    s = s.replace(needle, needle + extra, 1)
+# The upstream 5-second SMT limit has failed intermittently on the generic
+# theorem under concurrent load. Keep the source pin and raise only the
+# verifier's local per-goal limit; preserve every failed replay log.
+assert s.count('timeout = 5\n') + s.count('timeout = 30\n') == 1, 'unexpected EasyCrypt timeout setting'
+p.write_text(s.replace('timeout = 5\n', 'timeout = 30\n', 1))
 PY
 
 echo "bootstrapped: $workdir"
