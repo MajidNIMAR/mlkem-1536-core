@@ -1,5 +1,17 @@
 # Journal de recherche — KEM 1536
 
+## 10 décembre 2026 — contre-lecture de la réduction et voies restantes
+
+Une revue interne indépendante a repris les facteurs, plafonds et arrêts
+de la réduction classique idéale, sans trouver d'écart matériel dans sa
+portée déclarée. Elle indexe trois clarifications rédactionnelles sans
+réécrire les capsules historiques scellées. Les dossiers privés
+`c01-nonblackbox-route-20261210` et `c01-direct-fixed-route-20261210`
+examinent respectivement une simulation avec trace et des sauts directs.
+Leurs lecteurs et sceaux passent, leurs corrections sont versionnées,
+et ils ont été contre-lus. Aucun n'établit les hypothèses autonomes et
+chiffrées requises pour le moteur R1 fixé. **C01 concret reste ouvert.**
+
 ## 10 décembre 2026 — limite d'une route de simulation C01
 
 Le dossier privé `c01-fixed-decaps-barrier-20261210` formalise une limite

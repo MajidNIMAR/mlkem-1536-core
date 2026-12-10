@@ -22,6 +22,21 @@ The M16 note below is historical.
 
 ## Quantitative C01 follow-up — 10 December
 
+An internal adversarial reading of the classical ideal-game composition
+recomputed its arithmetic and found no material gap within the declared
+typed caps. It also identified historical wording that must be read with
+the later stop and pathwise-cap dossiers. This review does not certify
+native Module-LWE bounds, fixed functions or QROM.
+
+Two further fixed-function route studies examined a trace-aware simulator
+and direct game hops. The trace route still needs a witness-coverage bound
+for general adversaries, both adaptive-error probabilities, passive R1
+security and full resources. The direct routes have no independent
+quantitative premise that completes the CCA transition; a named game that
+retains the real Decaps oracle is the original CCA obligation. Both studies
+were counter-read internally, retain their original sealed records and
+versioned cost or wording corrections, and leave **concrete C01 open**.
+
 A construction-specific lemma checks one proposed path from passive
 security to adaptive Decaps for fixed SHA3/SHAKE R1. Under its explicitly
 limited public-view simulator interface, the error cannot be made small

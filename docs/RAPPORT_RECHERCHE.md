@@ -1,5 +1,18 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — audit contradictoire et routes de preuve restantes.**
+Une revue indépendante interne a recalculé la composition classique en
+jeu idéal et ses plafonds : aucun écart matériel n'a été décelé dans ce
+périmètre ; trois formulations historiques sont indexées pour éviter de
+confondre les jeux arrêtés et non arrêtés. Deux études séparées ont ensuite
+examiné une simulation avec accès à une trace et des sauts de jeu directs
+pour les fonctions fixées. Leurs conclusions restent conditionnelles :
+la couverture des adversaires généraux, les probabilités d'erreur, la
+sécurité passive et les ressources complètes n'ont pas de bornes
+indépendantes acquises. Les dossiers initiaux, leurs corrections de coût
+et les contre-lectures croisées sont conservés. Aucun changement de code
+ou format R1 n'en découle. **C01 concret reste ouvert.**
+
 **10 décembre 2026 — décision sur une voie de preuve C01.** Un lemme
 propre au R1 fixé montre que la simulation de Decaps par un extracteur
 qui ne voit que l'état public indépendant du message ne suffit pas à

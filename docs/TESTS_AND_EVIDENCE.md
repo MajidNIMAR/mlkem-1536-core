@@ -5,6 +5,15 @@ The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
 
+A separate internal review reran four classical ideal-game readers and
+recomputed the composed arithmetic without finding a material gap in its
+declared scope. A trace-aware simulation study checked four source pins
+and 17,496 finite convention cases; a versioned addendum completes its
+operation-cost ledger. A direct fixed-function route audit checked six
+source pins and retained a versioned wording and cost erratum. Cross
+readings of the two route studies found no independent numeric premise
+that closes C01. None of these checks is a fixed-function IND-CCA proof.
+
 A fixed-function proof-route lemma passed its pinned-source reader, a
 finite convention check and an integrity seal. It narrows the class of
 public-view Decaps simulators that can close the adaptive hop under a

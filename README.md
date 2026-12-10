@@ -82,6 +82,13 @@ its own passive-security premise. It leaves richer simulations and direct
 proofs open and does not identify a defect in the engine. **Concrete C01
 remains open.**
 
+Further independent checks found no material arithmetic gap in the scoped
+classical ideal-game composition. Separate studies of richer Decaps
+simulation and direct fixed-function game hops remained conditional on
+unestablished, resource-indexed premises. Their original records and
+cost-accounting errata are retained locally. They do not change R1 or
+close concrete C01.
+
 An unnumbered **exact-R1 C01 audit** now joins the existing conditional
 argument, a quantified resistance gate and the six fixed primitive roles
 under one source scope. Its three local dossiers have passing readers and
