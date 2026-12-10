@@ -46,6 +46,14 @@ experimental.** The detailed findings are in the
 [C01 research status](docs/ETAT_RECHERCHE_C01.md) and the
 [conditional FO note](docs/ARGUMENT_FO_CONDITIONNEL_R1.md).
 
+A follow-up audit now bounds the source-visible PKE calls in the generic
+FO reductions and gives an efficient realization of one formal fallback.
+Separate checks confirm the numerical thresholds required of the fixed
+primitive assumptions and the scope of a recent sponge theorem. These
+checks do not supply those assumptions, a complete physical reduction
+budget, or a proof for fixed SHA3/SHAKE. The research status and test record
+state the exact limits.
+
 The `M` numbers identify **work packages, not releases or engine versions**.
 They have not gone back to M15:
 

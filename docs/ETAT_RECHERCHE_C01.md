@@ -21,6 +21,24 @@ milestone. These numbers label work packages rather than engine versions or
 security levels.
 The M16 note below is historical.
 
+## FO resource and fixed-primitive follow-up — 10 December
+
+Three locally retained, source-pinned studies have now been counter-read
+separately. The first gives a bounded paper-level realization of a formal
+fallback in the generic FO proof and counts the PKE calls visible in its
+seven final reductions. It does **not** give their complete time, memory,
+description or public-query costs on a concrete target. The second checks
+the exact numerical thresholds for R1's fixed CPA, correction and rejection
+premises, without establishing their advantages. The third checks a recent
+sponge indifferentiability theorem against the R1 derivation: its random
+permutation premise does not establish a bound for fixed Keccak.
+
+Their readers and integrity checks pass, and the internal counter-readings
+found no material discrepancy within their stated scopes. This is progress
+on the proof's accounting and on the decision about applicable sources,
+not a completed fixed-function IND-CCA argument. No engine code, parameter,
+key or ciphertext format changed. **Concrete C01 remains open.**
+
 ## Formal FO route and exact-R1 binding — 10 December
 
 The generic KEM theorem in [Almeida et al., *Formally Verifying Kyber:

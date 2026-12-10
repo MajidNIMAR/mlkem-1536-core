@@ -1,5 +1,17 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — compléments à la voie FO.** Une capsule privée
+épingle les sources de la réduction générique, donne des plafonds pour
+ses appels PKE visibles et remplace sur papier un repli formel par un
+calcul borné. Deux autres capsules contrôlent les seuils des hypothèses
+de fonctions fixées et la portée d'un résultat récent sur l'éponge.
+Leurs lecteurs et sceaux passent ; trois contre-lectures internes
+indépendantes ne trouvent pas d'écart matériel dans les périmètres
+annoncés. La réduction n'a pas encore un budget physique complet ; les
+avantages nécessaires à R1 fixé ne sont pas établis et le passage de
+G idéal à SHA3-512 fixé reste ouvert. Le moteur et ses formats sont
+inchangés. **C01 concret reste ouvert.**
+
 **10 décembre 2026 — borne FO conditionnelle à deux étapes.** Un pont de
 jeux distinct raccorde les requêtes de décapsulation préalables au jeu
 FO publié lorsque la dérivation du défi est idéale. Sa preuve, son lecteur

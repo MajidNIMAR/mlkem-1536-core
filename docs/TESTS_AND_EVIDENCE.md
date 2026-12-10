@@ -5,6 +5,14 @@ The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
 
+A further private lot has passing source-pinned readers and integrity
+checks for the source-visible FO reduction call caps, the numerical
+thresholds of fixed-function premises, and the applicability scope of a
+recent sponge theorem. Three separate internal counter-readings found no
+material issue within those scopes. These checks do not prove complete
+physical reduction resources or bound the fixed R1 advantages. No engine
+code or format changed; concrete C01 remains open.
+
 The latest private C01 lot pins a published machine-checked generic FO
 theorem and its current proof source, checks its advantage and query-count
 conventions, and records an independent internal counter-reading. Separate

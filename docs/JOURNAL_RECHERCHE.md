@@ -1,5 +1,19 @@
 # Journal de recherche — KEM 1536
 
+## 10 décembre 2026 — ressources FO et hypothèses fixées
+
+Trois dossiers locaux complémentaires ont été vérifiés et contre-lus.
+Le premier borne les appels PKE visibles dans les réductions finales de
+la preuve FO et fournit une réalisation bornée d'un repli formel. Les
+coûts physiques et la taille complète des programmes réduits restent à
+établir. Le deuxième calcule exactement les seuils nécessaires pour les
+hypothèses CPA, de correction et de rejet du R1 fixé ; aucun avantage
+indépendant n'est chiffré à ces ressources. Le troisième vérifie qu'un
+théorème récent sur l'éponge concerne une permutation aléatoire et ne
+transfère pas à Keccak fixé. Les lecteurs, sceaux et contre-lectures
+passent dans leurs portées. Aucun code moteur ou format n'a changé.
+**C01 concret reste ouvert.**
+
 ## 10 décembre 2026 — pont pré-défi et note FO conditionnelle
 
 Un pont de jeux distinct compare le jeu CCA local à deux étapes et le jeu

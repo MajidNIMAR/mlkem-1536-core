@@ -90,7 +90,9 @@ pas un niveau de sécurité mesuré, prouvé ou revendiqué.
 
 La preuve générique n'a pas été instanciée et vérifiée mécaniquement pour
 les types, distributions et encodages R1. Un inventaire des opérations
-visibles de ses réductions existe, mais il manque un budget complet en
+visibles de ses réductions existe ; un complément borne leurs appels PKE
+source-visibles et une branche de repli, après contre-lecture interne.
+Il manque toujours un budget complet en
 temps, mémoire, préparation et requêtes sur une cible précise. Un petit
 rejeu Rust/référence confirme des cas de fonctionnement sans prouver
 l'équivalence universelle du programme. Le transfert de `G` aléatoire
