@@ -1,5 +1,21 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — examen contradictoire des hypothèses natives et fixées.**
+Les paramètres, lois de bruit et deux jeux décisionnels exacts de R1 ont
+été comparés aux conditions de plusieurs théorèmes primaires récents.
+Le résultat publié le plus proche du bruit borné ne produit pas la borne
+décisionnelle finie demandée par la réduction C01 ; une autre voie
+décisionnelle échoue à ses conditions dimensionnelles. Un contrôle exact
+d'une projection du bruit a une portée strictement marginale et ne borne
+pas le jeu Module-LWE entier. Un audit distinct des fonctions SHA3/SHAKE
+du programme chiffre la marge qu'un argument de transfert devrait encore
+établir, sans l'attribuer au moteur. Les trois dossiers locaux sont scellés,
+leurs lecteurs passent et leurs calculs ont été contre-lus en interne.
+Une prépublication récente reste suivie sans import de coût R1 ni statut
+de validation indépendante. Ces conclusions limitent les voies examinées,
+sans annoncer de faiblesse ni de niveau de résistance. Le code R1 est
+inchangé ; **C01 concret reste ouvert.**
+
 **10 décembre 2026 — audit contradictoire et routes de preuve restantes.**
 Une revue indépendante interne a recalculé la composition classique en
 jeu idéal et ses plafonds : aucun écart matériel n'a été décelé dans ce

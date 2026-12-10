@@ -1,5 +1,18 @@
 # Journal de recherche — KEM 1536
 
+## 10 décembre 2026 — contrôle des théorèmes au R1 exact
+
+Trois nouveaux dossiers privés ont confronté les deux jeux Module-LWE de
+R1 à des théorèmes primaires, examiné le raccord aux fonctions SHA3/SHAKE
+fixées et vérifié un résultat algébrique limité à une projection du bruit.
+Leurs lecteurs et sceaux passent ; des contre-lectures internes séparées
+ont confirmé les calculs et leurs limites. Aucun théorème examiné ne donne
+les deux avantages décisionnels chiffrés au budget composé. La marge
+nécessaire pour les fonctions fixées est calculée, sans borne acquise pour
+ce raccord. Une prépublication récente n'a fourni aucun coût R1 validé.
+Le résultat sur une projection ne s'étend pas au jeu complet. Le moteur
+reste inchangé et **C01 concret reste ouvert**.
+
 ## 10 décembre 2026 — contre-lecture de la réduction et voies restantes
 
 Une revue interne indépendante a repris les facteurs, plafonds et arrêts

@@ -5,6 +5,13 @@ The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
 
+Three additional private C01 dossiers have passing source-pinned arithmetic
+readers and integrity seals. Separate internal counter-readings checked the
+native theorem conditions and calculations, the limited error-projection
+certificate, and the fixed SHA3/SHAKE numerical gate. None establishes a
+complete native advantage or fixed-function IND-CCA bound. No engine code
+or key and ciphertext format changed in this research step.
+
 A separate internal review reran four classical ideal-game readers and
 recomputed the composed arithmetic without finding a material gap in its
 declared scope. A trace-aware simulation study checked four source pins
@@ -45,11 +52,10 @@ include no R1 cost. A separate internal reader checked the source witness,
 archived candidates and stop decision; it did not rerun a global search.
 Neither result closes C01 or changes the engine.
 
-The most recent unnumbered work is the quantitative C01 follow-up to the
-exact-R1 audit, following the R2 architecture and native-resistance screens
-of 10 December. The parameter
-campaign preceded them, following the 21 November R2 study and C01 proof
-studies. M24–M28
+The theorem and primitive screen above follows the quantitative C01
+follow-up to the exact-R1 audit. Earlier work includes the R2 architecture
+and native-resistance screens of 10 December, the parameter campaign, and
+the 21 November R2 and C01 proof studies. M24–M28
 are the latest numbered scoped C01 research blocks; M20–M23 are the latest
 numbered scoped engine qualification cycles. Post-M28 Blocks 1–4 and the
 later C01 studies are separate research work. M10 remains the delivered

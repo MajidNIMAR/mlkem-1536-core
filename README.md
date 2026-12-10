@@ -41,13 +41,19 @@ They have not gone back to M15:
 | Engine qualification | M23 | Latest numbered, scoped PC/AArch64 qualification work; detailed later records are local |
 | C01 security research | M28 | Latest numbered, scoped C01 work; subsequent Blocks 1–4 and the 20–21 November studies are unnumbered |
 
-The newest unnumbered C01 follow-up bounds source operations for the
+An earlier unnumbered C01 follow-up bounds source operations for the
 classical reduction under explicit ideal-game caps, checks candidate proof
 routes for the fixed functions, and examines both native Module-LWE games.
 The local readers, seals and internal counter-reading pass. Complete
 physical resource bounds, native advantage bounds and fixed-function
 transfer are still missing; one evaluated method is not a security level. **Concrete
 C01 remains open; R1 is experimental.** The engine is unchanged.
+
+A further exact-parameter theorem review and fixed SHA3/SHAKE review have
+now been checked and counter-read. The examined publications do not supply
+the required finite decision-advantage bounds or a bound for the executed
+fixed-function KEM. These are limits of the examined proof routes, not
+evidence of an R1 break. **Concrete C01 remains open.**
 
 Further checked conditional work connects those source counts to the
 classical ideal-game reduction, examines a shared random-permutation model,

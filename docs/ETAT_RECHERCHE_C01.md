@@ -14,11 +14,31 @@ M24–M28 are the latest numbered, scoped **C01 research** blocks. M23 remains
 the latest numbered engine qualification cycle, following M20–M22. Neither
 kind of result closes concrete C01.
 Later post-M28 blocks, the 20–21 November C01/R2 studies and the 10 December
-R2 and exact-R1 C01 audits are unnumbered. The C01 audit and its quantitative
-follow-up are the newest research. M10 remains the delivered engine reference. M15 is
-the frozen public replay lot, not the project's current milestone. These
-numbers label work packages rather than engine versions or security levels.
+R2 and exact-R1 C01 audits are unnumbered. The native and fixed-function
+theorem screen below is the newest research. M10 remains the delivered engine
+reference. M15 is the frozen public replay lot, not the project's current
+milestone. These numbers label work packages rather than engine versions or
+security levels.
 The M16 note below is historical.
+
+## Exact native and fixed-function theorem screen — 10 December
+
+Three further private dossiers compare the exact R1 distributions and games
+with primary Module-LWE theorems, examine the fixed SHA3/SHAKE roles, and
+check a narrowly scoped algebraic property of one error projection. Their
+source pins, deterministic arithmetic readers and seals pass; separate
+internal counter-readings found no material error within the stated scopes.
+The positive projection result does not bound either complete Module-LWE
+game. The closest bounded-noise theorem examined proves a search statement
+with finite losses too large for the illustrative C01 gate; a separate
+decision theorem fails prerequisites at R1's dimensions. A bound in a
+random-permutation model still has no demonstrated transfer to the fixed
+Keccak functions executed by R1. A recent algorithm preprint has not been
+used to assign a concrete R1 cost or security level.
+
+These are applicability findings about the examined sources, not evidence
+of a break or proof that no other route exists. No engine code, parameter or
+format changed. **Concrete C01 remains open.**
 
 ## Quantitative C01 follow-up — 10 December
 
