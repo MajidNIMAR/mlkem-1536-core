@@ -25,13 +25,16 @@ The M16 note below is historical.
 
 The generic KEM theorem in [Almeida et al., *Formally Verifying Kyber:
 Episode V*](https://eprint.iacr.org/2024/843) has been checked against the
-R1 construction and current Rust source. Its abstract challenge, adaptive
-decapsulation, public-key binding, reencryption and implicit-rejection shape
+R1 construction and current Rust source. Its abstract challenge,
+postchallenge decapsulation, public-key binding, reencryption and implicit-rejection shape
 match R1 at the level examined. The theorem is machine-checked for its own
 specification; **it has not been instantiated or machine-checked for R1**.
 The comparison preserves the paper's advantage convention and the total
 oracle-query budget. An independent internal counter-reading checked the
 corrected conditional calculation.
+The published CCA game starts the adversary after the challenge; the local
+two-stage game also permits decapsulation before it. A separate game bridge
+and its probability and resource costs remain to be established.
 
 A separate R1 PKE IND-CPA bridge now distinguishes uniform-matrix ideal
 games from the exact seeded, fixed-function setting. A bounded ideal-role

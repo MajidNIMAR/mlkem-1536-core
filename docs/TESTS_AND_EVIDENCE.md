@@ -14,6 +14,8 @@ synthetic full exchanges and 25 modified-ciphertext cases. The finite replay
 does not establish formal equivalence, fixed-function security or a native
 hardness bound. A source-pinned Isabelle PKE screen and a recent MLWE-method
 screen also passed their readers without supplying a direct R1 CCA theorem.
+The published FO game exposes decapsulation after the challenge; the local
+prechallenge game requires an additional reduction not verified in this lot.
 No engine code or format changed; concrete C01 remains open.
 
 Three additional private C01 dossiers have passing source-pinned arithmetic

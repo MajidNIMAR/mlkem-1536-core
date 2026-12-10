@@ -32,13 +32,14 @@ evidence needed to examine its evolution.
 ## Project checkpoint — 10 December 2026
 
 A newly examined [machine-checked FO security proof](https://eprint.iacr.org/2024/843)
-provides a promising **conditional classical** route for the full R1 KEM
-game. Its generic construction has the same high-level key binding,
+provides a promising **conditional classical** route for a R1 KEM game
+with decapsulation after the challenge. Its generic construction has the same high-level key binding,
 reencryption and implicit-rejection shape as the running engine. A separate
 R1 PKE argument, a bounded ideal-model correctness lemma and a small
 Rust/reference correspondence check have been replayed and internally
 counter-read. The published proof has **not** been instantiated or
-machine-checked for R1; the reduction resources, native hardness premises
+machine-checked for R1; extending its one-stage game to the project's
+prechallenge decapsulation game, the reduction resources, native hardness premises
 and transfer to fixed SHA3/SHAKE remain open. **Concrete C01 remains open,
 and R1 is experimental.** The detailed findings are in the
 [C01 research status](docs/ETAT_RECHERCHE_C01.md).

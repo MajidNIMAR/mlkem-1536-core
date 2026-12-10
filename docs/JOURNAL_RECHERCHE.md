@@ -5,6 +5,8 @@
 Une preuve générique EasyCrypt du KEM complet a été confrontée à la
 construction R1. La correspondance de forme a été contrôlée, avec le
 plafond total de requêtes et la convention d'avantage du texte primaire.
+La lecture du jeu source précise que sa décapsulation adversariale commence
+après le défi ; le jeu local à requêtes préalables exige un pont distinct.
 Une première valeur de plafond a été corrigée avant scellement ; la
 contre-lecture indépendante confirme le calcul corrigé dans son périmètre.
 Un pont IND-CPA du PKE distingue les modèles de matrice et de graines ; un

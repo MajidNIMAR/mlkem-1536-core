@@ -3,7 +3,8 @@
 **10 décembre 2026 — nouvelle voie de composition IND-CCA.** Une preuve
 générique [EasyCrypt FO](https://eprint.iacr.org/2024/843) a été confrontée
 au KEM R1 exact et à son programme. Sa forme couvre le défi et la
-décapsulation adaptative recherchés ; les conventions d'avantage et le
+décapsulation adaptative après celui-ci ; le passage au jeu local qui
+autorise aussi la décapsulation préalable reste à démontrer. Les conventions d'avantage et le
 plafond total de requêtes ont été corrigés puis contre-lus. Un pont IND-CPA
 du PKE R1 distingue les jeux idéaux des hypothèses nécessaires pour les
 fonctions fixées. Un lemme de correction à rôles idéaux et un contrôle
