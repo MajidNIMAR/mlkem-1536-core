@@ -1,5 +1,25 @@
 # Journal de recherche — KEM 1536
 
+## 10 décembre 2026 — voie FO formelle, PKE et programme R1
+
+Une preuve générique EasyCrypt du KEM complet a été confrontée à la
+construction R1. La correspondance de forme a été contrôlée, avec le
+plafond total de requêtes et la convention d'avantage du texte primaire.
+Une première valeur de plafond a été corrigée avant scellement ; la
+contre-lecture indépendante confirme le calcul corrigé dans son périmètre.
+Un pont IND-CPA du PKE distingue les modèles de matrice et de graines ; un
+addendum prouve une borne de correction pour un jeu idéal plafonné au bon
+quantificateur de choix de message.
+
+Un contrôle séparé compile la source Rust courante et la compare à la
+référence Python sur un petit corpus synthétique, sans conserver de
+vecteurs bruts. Une formalisation PKE Isabelle et deux travaux MLWE récents
+ont été lus comme pistes supplémentaires. Les lecteurs et sceaux des
+dossiers privés passent. Aucun de ces contrôles n'instancie la preuve
+machine pour R1, ne borne tous les avantages aux ressources composées, ni
+ne démontre la sécurité du KEM à fonctions fixées. Aucun code moteur ou
+format n'a changé. **C01 concret reste ouvert.**
+
 ## 10 décembre 2026 — contrôle des théorèmes au R1 exact
 
 Trois nouveaux dossiers privés ont confronté les deux jeux Module-LWE de

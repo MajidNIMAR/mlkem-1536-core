@@ -15,11 +15,43 @@ the latest numbered engine qualification cycle, following M20–M22. Neither
 kind of result closes concrete C01.
 Later post-M28 blocks, the 20–21 November C01/R2 studies and the 10 December
 R2 and exact-R1 C01 audits are unnumbered. The native and fixed-function
-theorem screen below is the newest research. M10 remains the delivered engine
+theorem screen below precedes the formal FO route. M10 remains the delivered engine
 reference. M15 is the frozen public replay lot, not the project's current
 milestone. These numbers label work packages rather than engine versions or
 security levels.
 The M16 note below is historical.
+
+## Formal FO route and exact-R1 binding — 10 December
+
+The generic KEM theorem in [Almeida et al., *Formally Verifying Kyber:
+Episode V*](https://eprint.iacr.org/2024/843) has been checked against the
+R1 construction and current Rust source. Its abstract challenge, adaptive
+decapsulation, public-key binding, reencryption and implicit-rejection shape
+match R1 at the level examined. The theorem is machine-checked for its own
+specification; **it has not been instantiated or machine-checked for R1**.
+The comparison preserves the paper's advantage convention and the total
+oracle-query budget. An independent internal counter-reading checked the
+corrected conditional calculation.
+
+A separate R1 PKE IND-CPA bridge now distinguishes uniform-matrix ideal
+games from the exact seeded, fixed-function setting. A bounded ideal-role
+correctness lemma applies at the adversarial message-choice quantifier of
+the generic theorem, subject to accounting for the induced public queries.
+The current Rust engine was also compared with an independent Python
+reference on a small synthetic corpus. These results connect the proof
+route to the construction and tested program behavior, but they do not prove
+universal program equivalence or qualify the compiled engine.
+
+The generic proof still needs an R1-specific instantiation with shared
+public roles, complete reduction time and memory, quantitative native and
+generator assumptions, and an independent argument for the fixed
+SHA3/SHAKE functions. A separate [Isabelle/AFP PKE
+formalization](https://isa-afp.org/entries/CRYSTALS-Kyber_Security.html)
+was also screened; its model is different from R1 and supplies no direct
+KEM IND-CCA bound here. Recent MLWE-method publications likewise provide
+no validated finite advantage bound for the exact R1 games. These are
+scope findings, not claims about the presence or absence of an attack.
+**Concrete C01 remains open; R1 is experimental.**
 
 ## Exact native and fixed-function theorem screen — 10 December
 

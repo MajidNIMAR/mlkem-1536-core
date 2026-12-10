@@ -5,6 +5,17 @@ The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
 
+The latest private C01 lot pins a published machine-checked generic FO
+theorem and its current proof source, checks its advantage and query-count
+conventions, and records an independent internal counter-reading. Separate
+readers verify a conditional R1 PKE bridge and a bounded ideal-model
+correctness lemma. A scoped current-Rust/reference replay passed four
+synthetic full exchanges and 25 modified-ciphertext cases. The finite replay
+does not establish formal equivalence, fixed-function security or a native
+hardness bound. A source-pinned Isabelle PKE screen and a recent MLWE-method
+screen also passed their readers without supplying a direct R1 CCA theorem.
+No engine code or format changed; concrete C01 remains open.
+
 Three additional private C01 dossiers have passing source-pinned arithmetic
 readers and integrity seals. Separate internal counter-readings checked the
 native theorem conditions and calculations, the limited error-projection

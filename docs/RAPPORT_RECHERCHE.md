@@ -1,5 +1,20 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — nouvelle voie de composition IND-CCA.** Une preuve
+générique [EasyCrypt FO](https://eprint.iacr.org/2024/843) a été confrontée
+au KEM R1 exact et à son programme. Sa forme couvre le défi et la
+décapsulation adaptative recherchés ; les conventions d'avantage et le
+plafond total de requêtes ont été corrigés puis contre-lus. Un pont IND-CPA
+du PKE R1 distingue les jeux idéaux des hypothèses nécessaires pour les
+fonctions fixées. Un lemme de correction à rôles idéaux et un contrôle
+fonctionnel fini du Rust contre une référence Python complètent le dossier.
+Les lecteurs, sceaux et contre-lectures internes passent dans leurs portées.
+La preuve publiée n'est pas une instanciation R1 : ses ressources complètes,
+les avantages de résistance requis et le passage aux SHA3/SHAKE fixés ne
+sont pas établis. Une formalisation Isabelle et des méthodes MLWE récentes
+ont été examinées sans fournir ces bornes pour R1. Le moteur reste inchangé
+et **C01 concret reste ouvert**.
+
 **10 décembre 2026 — examen contradictoire des hypothèses natives et fixées.**
 Les paramètres, lois de bruit et deux jeux décisionnels exacts de R1 ont
 été comparés aux conditions de plusieurs théorèmes primaires récents.
