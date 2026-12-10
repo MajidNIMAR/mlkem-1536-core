@@ -42,8 +42,10 @@ They have not gone back to M15:
 | C01 security research | M28 | Latest numbered, scoped C01 work; subsequent Blocks 1–4 and the 20–21 November studies are unnumbered |
 
 The **latest work** evaluates a separate single-ciphertext R2 architecture
-after the parameter screen. Its mathematical correction and selected
-conditional proof terms have been recomputed and separately checked internally.
+after the parameter screen. Its mathematical correction was recomputed.
+**Erratum, 10 December:** a recheck of the source theorem found a
+transcription error in the initial quantitative proof-term screen. Its
+threshold verdicts are withdrawn pending corrected replay.
 The larger public view still lacks a resource-matched resistance bound,
 and the fixed-function instantiation is unqualified. **No R2 construction
 is selected or implemented; concrete C01 for R1 remains open.**
@@ -80,10 +82,11 @@ snapshot. See the [C01 scope](docs/ETAT_RECHERCHE_C01.md) and
 
 The new architecture screen studies a distinct mathematical PKE with one
 ciphertext and shared internal work across message blocks. An exact
-correction calculation, a conditional passive-security reduction and a
-published-theorem interface were recorded with a separate internal
-review. The private evidence capsule is reproducible locally. This is a
-candidate for further analysis, not a finished R2 KEM or a proof for fixed
+correction calculation and a conditional passive-security reduction were
+recorded with a separate internal review. The initial quantitative use
+of a published theorem has been withdrawn under the erratum above and is
+being recalculated. This is a candidate for further analysis, not a finished
+R2 KEM or a proof for fixed
 SHA3/SHAKE. See the [research report](docs/RAPPORT_RECHERCHE.md).
 
 The December [R2 selection protocol](docs/PROTOCOLE_SELECTION_R2.md) fixes

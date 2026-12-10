@@ -15,11 +15,12 @@ later C01 studies are separate research work. M10 remains the delivered
 engine reference. M15 is the historical public replay lot, not the current
 project milestone. M18 and M19 retain their historical outcomes.
 
-The separate architecture capsule verifies seven exploratory mathematical
-rows, exact correction fractions, structural sizes and selected terms of
-a published conditional theorem. A second internal reader checked
-the new correction case and the theorem's scope. Its verifier and seal
-pass. These are mathematical checks in an ideal model; they are not new
+The separate architecture capsule recorded seven exploratory mathematical
+rows, exact correction fractions and structural sizes. A second internal
+reading of the source theorem found a transcription error in the initial
+quantitative theorem-term screen. Those threshold verdicts are withdrawn;
+its reader and seal are being corrected. The algebraic checks remain
+separate. These are mathematical checks in an ideal model; they are not new
 engine tests, a measured security level or a complete IND-CCA bound.
 The private capsule remains outside the public export.
 

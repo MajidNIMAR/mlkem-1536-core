@@ -6,9 +6,12 @@ Le résultat `NO_R2_SELECTED` de la grille paramétrique a conduit à une
 étude d'architecture séparée, sans modifier rétrospectivement cette grille.
 Une famille de PKE à rang 6 et degré 256 a été formalisée avec une partie de
 chiffré partagée entre plusieurs blocs. La correction, les tailles et les
-termes explicites d'une réduction IND-CCA ont été recalculés ; une seconde
-lecture interne a vérifié les comptes et les limites. Le dossier local
-`r2-multilane-architecture-001` est scellé et son lecteur passe.
+termes explicites d'une réduction IND-CCA ont été calculés initialement.
+**Erratum du 10 décembre :** le contrôle du théorème primaire a trouvé une
+erreur de transcription dans cette dernière partie ; ses seuils sont
+retirés et son lecteur est en correction. La correction algébrique et les
+tailles restent séparément vérifiées. Le dossier local
+`r2-multilane-architecture-001` conserve cette correction de manière traçable.
 
 Le calcul donne un candidat de recherche plus précis, pas une preuve de
 sécurité du KEM exécuté : il manque des avantages de résistance adaptés à

@@ -7,11 +7,15 @@ message. La correction a été recalculée par fractions exactes et confrontée
 à une contre-lecture interne distincte. Une réduction passive conditionnelle
 identifie les problèmes de résistance propres à cette nouvelle vue publique ;
 les estimations antérieures du seul profil R1 ne peuvent pas y être
-substituées. Certains termes explicites d'un théorème IND-CCA en modèles
-d'oracles ont été évalués à titre diagnostique, mais les hypothèses de
-résistance et de primitives fixes n'ont pas de borne suffisante. Le dossier local scellé
+substituées. **Erratum du 10 décembre :** une nouvelle lecture du théorème
+primaire a révélé une erreur de transcription dans le calcul initial de
+ses termes quantitatifs. Les verdicts de seuil correspondants sont retirés
+jusqu'au rejeu corrigé ; la correction algébrique reste un résultat distinct.
+Les hypothèses de résistance et de primitives fixes n'ont pas de borne
+suffisante. Le dossier local initial
 `r2-multilane-architecture-001` conserve spécification, sources,
-calculateur, résultats et revue. L'étude est exploratoire, distincte de la
+calculateur, résultats et revue ; sa partie théorème est en correction.
+L'étude est exploratoire, distincte de la
 grille R2 préenregistrée : **aucune construction R2 n'est sélectionnée**.
 Le moteur R1, ses formats et C01 concret restent inchangés.
 

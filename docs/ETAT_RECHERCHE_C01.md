@@ -26,11 +26,13 @@ The M16 note below is historical.
 A separate, exploratory rank-six construction was specified after the
 parameter campaign's `NO_R2_SELECTED` result. It uses one mathematical
 ciphertext with shared work across several message blocks. Exact
-correction arithmetic, a conditional passive reduction and selected terms
-of a ROM/QROM IND-CCA theorem have been checked, including an independent
-internal reading. The necessary native resistance advantages, full
-reduction resources, rejection primitive and fixed-function transfer are
-not established. The local capsule is sealed and replayable, but it does
+correction arithmetic and a conditional passive reduction were checked.
+**Erratum, 10 December:** the initial quantitative screen of a ROM/QROM
+IND-CCA theorem contained a transcription error. Its threshold verdicts
+are withdrawn until corrected replay. The necessary native resistance
+advantages, full reduction resources, rejection primitive and fixed-function
+transfer are not established. The local capsule records the initial study,
+with its quantitative reader under correction; it does
 not select or implement R2. The running R1 engine and concrete C01 status
 are unchanged.
 
