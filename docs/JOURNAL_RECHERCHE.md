@@ -1,5 +1,22 @@
 # Journal de recherche — KEM 1536
 
+## 10 décembre 2026 — ressources, primitives fixées et jeux natifs
+
+Trois capsules locales supplémentaires prolongent l'audit C01 :
+`c01-resource-closure-20261210`, `c01-fixed-positive-route-20261210` et
+`c01-native-two-games-20261210`. Leurs lecteurs, leurs sceaux et une
+contre-lecture interne passent. La première fournit un vecteur d'opérations
+source et un budget joint sous des plafonds déclarés dans le jeu classique
+idéal. La deuxième examine plusieurs routes de preuve aux primitives
+fixées sans en trouver une qui couvre le R1 exact. La troisième calcule
+une méthode sur les deux jeux natifs et conserve explicitement la
+distinction entre son coût et la résistance globale.
+
+Les coûts physiques des adaptateurs, les bornes d'avantage au budget
+composé et le transfert aux SHA3/SHAKE fixés restent à établir. Ces
+résultats n'ajoutent pas de niveau de sécurité au moteur ; **C01 concret
+reste ouvert**. Le code et les formats R1 sont inchangés.
+
 ## 10 décembre 2026 — audit consolidé C01 du R1 exécuté
 
 La construction exacte, les ressources de la réduction, les deux hypothèses

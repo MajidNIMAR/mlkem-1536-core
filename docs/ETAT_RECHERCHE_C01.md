@@ -15,11 +15,22 @@ the latest numbered engine qualification cycle, following M20–M22. Neither
 kind of result closes concrete C01.
 Later post-M28 blocks, the 20–21 November C01/R2 studies and the 10 December
 R2 and exact-R1 C01 audits are unnumbered; the C01 audit is the newest
-research. M10 remains the delivered
+research line, now extended by the quantitative follow-up below. M10 remains the delivered
 engine reference. M15 is
 the frozen public replay lot, not the project's current milestone. These
 numbers label work packages rather than engine versions or security levels.
 The M16 note below is historical.
+
+## Quantitative C01 follow-up — 10 December
+
+Three further local, sealed studies bound the classical reduction's source
+operations and joint correction budget under explicit ideal-game caps,
+search for a positive route applicable to the exact fixed-function R1, and
+examine the two native Module-LWE games with one precisely scoped method.
+Their readers and an internal counter-reading passed. Source operations do
+not determine physical time or memory, a single method does not bound the
+best adversary, and the theorem search supplies no fixed-function bridge.
+No R1 code or format changed. **Concrete C01 remains open.**
 
 ## Exact-R1 C01 closure audit — 10 December
 

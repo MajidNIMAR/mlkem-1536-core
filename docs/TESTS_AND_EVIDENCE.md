@@ -5,8 +5,9 @@ The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
 
-The most recent unnumbered work is the exact-R1 C01 audit and the R2
-architecture and native-resistance screens of 10 December. The parameter
+The most recent unnumbered work is the quantitative C01 follow-up to the
+exact-R1 audit, following the R2 architecture and native-resistance screens
+of 10 December. The parameter
 campaign preceded them, following the 21 November R2 study and C01 proof
 studies. M24–M28
 are the latest numbered scoped C01 research blocks; M20–M23 are the latest
@@ -14,6 +15,15 @@ numbered scoped engine qualification cycles. Post-M28 Blocks 1–4 and the
 later C01 studies are separate research work. M10 remains the delivered
 engine reference. M15 is the historical public replay lot, not the current
 project milestone. M18 and M19 retain their historical outcomes.
+
+Three additional local C01 readers and SHA-256 seals passed for the source
+operation envelope, fixed-function theorem screen and two exact native
+games. A separate internal reader checked their stated scope. The native
+calculation prices one specified method; it does not establish a lower bound
+for all methods or an upper bound on the Module-LWE advantages required by
+the CCA reduction. The source envelope is conditional on capped ideal
+sampling and does not measure compiled time or peak RAM. No new engine test,
+fixed-function security proof or concrete C01 qualification is credited.
 
 The three exact-R1 C01 dossiers have passing proof-route, native-gate and
 fixed-role readers and SHA-256 seals. They check source bindings, a

@@ -1,5 +1,20 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**10 décembre 2026 — prolongement quantitatif du dossier C01.** Un lecteur
+déterministe borne les opérations source de la réduction classique et le
+budget de correction des deux trajectoires dans un jeu idéal explicitement
+plafonné. Il compte aussi les appels répétés et les sorties variables des
+fonctions d'expansion. Ce résultat ne borne ni la durée et la mémoire
+physiques des adaptateurs, ni l'avantage des adversaires Module-LWE au budget
+composé. Une recherche ciblée de théorèmes applicables aux fonctions fixées
+du R1 inchangé n'a fourni aucun raccord complet ; ce constat ne démontre pas
+une impossibilité générale. Les deux jeux natifs ont été examinés par une
+méthode exactement chiffrée, mais le coût de cette seule méthode n'est pas
+une borne inférieure sur toutes les méthodes ni un niveau de sécurité.
+Les trois dossiers locaux ont passé leurs lecteurs et sceaux ; une
+contre-lecture interne a confirmé leurs limites. Aucun code moteur ou format
+n'a changé. **C01 concret reste ouvert.**
+
 **10 décembre 2026 — audit de fermeture C01 pour R1 exact.** Trois dossiers
 locaux distincts contrôlent la route de preuve, la porte de résistance
 quantitative et les six rôles SHA3/SHAKE réellement utilisés. Leurs lecteurs
