@@ -740,13 +740,16 @@ to the earlier conditional argument and the public M15 replay lot.
 
 ## Earlier research — M17 and the conditional C01 argument, 18 November 2026
 
+The following describes the November assessment. The 20 December audit
+above supersedes its completeness judgment for the QROM/RC1 composition.
+
 **R1 remains experimental. Its conditional IND-CCA argument has been
 consolidated and internally reviewed in the declared QROM/RC1 model.
 The complete concrete security qualification of R1, tracked as C01 in that
 stronger sense, remains open.**
 
-The [current scope note](docs/ETAT_RECHERCHE_C01.md) distinguishes the completed
-conditional argument from the remaining confidence and instantiation work.
+The [current scope note](docs/ETAT_RECHERCHE_C01.md) records the renewed
+proof-scope review alongside the remaining confidence and instantiation work.
 The argument covers a single honestly generated key, classical adaptive
 decapsulation requests and the stated quantum oracle interface. It uses an
 explicit resource-indexed MLWE assumption. Its numerical truth and the
@@ -1050,7 +1053,7 @@ scope and raw results.
 |---|---|
 | Functional engine and compatibility | Implemented and exercised on Windows/Linux; complete reference corpora match and R1 formats remain compatible |
 | Implementation hardening | M10 qualifies removal of two observed stack residues in its four reviewed PC images and completes its new long sanitizer campaign; earlier M08/M09 findings retain their own image scope. Register/ABI/all-PKE erasure and formal constant time remain open |
-| Cryptographic security argument | Consolidated conditional IND-CCA argument in the declared QROM/RC1 model, under an explicit MLWE premise; the complete concrete R1 qualification **C01 remains open** |
+| Cryptographic security argument | Classical source certificates and ideal calculations are checked; the historical QROM/RC1 composition has open linkage under renewed audit; concrete R1 qualification **C01 remains open** |
 | Historical M15 evidence | A public Windows arithmetic/NTT lot supplies 31 SMT obligations, 131,072 checked coefficients and 21 component tests; it is not the latest research milestone, and the broader internal studies are not supplied by that lot |
 | External assurance and security rating | A certified global bit rating, NIST category or external cryptographic audit is not established by these artifacts; **1536 denotes the coefficient count** |
 | Target qualification | M10 CLI/default-consumer reviews and hosted native checks concern the recorded GNU x86-64 Windows/Linux PC images; M08/M09 retain their own historical scope. Android/ARM requires its own qualification |

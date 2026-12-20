@@ -114,11 +114,12 @@ bound or transfer to fixed SHA3/SHAKE is established by these studies.
 ### Earlier consolidated conditional argument
 
 At the M17 stage, research included a targeted consolidation of C01. The
-[current public scope note](docs/ETAT_RECHERCHE_C01.md) records a completed,
-internally reviewed conditional IND-CCA argument for the R1 construction in
-the declared QROM/RC1 model. This satisfies the explanatory conditional
-dossier sought by the original C01 criterion within that announced scope.
-It does not close the stronger qualification of the fully concrete R1 KEM.
+[current public scope note](docs/ETAT_RECHERCHE_C01.md) now records a renewed
+audit of that historical QROM/RC1 composition. Its earlier completeness
+assessment is suspended while two linkage steps are rechecked. The
+classical source certificates and ideal arithmetic retain their stated
+scope. This research does not close the qualification of the fully
+concrete R1 KEM.
 
 The conditional statement concerns a single honestly generated key,
 classical adaptive decapsulation requests and typed, framed-role quantum

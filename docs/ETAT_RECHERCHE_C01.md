@@ -408,9 +408,10 @@ working experimental profile `KEM1536-DEV-Q7681-R1`, with six polynomials
 of 256 coefficients. The number 1536 counts coefficients; it is not a
 security-bit rating or a standardized ML-KEM parameter set.
 
-**A conditional IND-CCA argument for the R1 construction has been
-consolidated and internally reviewed in the declared QROM/RC1 model.
-The complete concrete qualification of R1 remains open. R1 is experimental,
+**The classical source certificates and ideal calculations retain their
+verified scope. A renewed audit found open linkage in the historical
+QROM/RC1 composition, so its earlier completeness assessment is suspended.
+The concrete qualification of R1 remains open. R1 is experimental,
 its final cryptographic freeze is deferred, and it is not production-qualified.**
 
 M24–M28 are the latest numbered, scoped **C01 research** blocks. M23 remains
@@ -1365,7 +1366,7 @@ address different questions and are kept within their declared models.
 | Primitive family, populations and reduction resources | Joint primitive-role modeling, conditional population arguments and expanded resource accounting | A construction cost or a conditional transport statement does not establish a small concrete primitive gap |
 | Functional conformity | Execution of selected actual Rust function bodies through a restricted source interpreter, with import, error and rejection controls | The interpreter and PKE/primitive contracts remain trust dependencies; the entire Rust/LLVM program is not formally verified |
 | Recorded PC images | Dependency checks for selected branches and memory addresses, plus stronger bounded frame-effect analysis | The results retain their function, path, image and model limits; they do not establish physical constant time or global erasure |
-| C01 consolidation | One statement connects the exact construction, reduction, correctness, implicit rejection and resource accounting | The completed conditional implication does not prove the numerical hardness premise or the fixed SHA3/SHAKE instantiation |
+| C01 consolidation | Historical statement combines construction, reduction, correctness, implicit rejection and resource accounting | Its conditional completeness is under renewed linkage audit; numerical hardness and fixed SHA3/SHAKE instantiation remain open |
 
 The M17 selection passed **18 local validation jobs and 217 targeted tests**.
 The targeted C01 selection passed **nine jobs and 42 targeted tests**. No
@@ -1373,7 +1374,12 @@ tests were skipped in either selection. Repeated suites during internal
 cross-review are not added again to these counts. These are records of
 scoped local research, not a global security level or an external audit.
 
-## The conditional C01 result
+## Historical conditional C01 result — completeness under renewed audit
+
+The assessment below records the earlier internal QROM/RC1 result. Its
+completeness claim is suspended by the 20 December audit at the top of
+this page; the preserved numerical checkpoint is conditional arithmetic,
+not a completed end-to-end QROM proof for exact R1.
 
 The targeted work brings the existing reduction arguments and their
 conditions together in one dossier. Internal mathematical review identified

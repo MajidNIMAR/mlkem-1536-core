@@ -1042,7 +1042,9 @@ contre-lectures, lecteurs finis et sceaux. Ils ne sont pas exportés sur
 GitHub. **Décision : ces deux nouvelles voies ne ferment pas C01 concret.**
 Ce verdict porte sur les prémisses et voies examinées ; il ne montre ni
 faiblesse du moteur ni impossibilité d'une autre preuve. Le dossier
-conditionnel QROM/RC1 conserve exactement sa portée. Le moteur R1, ses
+conditionnel QROM/RC1 reste conservé ; son jugement antérieur de
+complétude a été suspendu par la contre-lecture du 20 décembre ci-dessus.
+Le moteur R1, ses
 paramètres, formats et API sont inchangés ; R1 reste expérimental.
 Conformément à la porte de décision convenue, un tri R2 a été effectué
 avant tout code R2. Le réexamen des candidats antérieurs et
