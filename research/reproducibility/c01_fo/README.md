@@ -118,6 +118,11 @@ exacte de réutilisation lorsque les graines coïncident et l'égalité de
 probabilité entre les 25 appels à l'oracle paresseux et le jeu à fonction
 idéale totale `N25Total`. Son audit est rejoué strictement. La projection
 **conjointe** de `N25Total` vers les cinq tirages de `Ideal25` reste ouverte.
+`R1_N25_Joint_List.ec` prouve maintenant que la projection d'une fonction
+idéale totale sur toute liste d'adresses distinctes a exactement la loi
+de tirages indépendants. Son audit est inclus dans le rejeu strict. La
+preuve doit encore être instanciée sur les calendriers R1 de 12 et 13
+appels, avec le cas de collision des graines traité séparément.
 
 `R1_FO_Phase_Contracts.ec` transporte universellement les certificats
 Hoare et de terminaison des deux phases aux deux prémisses du théorème
@@ -164,6 +169,13 @@ valable pour chaque coefficient, sans supposer que les 256 événements
 sont indépendants. L'audit strict relie bien cette inégalité au jeu
 `ByteBadSigned`. La borne MGF d'un coefficient précis reste une prémisse ;
 le calcul rationnel ne la remplace pas dans EasyCrypt.
+`R1_CBD_IID_BitGroups.ec` prouve que 192 octets uniformes donnent 1 536
+bits indépendants, puis 256 groupes indépendants de six bits et 256
+coefficients CBD(3) indépendants. Il fixe également l'ordre des bits
+dans chaque octet. Son audit est rejoué strictement. Le raccord final
+au tableau `Array192` du modèle et la factorisation MGF du coefficient
+de convolution restent à établir ; la borne numérique ne découle pas
+de ce seul théorème.
 `R1_Source_FO_Coeff_Certificate.ec` importe cette union dans le certificat
 FO source complet. Son membre droit porte désormais
 `(cap_Q+1) × (256×tail_coeff + 2^-256 + eps_N)` sous une seule prémisse

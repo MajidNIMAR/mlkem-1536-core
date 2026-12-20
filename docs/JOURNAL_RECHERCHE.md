@@ -43,6 +43,35 @@ restent des obligations distinctes.
 Un troisième corollaire EasyCrypt, strict et audité, transporte la
 prémisse par coefficient dans l'inégalité IND-CCA source complète ;
 aucune valeur de probabilité ni avantage fixé n'en est déduit.
+Le commit public `49a61da` portant ce lot a terminé ses cinq contrôles
+GitHub avec succès, dont le rejeu EasyCrypt complet ; la tête publique
+`main` a été vérifiée au même identifiant.
+
+Une nouvelle capsule privée vérifiée démontre formellement l'inégalité
+de Markov bilatérale pour un coefficient sous deux bornes de moments,
+et l'appariement exact des indices de convolution. Elle ne démontre
+pas encore que les 192 octets uniformes de chaque polynôme induisent
+la loi CBD(3) indépendante requise pour le moment calculé. Une autre
+capsule privée, rejouée strictement, prouve la projection d'une
+fonction idéale totale sur toute liste d'adresses distinctes ; son
+instanciation au calendrier complet de 25 sorties reste à finir.
+Le raccord intermédiaire des octets a ensuite été prouvé dans une
+capsule EasyCrypt scellée et auditée : 192 octets uniformes donnent
+1 536 bits indépendants, puis 256 coefficients CBD(3) indépendants.
+Le lecteur de cette capsule a été relancé indépendamment avec succès.
+L'identification finale de cette représentation par listes au
+`cbd3_coeff` appliqué à `Array192`, et la factorisation du moment de
+la convolution, restent à prouver ; `δ_004` reste conditionnel.
+
+Une note privée, contre-lue et munie d'un lecteur de sources et
+d'arithmétique, factorise sur papier le saut de correction vers 25
+sorties indépendantes en trois avantages de primitives : marginale
+de la graine KG, puis groupes de 12 et 13 sorties N. La route directe
+éviterait de compter séparément la collision de graines déjà absorbée
+par le jeu de distinction. Les égalités de jeux et les coûts induits
+ne sont pas encore importés formellement ; aucune valeur n'est
+attribuée à ces avantages pour SHA3/SHAKE fixées. **C01 concret reste
+ouvert.**
 
 ## 20 décembre 2026 — enveloppe des quatre corrections FO
 

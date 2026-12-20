@@ -1,0 +1,9 @@
+require import R1_CBD_IID_BitGroups.
+print R1_CBD_IID_BitGroups.cbd3_six_bits_law.
+print R1_CBD_IID_BitGroups.cbd3_iid_256.
+print R1_CBD_IID_BitGroups.byte_bits8_law.
+print R1_CBD_IID_BitGroups.bytes192_bits1536_law.
+print R1_CBD_IID_BitGroups.group6_flatten.
+print R1_CBD_IID_BitGroups.bits1536_groups256_law.
+print R1_CBD_IID_BitGroups.byte_list_to_cbd_iid.
+print R1_CBD_IID_BitGroups.byte_bit_at.

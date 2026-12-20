@@ -17,8 +17,11 @@ check required a colon immediately after a polymorphic lemma name.
 The proof and import audit had compiled; the replay matcher now accepts
 the printed type parameter. The corrected public commit `5507eea`
 completed all five hosted jobs successfully, including full EasyCrypt
-replay. The newer union and N-table modules have passed their sealed
-strict replays; their combined hosted replay awaits publication.
+replay. The newer union, N-table and coefficient-tail modules passed
+their sealed strict replays. Their combined public commit `49a61da`
+completed all five hosted jobs successfully in run `50640295613`,
+including the full EasyCrypt replay; the remote `main` head was
+checked against that commit.
 A separate sealed native-contract reader passes its exact conditional
 arithmetic under illustrative caps; it establishes no native advantage
 or physical adversary budget.
@@ -38,6 +41,23 @@ proved by these sources.
 The source FO coefficient-tail corollary also passed strict EasyCrypt
 compilation and independent statement audit; its sealed reader passed.
 It retains the per-coefficient probability as an explicit premise.
+A subsequent **local** strict EasyCrypt capsule proves generic
+two-sided Markov from two moment caps and the deterministic negacyclic
+index pairing; its read-only verifier passed. Another local strict
+capsule proves the joint projection of an ideal function on a
+duplicate-free address list; its verifier also passed. Neither
+capsule has yet been composed into the complete R1 coefficient law or
+the 25-address `Ideal25` game, and neither is in the hosted replay.
+A further local capsule passed strict source compilation and import
+audit for `192` uniform bytes to `256` IID CBD(3) coefficients through
+the exact little-endian bit order. Its sealed verifier was rerun
+independently. The final identification with `R1_Sampler_Core.cbd3_coeff`
+on `Array192`, and the coefficient MGF factorization, remain open;
+the capsule is not yet in the hosted replay.
+A source-pinned, counter-read local note factors the 25-output gap
+into three explicit primitive games and passes its arithmetic reader.
+Its game equalities and primitive advantages are not formalized or
+numerically bounded; it is not a security claim.
 
 The FO bad-event to actual-seed program law passed strict EasyCrypt proof
 and import audit in a sealed capsule, and its read-only verifier passed
