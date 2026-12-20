@@ -57,6 +57,11 @@ fonction idéale totale sur toute liste d'adresses distinctes ; son
 instanciation au calendrier de 12+13 sorties distinctes et au cas de
 collision est maintenant scellée et auditée séparément. L'égalité du
 jeu entier `N25Total` avec `Ideal25` reste à prouver.
+Une preuve stricte suivante donne les deux lois conditionnelles du test
+`bad_eta`, avec 25 sorties indépendantes pour des graines distinctes et
+13 sorties réemployées selon les alias exacts lorsqu'elles coïncident.
+Son lecteur indépendant passe. La marginalisation des graines et
+l'identification des cinq tirages typés restent ouvertes.
 Le raccord intermédiaire des octets a ensuite été prouvé dans une
 capsule EasyCrypt scellée et auditée : 192 octets uniformes donnent
 1 536 bits indépendants, puis 256 coefficients CBD(3) indépendants.
@@ -77,9 +82,11 @@ Une capsule privée distincte instancie strictement le théorème CPA
 `MLWE_PKE_Hash` aux paramètres R1 et démontre les égalités point par
 point de `kg`, `enc` et `dec` avec le PKE algébrique R1. Son audit
 imprime ces lemmes et la réduction en quatre avantages, sans les
-chiffrer. L'égalité de son jeu CPA avec celui utilisé dans la borne
-CCA reste ouverte. La capsule ne qualifie ni SHA3/SHAKE fixées ni le
-binaire Rust.
+chiffrer. L'égalité des jeux CPA génériques a ensuite été prouvée, avec
+égalité des probabilités et transport strict de la borne à quatre
+termes. Les deux adversaires CPA induits par CCA restent à instancier
+séparément avec leurs restrictions et coûts. La capsule ne qualifie
+ni SHA3/SHAKE fixées ni le binaire Rust.
 Une capsule MGF suivante prouve strictement la factorisation de
 l'espérance d'un produit de deux tirages indépendants et celle de la
 MGF d'une somme, avec les conditions d'intégrabilité explicites.
@@ -93,6 +100,18 @@ la MGF de la loi abstraite à 3 072 produits CBD(3) indépendants et un
 terme CBD(3) est exprimée exactement. Son lecteur indépendant passe.
 Ce résultat ne prouve pas que le coefficient du jeu R1 possède cette
 loi ; ce raccord reste la prochaine obligation.
+Le commit public `cfdc9fe` qui contient ce calcul abstrait et ses
+prérequis a terminé ses cinq contrôles GitHub avec succès dans la
+campagne `50650818793`, y compris le rejeu EasyCrypt complet.
+Deux autres capsules strictes, vérifiées indépendamment, traitent
+l'appariement négacyclique et la borne de Markov bilatérale. La
+réindexation du second polynôme préserve sa loi jointe CBD(3) pour un
+coefficient fixé. L'indépendance des produits du coefficient exact,
+leur raccord aux cinq tirages du jeu et la valeur de leur queue
+restent à établir.
+La symétrie des masses CBD(3) et l'invariance de sa loi par négation
+ont aussi été prouvées et auditées strictement. Elles traitent les
+signes négacycliques, sans établir à elles seules la loi du jeu exact.
 
 Une note privée, contre-lue et munie d'un lecteur de sources et
 d'arithmétique, factorise sur papier le saut de correction vers 25

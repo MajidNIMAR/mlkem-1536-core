@@ -52,6 +52,11 @@ public replay. A further strict source and import audit proved its
 12+13 R1 calendar instance for distinct seeds and the 13-address
 collision branch; the capsule verifier passed independently. The
 complete `N25Total=Ideal25` game equality remains open.
+A further strict source and import audit proved both fixed-seed
+conditional laws of the packed `bad_eta` test: 25 independent outputs
+for distinct seeds and 13 reused outputs for equal seeds. Its sealed
+verifier passed independently. Seed marginalization and typed-game
+identification remain open.
 A further local capsule passed strict source compilation and import
 audit for `192` uniform bytes to `256` IID CBD(3) coefficients through
 the exact little-endian bit order. Its sealed verifier was rerun
@@ -70,8 +75,12 @@ A separate local R1 hashed-PKE clone passed strict EasyCrypt source
 compilation (122/122) and import audit (11/11). The source pins the
 four CPA distinguishing games, proves pointwise `kg/enc/dec` model
 equalities and preserves all inherited axioms explicitly. Its source
-hash manifest was checked independently. The cross-clone CPA game
-equality and numerical advantage bounds remain open.
+hash manifest was checked independently. The generic cross-clone CPA
+game equivalence, probability equality and transported four-term bound
+now passed a separate strict source replay (113/113) and import audit
+(13/13). Their sealed source hashes were checked independently.
+Instantiation for both FO-induced adversaries and numerical advantage
+bounds remain open.
 A further strict local capsule proves two-variable expectation and MGF
 factorization with explicit integrability conditions. Its source and
 audit compiled fully and its sealed verifier was rerun independently.
@@ -84,6 +93,18 @@ MGF of an abstract law with 3,072 independent CBD(3)-pair products and
 one CBD(3) draw. Its source, audit and manifest passed independent
 verification. The actual R1 coefficient law is not identified by this
 abstract theorem.
+The public moment-lemma commit `cfdc9fe` completed all five hosted
+jobs successfully in run `50650818793`, including the full EasyCrypt
+replay. The subsequently added pairing, sign, conditional N25 and CPA
+cross-clone sources have separate sealed local replays; that hosted
+run did not include them.
+The strict Markov and deterministic negacyclic-pairing capsule was
+independently replayed, followed by a separate strict capsule proving
+that partner-index permutation preserves the joint CBD(3) law for one
+fixed output coefficient. Their source and import audits passed.
+Neither establishes the full product-sum law of the actual R1 game.
+A further strict source and import audit proved the symmetric masses
+and negation invariance of CBD(3); its sealed verifier passed independently.
 A source-pinned, counter-read local note factors the 25-output gap
 into three explicit primitive games and passes its arithmetic reader.
 Its game equalities and primitive advantages are not formalized or

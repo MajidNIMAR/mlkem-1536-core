@@ -35,10 +35,12 @@ A strict, audited R1 clone of the hashed-matrix PKE CPA theorem now
 uses the rank-six R1 algebra, ideal CBD(3) distribution and R1 codecs.
 It proves pointwise equality of the model's `kg`, `enc` and `dec`
 operators and retains two matrix-hardness and two seed-expansion
-advantages as explicit terms. The equality between this clone's CPA
-experiment and the two CPA experiments inside the FO certificate is
-not yet proved; none of those four advantages is numerically bounded
-for the fixed engine.
+advantages as explicit terms. An independently audited game equivalence
+now transports this four-term bound to the generic CPA game of the R1
+FO adapter. Instantiating it for both induced CPA adversaries in the
+CCA certificate, including their module restrictions and full costs,
+is still open. None of the four advantages is numerically bounded for
+the fixed engine.
 A pinned review of a recent tighter QROM FO theorem found a possible
 research route, but its FO variant, reduction resources and correction
 premise have not been instantiated for exact R1. It does not change the
@@ -114,9 +116,16 @@ factor the moment of the 25-polynomial convolution or transfer the
 law to fixed SHAKE output.
 Separate strict lemmas now prove two-variable MGF factorization and
 the power rule for the sum of any `n` independent finite-support
-integer draws. The exact R1 convolution coefficient must still be
-shown to have the required 3,072-product law, and its moment must be
-evaluated before substituting the rational δ_004 bound.
+integer draws. An audited composition gives the exact MGF of the
+abstract 3,072-product CBD(3) law plus one CBD(3) term. A strict
+negacyclic pairing theorem and a separate joint-law theorem show
+that reindexing one CBD polynomial preserves its 256-coordinate IID
+law for each fixed output coefficient. CBD(3) mass symmetry and
+negation invariance are independently audited. A strict two-sided Markov
+theorem supplies the tail inequality from explicit moment premises.
+The exact R1 game coefficient must still be shown to have the
+abstract product-sum law, and its numeric moment bound remains to be
+imported before substituting the rational δ_004 value.
 An audited source corollary substitutes this exact union into the full
 classical FO inequality, leaving a single per-coefficient tail premise
 and all other FO terms explicit. It assigns no numerical tail value.
@@ -171,8 +180,11 @@ exact repeated-address rule. A separate strict theorem projects that
 table onto any distinct address list with independent output draws;
 its R1 calendar instance covers the 12+13 addresses when the seeds
 are distinct and the 13 unique addresses when they coincide. The
-complete game equality to `Ideal25`, including output packing and the
-collision branch, remains open. These theorems assign no value to
+conditional distributions of the packed `bad_eta` test are now proved
+for fixed distinct seeds (25 IID outputs) and coincident seeds (13
+outputs with exact aliases). Marginalizing the seeds and identifying
+the typed five-draw game are still needed for the complete equality
+to `Ideal25`. These theorems assign no value to
 `eps_N`.
 A separate
 source-pinned paper analysis identifies a narrower

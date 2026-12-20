@@ -123,9 +123,12 @@ idéale totale sur toute liste d'adresses distinctes a exactement la loi
 de tirages indépendants. Son audit est inclus dans le rejeu strict. La
 preuve `R1_N25_Calendar_Law.ec` instancie ce résultat sur le calendrier
 R1 de 12 et 13 appels et traite séparément le cas où les deux graines
-coïncident. Les sorties de table ont leur loi ; l'égalité du jeu entier
-`N25Total` avec `Ideal25`, y compris l'empaquetage des 25 sorties en
-vecteurs, reste ouverte.
+coïncident. `R1_N25_Joint_Game.ec` identifie en plus la loi du test
+`bad_eta` pour des graines fixées : 25 sorties indépendantes si elles
+sont distinctes, 13 sorties avec les alias exacts si elles coïncident.
+La marginalisation des graines et le passage des listes à cinq tirages
+typés restent nécessaires pour prouver l'égalité du jeu entier
+`N25Total` avec `Ideal25`.
 
 `R1_FO_Phase_Contracts.ec` transporte universellement les certificats
 Hoare et de terminaison des deux phases aux deux prémisses du théorème
@@ -190,6 +193,16 @@ prouvée dans `R1_MGF_Recurrence.ec`, avec la finitude de CBD(3).
 de 3 072 produits indépendants de paires CBD(3), plus un tirage CBD(3).
 Le lien entre cette loi et le coefficient réel du jeu R1, ainsi que la
 substitution de la borne rationnelle, restent à établir.
+`R1_Convolution_Pairing.ec` prouve l'appariement déterministe des indices
+de la convolution négacyclique. `R1_MGF_Pairing.ec` démontre que cette
+permutation conserve la loi jointe des 256 coefficients CBD(3) du second
+facteur pour un coefficient de sortie fixé. `R1_MGF_Markov.ec` fournit
+la borne bilatérale à partir de moments signés sous sommabilité explicite.
+Ces preuves ne donnent pas encore la loi des 3 072 produits dans le jeu
+exact ni une valeur de queue pour ce coefficient.
+`R1_MGF_Sign.ec` prouve que CBD(3) a des masses symétriques et que sa
+loi est inchangée par négation ; les signes de la convolution peuvent
+ainsi être traités sans changer cette loi marginale.
 `R1_Source_FO_Coeff_Certificate.ec` importe cette union dans le certificat
 FO source complet. Son membre droit porte désormais
 `(cap_Q+1) × (256×tail_coeff + 2^-256 + eps_N)` sous une seule prémisse
@@ -476,8 +489,12 @@ CBD(3) et les codecs R1. Il démontre les égalités point par point de
 `kg`, `enc` et `dec` avec le PKE algébrique R1. Son audit imprime le
 théorème et les trois égalités. La borne conserve séparément deux
 avantages de réseau et deux avantages d'expansion des graines, sans
-leur attribuer de valeur. L'égalité du jeu CPA de ce clone avec les
-deux jeux CPA du certificat CCA reste à démontrer ; les interfaces
+leur attribuer de valeur. `R1_CPA_Cross_Clone.ec` démontre l'équivalence
+du jeu CPA générique de l'adaptateur FO R1 avec celui de ce clone,
+puis y transporte la borne à quatre termes. Son audit est rejoué
+strictement. L'instanciation séparée pour les deux adversaires CPA
+induits par le certificat CCA et leurs coûts complets reste ouverte ;
+les interfaces
 `kg_expand`, `uniform_poly` et `noise_poly` ne sont toujours pas les
 fonctions SHA3/SHAKE fixées dans cette preuve.
 

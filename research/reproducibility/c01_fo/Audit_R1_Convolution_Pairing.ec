@@ -1,0 +1,5 @@
+require import R1_Convolution_Pairing.
+print R1_Convolution_Pairing.partner_range.
+print R1_Convolution_Pairing.partner_injective.
+print R1_Convolution_Pairing.partner_involution.
+print R1_Convolution_Pairing.signed_conv_partner.
