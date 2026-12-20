@@ -45,6 +45,19 @@ or seeded correction probability is numerically established here.
 The fixed-function and executed-program transfers remain unproved.
 **Concrete C01 remains open.**
 
+An independently checked ideal seeded-correction game defines the
+CBD(3) conversion from 192 uniform bytes per polynomial and the exact
+R1 nonce roles. It proves that the seeded game's failure probability
+is at most the independent-noise game's failure probability plus
+`2^-256`. This theorem does not identify that game with `R1HonestCorr`,
+import the rational `δ_004` certificate, or justify fixed SHAKE.
+A separate source-pinned paper analysis identifies a narrower
+correction route through a deterministic noise event and contextual
+KG/G/N distribution games. For the existing ideal-G FO source game,
+the G transition is unnecessary; the remaining KG and N advantages
+have no established R1 values. Applying the same noise bound to all
+four FO correctness terms also awaits a marginal-game proof.
+
 A separate review of the fixed-function route found no noncircular,
 resource-indexed reduction from these ideal-source results to R1 with
 SHA3/SHAKE fixed. This is a proof boundary, not an observed break or a

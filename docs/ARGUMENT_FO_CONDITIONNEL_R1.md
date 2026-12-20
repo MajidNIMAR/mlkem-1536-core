@@ -89,6 +89,27 @@ ne prouve pas la loi des échantillonneurs seedés, ni le passage du modèle
 à `G` idéal vers SHA3/SHAKE fixées et le binaire Rust. **C01 concret
 reste ouvert.**
 
+## Correction seedée dans un jeu idéal distinct
+
+Trois sources EasyCrypt prouvent la borne
+`P_seedé(échec) ≤ P_indépendant(échec)+2^-256`, avec la conversion CBD(3)
+définie depuis 192 octets uniformes par polynôme. Ce résultat ne
+remplace pas le terme `Pr[R1HonestCorr.corr]` du théorème composé : les
+lois de `kg_expand` et `noise_poly` y restent déclarées, et le lien à
+`δ_004` reste à formaliser. Il n'établit rien pour SHAKE fixé.
+
+Une décomposition papier plus ciblée utilise l'implication
+déterministe du certificat R1 : l'échec suppose qu'au moins un
+coefficient du bruit dépasse le seuil certifié. Cet événement ne
+dépend pas du message ni de la matrice. Sous deux avantages encore
+inconnus pour les expansions KG et N, il donnerait pour le terme
+`R1HonestCorr` à G idéal la majoration
+`δ_004+ε_KG+ε_Npair`. Le jeu fixé ajoute un terme pour la queue de G.
+Le transfert aux quatre expériences de correction induites par FO
+exige un lemme de marginale supplémentaire, identifié mais non prouvé.
+Ces expressions sont des conditions de recherche, pas des valeurs
+acquises pour R1.
+
 ## Borne de construction
 
 Soit `Δ` l'écart absolu entre les probabilités de sortie dans les deux

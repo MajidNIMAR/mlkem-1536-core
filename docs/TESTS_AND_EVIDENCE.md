@@ -1,5 +1,15 @@
 # Selected verification and test record
 
+The ideal seeded-correction capsule has three EasyCrypt sources and
+three separate import audits, each with a strict 100% replay, a sealed
+manifest and a read-only counter-review. Its proved comparison is
+`P_seeded_fail <= P_independent_fail + 2^-256`; it does not transfer
+that result to fixed SHAKE or the `R1HonestCorr` game.
+The public `verify_cbd_independent.py` also checks the 192-byte CBD(3)
+bit partition, 25 independent polynomial draws, and the exact rational
+MGF/certificate comparison against pinned public sources. It does not
+prove the failure-event implication in EasyCrypt.
+
 The sealed full source-to-FO capsule passed 155/155 EasyCrypt source
 obligations and 4/4 import-audit obligations. It calls the imported FO
 theorem on the codec clone's `PrephaseEnvelope(A)` and keeps its eight

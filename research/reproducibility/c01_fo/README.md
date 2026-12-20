@@ -52,6 +52,18 @@ FO pour le même adversaire. Son audit d'import et la source passent
 hypothèses à vérifier pour la classe d'adversaires concernée ; le
 plafond Decaps n'est pas remplacé par le plafond H.
 
+Le rejeu inclut enfin trois sources EasyCrypt et trois audits d'import
+pour un jeu **idéal** de correction seedée. La conversion CBD(3) est
+définie sur 192 octets uniformes par polynôme, et les rôles de nonce
+suivent R1. Les lemmes donnent
+`P_seedé(échec) ≤ P_indépendant(échec)+2^-256`. Le pont vers
+`R1HonestCorr`, l'import de `δ_004` et SHAKE fixée ne sont pas prouvés.
+Le contrôle Python `verify_cbd_independent.py` épingle les sources
+publiques, vérifie la partition des bits en coefficients CBD(3), les
+25 tirages indépendants et recalcule exactement les MGF et la fraction
+de `δ_004`. Il contrôle la loi d'entrée et l'arithmétique du certificat,
+sans prouver la majoration de l'échec du jeu EasyCrypt par ce certificat.
+
 Ce lot rejoue la preuve générique FO publiée par [Almeida et al.](https://eprint.iacr.org/2024/843), puis vérifie des adaptateurs pour le profil expérimental R1 : tailles et types, algèbre de la PKE, codecs 13/5/1 bits et énumération bornée des messages. Les audits importent les théorèmes depuis un second fichier : cette étape détecte notamment une preuve laissée ouverte à la fin d'un clone. Le modèle de traces à deux phases ancien reste séparé du jeu FO source ; le nouveau raccord du jeu source à une préphase abstraite est décrit ci-dessous.
 
 Le script compile aussi le [contrôle KEM R1](../c01_kem_control/README.md),

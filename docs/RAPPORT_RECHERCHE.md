@@ -1,5 +1,29 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — correction seedée dans un jeu idéal.** Un modèle
+EasyCrypt définit la conversion CBD(3) de 192 octets uniformes par
+polynôme et les 25 rôles de nonce de R1. Trois sources et leurs trois
+audits d'import prouvent l'égalité des événements d'échec hors collision
+des deux graines, une probabilité de collision `2^-256` et la borne
+`P_seedé(échec) ≤ P_indépendant(échec)+2^-256`. La capsule scellée et
+contre-vérifiée passe ses six rejeux stricts. Le modèle ne démontre ni
+l'égalité avec `R1HonestCorr`, ni l'import formel de `δ_004`, ni une loi
+pour SHAKE fixée. Un contrôle Python public épingle la loi CBD(3) des
+25 tirages indépendants et recalcule la fraction rationnelle `δ_004`,
+sans combler ces ponts formels. **C01 concret reste ouvert.**
+
+**20 décembre 2026 — voie de correction par le seul bruit.** Une
+contre-lecture du certificat `δ_004` ramène déterministiquement l'échec
+à un événement sur les cinq groupes de bruit, indépendant du message
+et de la matrice. Une décomposition papier conditionnelle isole les
+écarts de distribution pour KG, la queue de G et les sorties N, avec
+leurs vues et ressources. Dans le jeu `R1HonestCorr` à G idéal, le
+terme G disparaît ; le candidat est `δ_004+ε_KG+ε_Npair`, sans valeur
+établie pour ces deux avantages. L'ordre des tirages dans la preuve FO
+épingle aussi un lemme marginal à établir avant d'appliquer ce majorant
+aux quatre termes de correction induits. Le rapport scellé conserve
+explicitement cette obligation. **C01 concret reste ouvert.**
+
 **20 décembre 2026 — borne classique FO complète pour le jeu source.**
 Le théorème EasyCrypt `source_fo_full_conditional` applique
 `conclusion_fo_mlkem` au challenger `FO_K` du clone `Codec` avec

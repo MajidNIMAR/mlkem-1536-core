@@ -30,7 +30,7 @@ for name in R1_Source_Composition_Partial R1_Source_Composition_Full Audit_R1_So
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
-for name in R1_Cross_Clone_CCA Audit_R1_Cross_Clone_CCA R1_Source_To_FO_K Audit_R1_Source_To_FO_K R1_Codec_Prephase_Budget Audit_R1_Codec_Prephase_Budget R1_Source_FO_Composition R1_Source_FO_FullBound Audit_R1_Source_FO_FullBound R1_FO_Phase_Contracts Audit_R1_FO_Phase_Contracts; do
+for name in R1_Cross_Clone_CCA Audit_R1_Cross_Clone_CCA R1_Source_To_FO_K Audit_R1_Source_To_FO_K R1_Codec_Prephase_Budget Audit_R1_Codec_Prephase_Budget R1_Source_FO_Composition R1_Source_FO_FullBound Audit_R1_Source_FO_FullBound R1_FO_Phase_Contracts Audit_R1_FO_Phase_Contracts R1_Seeded_Correction Audit_R1_Seeded_Correction R1_Seed_Collision Audit_R1_Seed_Collision R1_Seeded_Collision_Link Audit_R1_Seeded_Collision_Link; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
@@ -537,3 +537,35 @@ if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unexpected .eco cache after FO phase-contract replay' >&2; exit 1
 fi
 echo 'PASS universal two-phase-to-FO contracts; concrete C01 remains open'
+
+for name in R1_Seeded_Correction Audit_R1_Seeded_Correction R1_Seed_Collision Audit_R1_Seed_Collision R1_Seeded_Collision_Link Audit_R1_Seeded_Collision_Link; do
+  log="$workdir/$name-seeded-corr.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+grep -q '^lemma same_failure_without_seed_collision:' "$workdir/Audit_R1_Seeded_Correction-seeded-corr.log"
+grep -q '^lemma seeded_failure_le_independent_plus_collision:' "$workdir/Audit_R1_Seeded_Correction-seeded-corr.log"
+grep -q '^lemma seed_collision_exact:' "$workdir/Audit_R1_Seed_Collision-seeded-corr.log"
+grep -q '^lemma seeded_failure_explicit:' "$workdir/Audit_R1_Seeded_Collision_Link-seeded-corr.log"
+for name in Audit_R1_Seeded_Correction Audit_R1_Seed_Collision Audit_R1_Seeded_Collision_Link; do
+  if grep -q '^axiom ' "$workdir/$name-seeded-corr.log"; then
+    echo "unexpected axiom in ideal seeded-correction audit: $name" >&2; exit 1
+  fi
+done
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after seeded-correction replay' >&2; exit 1
+fi
+echo 'PASS ideal seeded-correction comparison and collision probability; concrete C01 remains open'
+python3 -I -S -B "$here/verify_cbd_independent.py" > "$workdir/verify-cbd-independent.log"
+grep -q 'PASS exact run-004 MGF and rational certificate comparison' "$workdir/verify-cbd-independent.log"
+echo 'PASS pinned independent CBD law and rational-certificate comparison; concrete C01 remains open'

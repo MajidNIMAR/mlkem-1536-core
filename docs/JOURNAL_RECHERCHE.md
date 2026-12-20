@@ -1,5 +1,26 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — correction seedée idéale et collision
+
+Le jeu R1 de correction seedée tire ses bruits depuis 192 octets
+uniformes par polynôme, avec les nonces du moteur. Des preuves EasyCrypt
+séparées établissent l'égalité d'échec hors collision, la masse exacte
+`2^-256` de collision des graines et la borne d'échec du jeu seedé par
+le jeu à bruits indépendants plus cette masse. La capsule a été scellée,
+vérifiée et contre-lue. Ce n'est pas encore le terme `R1HonestCorr` de
+la borne FO ni une preuve pour SHAKE fixé. **C01 concret reste ouvert.**
+
+## 20 décembre 2026 — jeux de bruit seul pour la correction
+
+Le certificat existant donne une condition de succès valable pour tout
+message et toute matrice honnêtes. Une note scellée réexprime donc le
+transfert vers les fonctions fixées par trois écarts de distribution
+sur le seul bruit, avec vues cachées et ressources explicites. Le jeu
+à G idéal de la borne FO n'a besoin que de deux de ces écarts. La note
+identifie aussi le lemme marginal requis pour les quatre termes de
+correction FO ; il n'est pas encore prouvé. Aucun avantage pour les
+fonctions fixées n'est chiffré. **C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — composition de la borne FO et du jeu source
 
 La borne classique de `conclusion_fo_mlkem` a été appliquée au challenger

@@ -78,6 +78,12 @@ and Decaps-log overflow. Its query and termination contracts, hash and
 rejection identities, and induced CPA/correction/PRF advantages remain
 explicit. It supplies **no numeric IND-CCA claim for fixed R1**.
 
+A separate ideal seeded-correction model now defines the R1 noise
+conversion from 192 uniform bytes per polynomial and proves that its
+failure probability exceeds the independent-noise experiment by at most
+`2^-256`. The link to the deterministic samplers in `R1HonestCorr`, the
+rational correction certificate and fixed SHAKE remains open.
+
 The public [matrix-game replay](research/reproducibility/c01_matrix_game/README.md)
 checks a conditional one-key coupling between the source matrix sampler
 and its bounded mathematical model, including adaptive Decaps responses.

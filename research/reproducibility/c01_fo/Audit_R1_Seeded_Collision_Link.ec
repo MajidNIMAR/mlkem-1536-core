@@ -1,0 +1,4 @@
+require import R1_Seeded_Collision_Link.
+print seeded_collision_eq.
+print seeded_collision_exact.
+print seeded_failure_explicit.
