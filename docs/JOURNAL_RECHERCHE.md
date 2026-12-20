@@ -87,6 +87,10 @@ reste un argument conditionnel sur une transcription manuelle du source,
 avec les sorties SHA3/SHAKE posées égales aux interfaces du modèle ;
 aucune équivalence formelle Rust/EasyCrypt ou garantie de sécurité fixe
 n'en découle.
+Le rejeu du lot dans la copie publique Windows a révélé une discordance
+CRLF/LF sur une empreinte de texte EasyCrypt. Le lecteur normalise ce
+texte vers la représentation LF de Git ; les empreintes des sources Rust
+et Python restent sur les octets exacts. Le rejeu corrigé passe localement.
 
 Le contrôle local `c01-qrom-scope-20261220` rejoue le seuil RC1 et
 réexamine les résultats quantiques récents. Il ne trouve aucun théorème
@@ -107,6 +111,13 @@ total à l'oracle paresseux, mais pas de preuve EasyCrypt du jeu entier.
 Le terme de rencontre du théorème de traces est encore formulé avec
 `pre_fuel` ; passer au nombre de Decaps pré-défi exige une borne de liste
 distincte. **C01 reste ouvert.**
+
+Une lecture de l'appendice C.3 d'Akshima et al. (2 décembre 2026) a été
+ajoutée à la [veille](VEILLE_ATTAQUES_2026.md). La forme asymptotique du
+résultat concerne le modèle idéal apparenté à R1, mais ses seuils de preuve
+ne donnent aucun résultat fini exploitable pour la dimension 256 et sa
+matrice uniforme ne correspond pas sans transfert à la matrice SHAKE
+seedée du programme. Elle ne modifie donc pas le statut concret de C01.
 
 ## 10 décembre 2026 — rejeu EasyCrypt et comptabilité FO
 

@@ -13,6 +13,17 @@ majorer le meilleur avantage décisionnel du profil R1 aux ressources
 composées de notre réduction. Aucun nombre de sécurité R1 n'en est déduit.
 L'historique de l'accès initial aux notices reste conservé plus bas.
 
+L'[appendice C.3 d'Akshima et al., 2 décembre 2026](https://opencryptology.org/2026/3187.pdf)
+énonce un résultat asymptotique concernant une famille algébrique proche du
+modèle idéal de R1. Une vérification des hypothèses et des seuils intermédiaires
+montre que cette démonstration ne fournit pas de borne finie exploitable à la
+dimension 256 du moteur. Elle porte sur une matrice uniforme, tandis que le
+programme utilise une matrice issue d'une graine et de SHAKE. Les constantes
+de coût sont cachées et cet appendice ne fait pas partie du périmètre formalisé
+en Lean par les auteurs ; son argument invoque aussi leur théorème de
+contraction externe. Nous le retenons dans la veille, sans coût d'attaque
+pour R1, ni conclusion de faiblesse pratique ou de sécurité acquise.
+
 ## Résultats à prendre en compte
 
 | Référence primaire et version repérée | Nature | Conséquence pour notre étude |

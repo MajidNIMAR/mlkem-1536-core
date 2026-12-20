@@ -21,6 +21,12 @@ milestone. These numbers label work packages rather than engine versions or
 security levels.
 The M16 note below is historical.
 
+The December 2026 attack watch includes a newly inspected asymptotic result
+for a related ideal Module-LWE family. Its proof thresholds do not yield a
+finite R1 bound at degree 256, and the fixed seeded matrix needs a separate
+transfer. It changes neither the concrete C01 verdict nor R1's experimental
+status; see [the attack watch](VEILLE_ATTAQUES_2026.md).
+
 ## Reprise du 20 décembre 2026 — matrice et bornes concrètes
 
 Le rejeu du calcul FO conditionnel et des deux lecteurs de prémisses et de
