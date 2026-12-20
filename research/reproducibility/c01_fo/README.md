@@ -126,9 +126,11 @@ R1 de 12 et 13 appels et traite séparément le cas où les deux graines
 coïncident. `R1_N25_Joint_Game.ec` identifie en plus la loi du test
 `bad_eta` pour des graines fixées : 25 sorties indépendantes si elles
 sont distinctes, 13 sorties avec les alias exacts si elles coïncident.
-La marginalisation des graines et le passage des listes à cinq tirages
-typés restent nécessaires pour prouver l'égalité du jeu entier
-`N25Total` avec `Ideal25`.
+`R1_N25_DList_Packing.ec` prouve maintenant l'empaquetage des 25 tirages
+en quatre vecteurs et un polynôme, ainsi que l'empaquetage des 13
+tirages utiles au cas de collision. La marginalisation des graines et
+le réordonnancement du tirage de table restent nécessaires pour prouver
+l'égalité du jeu entier `N25Total` avec `Ideal25`.
 
 `R1_FO_Phase_Contracts.ec` transporte universellement les certificats
 Hoare et de terminaison des deux phases aux deux prémisses du théorème
@@ -203,6 +205,23 @@ exact ni une valeur de queue pour ce coefficient.
 `R1_MGF_Sign.ec` prouve que CBD(3) a des masses symétriques et que sa
 loi est inchangée par négation ; les signes de la convolution peuvent
 ainsi être traités sans changer cette loi marginale.
+`R1_MGF_Zip.ec` prouve ensuite que les 256 produits non signés d'une
+paire de polynômes CBD(3), pour un coefficient fixé, ont la loi jointe
+de 256 produits indépendants. Le transport des signes, des douze
+paires et de l'événement `ByteBadSigned` reste à faire.
+`R1_MGF_Product_Sign.ec` prouve que la loi d'un produit de deux CBD(3)
+est elle-même inchangée par négation. `R1_MGF_Signed_List.ec` prouve que
+le motif exact du coefficient négacyclique, un préfixe conservé suivi
+d'un suffixe nié, conserve la loi jointe des 256 produits indépendants.
+`R1_MGF_Signed_Conv.ec` établit l'identité déterministe de
+`signed_conv` avec la somme de cette liste signée. Le transport de la
+loi jointe jusqu'à cette somme et la composition des douze
+convolutions restent à établir.
+`R1_MGF_Signed_Pair.ec` prouve maintenant que la liste des 256 produits
+signés et réindexés d'une paire CBD(3) a exactement la loi jointe de
+256 produits indépendants pour un coefficient fixé. Le passage des
+listes aux tableaux de `signed_conv`, puis aux douze paires, reste
+à prouver.
 `R1_Source_FO_Coeff_Certificate.ec` importe cette union dans le certificat
 FO source complet. Son membre droit porte désormais
 `(cap_Q+1) × (256×tail_coeff + 2^-256 + eps_N)` sous une seule prémisse
@@ -492,11 +511,24 @@ avantages de réseau et deux avantages d'expansion des graines, sans
 leur attribuer de valeur. `R1_CPA_Cross_Clone.ec` démontre l'équivalence
 du jeu CPA générique de l'adaptateur FO R1 avec celui de ce clone,
 puis y transporte la borne à quatre termes. Son audit est rejoué
-strictement. L'instanciation séparée pour les deux adversaires CPA
-induits par le certificat CCA et leurs coûts complets reste ouverte ;
-les interfaces
+strictement. Les coûts complets des deux adversaires CPA induits par
+le certificat CCA restent à établir ; les interfaces
 `kg_expand`, `uniform_poly` et `noise_poly` ne sont toujours pas les
 fonctions SHA3/SHAKE fixées dans cette preuve.
+`R1_CPA_FO_Instantiate.ec` applique ensuite la borne à quatre termes
+aux deux adversaires CPA induits par la borne CCA classique source. Son théorème
+`source_fo_full_hash_bound` conserve tous les autres termes FO et
+remplace les deux biais CPA par huit différences explicites, chacune
+avec le facteur 2 hérité de FO. Les quatre procédures `choose/guess`
+doivent terminer et les restrictions de module Hash PKE sont écrites
+dans l'énoncé. Aucune des huit différences n'a de valeur numérique
+établie ici.
+`R1_CPA_FO_Coeff_Instantiate.ec` combine ces huit différences avec le
+certificat de correction par coefficient. Une unique borne CCA
+classique conditionnelle conserve
+`(cap_Q+1)×(256×tail_coeff+eps_msg+eps_N)` et les autres termes FO.
+Les prémisses de queue, d'admissibilité, de terminaison et de coûts
+restent visibles ; aucune valeur concrète de sécurité n'en découle.
 
 ## Rencontre pré-défi : portée du lemme
 

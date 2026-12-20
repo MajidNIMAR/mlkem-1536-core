@@ -1,5 +1,15 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — contrôle du passage aux fonctions fixées
+
+Une revue indépendante, avec sources épinglées et lecteur vérifié,
+réexamine le rôle SHA3-512 fixé et la décapsulation adaptative dans R1.
+Les théorèmes idéaux et les modèles de permutation aléatoire examinés
+ne donnent pas de borne chiffrée pour les fonctions fixées du programme.
+La route conditionnelle déjà isolée conserve des obligations
+quantitatives sans majorants indépendants acquis. Aucun résultat de
+la revue ne constitue une attaque du moteur. **C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — raccord complet de la correction idéale à FO
 
 Une preuve stricte et auditée montre que le mauvais événement du jeu
@@ -60,8 +70,11 @@ jeu entier `N25Total` avec `Ideal25` reste à prouver.
 Une preuve stricte suivante donne les deux lois conditionnelles du test
 `bad_eta`, avec 25 sorties indépendantes pour des graines distinctes et
 13 sorties réemployées selon les alias exacts lorsqu'elles coïncident.
-Son lecteur indépendant passe. La marginalisation des graines et
-l'identification des cinq tirages typés restent ouvertes.
+Son lecteur indépendant passe. Une capsule scellée et contre-vérifiée
+ferme ensuite l'empaquetage des 25 tirages en quatre vecteurs et un
+polynôme, ainsi que celui des 13 tirages de la branche avec réemploi.
+Le déplacement du tirage de la table idéale et la marginalisation des
+graines restent à prouver.
 Le raccord intermédiaire des octets a ensuite été prouvé dans une
 capsule EasyCrypt scellée et auditée : 192 octets uniformes donnent
 1 536 bits indépendants, puis 256 coefficients CBD(3) indépendants.
@@ -84,9 +97,23 @@ point de `kg`, `enc` et `dec` avec le PKE algébrique R1. Son audit
 imprime ces lemmes et la réduction en quatre avantages, sans les
 chiffrer. L'égalité des jeux CPA génériques a ensuite été prouvée, avec
 égalité des probabilités et transport strict de la borne à quatre
-termes. Les deux adversaires CPA induits par CCA restent à instancier
-séparément avec leurs restrictions et coûts. La capsule ne qualifie
+termes. Les deux adversaires CPA induits par CCA ont ensuite été
+instanciés avec leurs restrictions visibles ; leurs coûts complets
+restent à établir. La capsule ne qualifie
 ni SHA3/SHAKE fixées ni le binaire Rust.
+Une composition EasyCrypt supplémentaire, scellée et contre-vérifiée,
+instancie ces deux adversaires dans la borne CCA classique source. Elle remplace
+les deux biais CPA par huit différences HMLWE/PRG, conserve les autres
+termes FO et affiche les restrictions de module et contrats de
+terminaison nécessaires. Les huit avantages et les coûts complets
+restent non chiffrés ; C01 concret reste ouvert.
+Le commit public `d542f04` qui rassemble le pont CPA générique et les
+preuves conditionnelles de bruit a terminé sa CI GitHub avec succès
+dans la campagne `50653531982`, y compris le rejeu EasyCrypt complet.
+Un second certificat strict et audité combine la même substitution
+CPA avec la queue de correction par coefficient dans une seule borne
+CCA classique conditionnelle. Il conserve tous les termes FO et
+laisse les huit différences et la queue chiffrée comme obligations.
 Une capsule MGF suivante prouve strictement la factorisation de
 l'espérance d'un produit de deux tirages indépendants et celle de la
 MGF d'une somme, avec les conditions d'intégrabilité explicites.
@@ -112,6 +139,28 @@ restent à établir.
 La symétrie des masses CBD(3) et l'invariance de sa loi par négation
 ont aussi été prouvées et auditées strictement. Elles traitent les
 signes négacycliques, sans établir à elles seules la loi du jeu exact.
+Une capsule scellée et contre-vérifiée relie maintenant deux listes
+indépendantes à 256 paires, puis aux 256 produits CBD(3) indépendants
+d'une convolution non signée pour un coefficient fixé. Le passage aux
+signes, aux douze paires et au jeu `ByteBadSigned` reste ouvert.
+La symétrie du produit CBD(3) sous négation a ensuite passé une preuve
+stricte et un audit indépendant. Elle ne donne pas encore la loi
+jointe de la liste de produits signés.
+Le motif exact de signes du coefficient négacyclique a enfin été
+traité par un lemme strict sur préfixe conservé et suffixe nié.
+Une preuve stricte suivante identifie `signed_conv` à la somme
+déterministe de cette liste signée. Le transfert de sa loi jointe et
+la composition des douze convolutions restent à prouver.
+La loi jointe de la liste de 256 produits signés d'une paire CBD(3)
+est maintenant prouvée et auditée strictement pour un coefficient
+fixé. Le lien listes–tableaux et l'assemblage des douze paires
+restent ouverts.
+
+Une revue quantitative indépendante des huit différences CPA a
+contre-vérifié leurs coefficients dans la borne CCA et chiffré une
+partie des opérations induites. Elle n'a établi aucune majoration
+non triviale des avantages aux ressources complètes ; les estimations
+d'attaques ne sont pas traitées comme des preuves de résistance.
 
 Une note privée, contre-lue et munie d'un lecteur de sources et
 d'arithmétique, factorise sur papier le saut de correction vers 25

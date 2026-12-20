@@ -1,0 +1,4 @@
+require import R1_MGF_Signed_List.
+print R1_MGF_Signed_List.dlist_neg_invariant.
+print R1_MGF_Signed_List.dlist_flip_suffix.
+print R1_MGF_Signed_List.cbd3_negacyclic_signs_iid.

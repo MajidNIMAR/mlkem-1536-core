@@ -1,5 +1,12 @@
 # Current research scope and the conditional C01 argument
 
+A source-pinned independent review reconfirmed that the current ideal
+FO and random-permutation results do not yield a numerical bound for
+the fixed SHA3/SHAKE functions with adaptive decapsulation in exact
+R1. The separate fixed-function route still has unbounded quantitative
+premises. No weakness of the R1 engine follows from this proof gap.
+Concrete C01 remains open.
+
 The [FO replay](../research/reproducibility/c01_fo/README.md) now connects
 the genuine prechallenge CCA source game to the mathematical
 postchallenge CCA game using `R1OracleKEM`
@@ -39,8 +46,21 @@ advantages as explicit terms. An independently audited game equivalence
 now transports this four-term bound to the generic CPA game of the R1
 FO adapter. Instantiating it for both induced CPA adversaries in the
 CCA certificate, including their module restrictions and full costs,
-is still open. None of the four advantages is numerically bounded for
-the fixed engine.
+is now proved in a separate audited source theorem. The full
+conditional classical CCA inequality keeps all non-CPA FO terms and replaces
+its two CPA biases by eight explicit HMLWE/PRG differences, each
+under the inherited factor two. Losslessness of both induced
+`choose/guess` pairs and the Hash PKE module restrictions are visible
+premises. None of these eight advantages is numerically bounded for
+the fixed engine; complete resource costs remain open.
+A further audited certificate combines the eight symbolic CPA
+differences with the per-coefficient correction term in one conditional
+classical CCA inequality. The tail probability, primitive advantages
+and transfer to fixed SHA3/SHAKE remain explicit obligations.
+A source-pinned quantitative screen counts selected induced PKE
+operations and an ideal-sampler stopping tail. It does not bound any
+of the eight cryptographic advantages at the complete resource
+vector; attack-cost estimates are not universal security bounds.
 A pinned review of a recent tighter QROM FO theorem found a possible
 research route, but its FO variant, reduction resources and correction
 premise have not been instantiated for exact R1. It does not change the
@@ -123,6 +143,17 @@ that reindexing one CBD polynomial preserves its 256-coordinate IID
 law for each fixed output coefficient. CBD(3) mass symmetry and
 negation invariance are independently audited. A strict two-sided Markov
 theorem supplies the tail inequality from explicit moment premises.
+The 256 unsigned products of one CBD(3) polynomial pair have a proven
+IID product law for one fixed output coefficient. Signs, all 12 pairs
+and the exact bad-event game remain unconnected.
+The product law itself is proved invariant under negation. The joint
+law for the exact negacyclic prefix/suffix sign pattern is also proved,
+and a strict deterministic identity identifies `signed_conv` with the
+sum of this list. Probabilistic transport and all 12 independent pairs
+remain open.
+The exact signed and reindexed list of one CBD(3) polynomial pair now
+has a proven 256-product IID law. Transfer from lists to the array
+coefficient and composition of the 12 pairs remain open.
 The exact R1 game coefficient must still be shown to have the
 abstract product-sum law, and its numeric moment bound remains to be
 imported before substituting the rational δ_004 value.
@@ -182,8 +213,11 @@ its R1 calendar instance covers the 12+13 addresses when the seeds
 are distinct and the 13 unique addresses when they coincide. The
 conditional distributions of the packed `bad_eta` test are now proved
 for fixed distinct seeds (25 IID outputs) and coincident seeds (13
-outputs with exact aliases). Marginalizing the seeds and identifying
-the typed five-draw game are still needed for the complete equality
+outputs with exact aliases). A separate audited theorem identifies
+the 25-IID list with four typed noise vectors and one polynomial,
+and the 13-IID list with two vectors and one polynomial in the
+collision branch. Seed marginalization and reordering of the ideal
+function draw remain needed for the complete equality
 to `Ideal25`. These theorems assign no value to
 `eps_N`.
 A separate

@@ -1,0 +1,2 @@
+require import R1_MGF_Signed_Pair.
+print R1_MGF_Signed_Pair.signed_pair_products_iid.

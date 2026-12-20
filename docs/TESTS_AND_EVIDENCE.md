@@ -1,5 +1,11 @@
 # Selected verification and test record
 
+A source-pinned local review of the fixed SHA3-512 and adaptive-Decaps
+transfer passed its read-only scope and arithmetic verifier. It found
+no independently justified numerical bound for exact R1 from the
+ideal-function or random-permutation results reviewed. This is a
+proof-scope finding, not a KEM attack or a security level.
+
 The exact honest-FO marginal and full five-draw CBD law each passed strict
 EasyCrypt source compilation and independent statement audit in sealed
 capsules. The latter capsule's final verifier also replays the pinned
@@ -55,8 +61,10 @@ complete `N25Total=Ideal25` game equality remains open.
 A further strict source and import audit proved both fixed-seed
 conditional laws of the packed `bad_eta` test: 25 independent outputs
 for distinct seeds and 13 reused outputs for equal seeds. Its sealed
-verifier passed independently. Seed marginalization and typed-game
-identification remain open.
+verifier passed independently. A separate strict source and import
+audit proved the 25-to-five and 13-to-three typed packing laws; its
+sealed verifier passed independently. Seed marginalization and
+reordering of the independent ideal-table draw remain open.
 A further local capsule passed strict source compilation and import
 audit for `192` uniform bytes to `256` IID CBD(3) coefficients through
 the exact little-endian bit order. Its sealed verifier was rerun
@@ -79,8 +87,21 @@ hash manifest was checked independently. The generic cross-clone CPA
 game equivalence, probability equality and transported four-term bound
 now passed a separate strict source replay (113/113) and import audit
 (13/13). Their sealed source hashes were checked independently.
-Instantiation for both FO-induced adversaries and numerical advantage
-bounds remain open.
+The generic certificate left both FO-induced adversaries and numerical
+advantage bounds as separate obligations. A subsequent strict source theorem
+instantiates both adversaries in the full conditional CCA inequality
+(253/253); its import audit passed (10/10) and all 15 pinned hashes
+matched on independent inspection. It preserves all non-CPA FO terms,
+module restrictions and losslessness premises. Numerical bounds and
+full resource costs remain open.
+The public generic CPA/noise-bridge commit `d542f04` completed its
+hosted run `50653531982` with overall success, including the full
+EasyCrypt replay. Later local certificates were not in that run.
+A second strict certificate combines that substitution with the
+per-coefficient correction tail in one conditional classical CCA
+inequality. Its source passed 208/208, its import audit passed 8/8,
+and the 17 pinned hashes matched independently. The tail value and
+eight distinguishing advantages remain unbounded for exact R1.
 A further strict local capsule proves two-variable expectation and MGF
 factorization with explicit integrability conditions. Its source and
 audit compiled fully and its sealed verifier was rerun independently.
@@ -105,6 +126,26 @@ fixed output coefficient. Their source and import audits passed.
 Neither establishes the full product-sum law of the actual R1 game.
 A further strict source and import audit proved the symmetric masses
 and negation invariance of CBD(3); its sealed verifier passed independently.
+A strict source and import audit then proved the exact 256-product IID
+law for one unsigned CBD(3) polynomial pair at a fixed output
+coefficient. The sealed verifier passed independently. Signs, all 12
+pairs and the exact bad-event game remain to be composed.
+The product of two CBD(3) draws was then proved sign-symmetric in a
+strict, independently replayed source and audit. The signed joint-list
+law for the exact negacyclic prefix/suffix pattern was subsequently
+proved in another sealed strict source and audit; its verifier passed
+independently. A further strict and audited identity proves that
+`signed_conv` equals the sum of the signed list. Its sealed verifier
+passed independently. Probabilistic transport to that sum and all 12
+pairs remains open.
+The exact signed and reindexed list of 256 products for one CBD(3)
+polynomial pair now has an audited IID product law; its sealed verifier
+passed independently. Array/list transfer and composition of 12 pairs
+remain open.
+A separate local source-pinned quantitative reader passed its arithmetic
+and resource checks for the eight CPA differences. It counts only
+selected induced operations and an ideal-sampler tail. It provides no
+upper bound on the eight native distinguishing advantages.
 A source-pinned, counter-read local note factors the 25-output gap
 into three explicit primitive games and passes its arithmetic reader.
 Its game equalities and primitive advantages are not formalized or

@@ -1,0 +1,3 @@
+require import R1_MGF_Product_Sign.
+print R1_MGF_Product_Sign.cbd3_pair_neg_first.
+print R1_MGF_Product_Sign.cbd3_product_symmetric.

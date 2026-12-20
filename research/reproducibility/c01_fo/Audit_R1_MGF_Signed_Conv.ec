@@ -1,0 +1,2 @@
+require import R1_MGF_Signed_Conv.
+print R1_MGF_Signed_Conv.signed_conv_as_sumz.
