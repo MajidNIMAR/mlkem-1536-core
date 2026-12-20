@@ -1,10 +1,47 @@
 # Selected verification and test record
 
+The sealed source-game composition capsule passed 65/65 EasyCrypt
+obligations and 5/5 independent import-audit obligations. Its SHA-256
+manifest and 88 pinned local EasyCrypt imports passed a separate
+read-only review. The theorem bounds only the ideal-`G` source-game
+hop by honest mathematical correction, `q/2^256` and the prechallenge
+Decaps-log overflow probability, with explicit termination premises.
+It does not prove a two-world IND-CCA bound for the fixed functions or
+the Rust binary. Concrete C01 remains open.
+
+The sealed prechallenge-hit capsule passed its read-only SHA-256 and
+proof-log verification. Its three EasyCrypt sources and two separate
+import audits are copied into the local
+[FO replay package](../research/reproducibility/c01_fo/README.md), which
+now checks proof completion, expected lemmas and audit diagnostics. The
+checked statement is limited to an instrumented R1 source game under a
+total ideal `G`:
+`Pr[hit] <= Pr[corr] + q/2^256 + Pr[|qs|>q]` for `q >= 0`.
+The first new combined public replay completed successfully on the PC
+of the project. The subsequent event and suffix bridges, including their
+import audits, also passed an incremental public-source replay in the
+same pinned tool environment. The full script with all added modules
+is assigned to the next GitHub CI run. These checks do not establish a
+fixed SHA3/SHAKE security bound or a Rust-engine security claim.
+Concrete C01 remains open.
+
+Two additional sealed capsules passed read-only integrity checks and
+independent review. `R1_Bad_Event.ec` passed 65/65 EasyCrypt obligations
+and its import audit 4/4; `R1_Correction_Marginal.ec` passed 50/50 and
+its audit 5/5. They state an event-probability equality between source
+CCA arrangements and a correction-marginal equality with honest
+mathematical encapsulation, respectively, under explicit termination
+premises and total ideal `G`. Their public sources are copied into the
+FO replay package. The event-to-log bridge is checked by separate later
+modules; the sampler distribution contract is not proved by these
+checks. Concrete C01 remains open.
+
 The new [source-game gap replay](../research/reproducibility/c01_fo/README.md)
 passed 192 and 122 EasyCrypt obligations, with 5 and 6 independent import
 obligations. A sealed local capsule and a separate read-only review checked
-the precise scope: an ideal-oracle game difference bounded by an event
-whose probability is still open. It provides no concrete C01 verdict.
+the precise scope: an ideal-oracle game difference bounded by an event.
+Later bridge proofs bound this event under additional stated premises.
+The original certificate alone provides no concrete C01 verdict.
 The preceding public commit `261e46b` passed all five GitHub CI jobs.
 
 

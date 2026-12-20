@@ -38,13 +38,22 @@ evidence needed to examine its evolution.
 
 ## Project checkpoint — 20 December 2026
 
-The public [source-game proof](research/reproducibility/c01_fo/README.md)
-now connects the genuine prechallenge CCA game to the published
-ideal-oracle game. Under an explicit termination premise, it bounds
-their success-probability difference by an event whose probability is
-still unproved for the source game. Independent import audits and a
-sealed local review checked this exact scope. This does not establish a
-fixed-function security bound or close concrete C01.
+The [FO replay package](research/reproducibility/c01_fo/README.md)
+now checks a source-game theorem for the genuine prechallenge and adaptive
+decapsulation interface under a total ideal `G`. For every integer
+`q >= 0`, the difference in success probability between the genuine
+two-stage game and the mathematical postchallenge CCA game using
+`R1OracleKEM` is at most the honest
+mathematical decryption-failure probability, `q/2^256`, and the chance
+that the prechallenge Decaps log exceeds `q`. The proof states its
+adversary termination premises explicitly; source files and separate
+import audits are included for replay.
+
+This is a bound for one ideal-oracle game hop. The sampler laws and a
+numerical failure bound for the seeded R1 construction, resource-indexed
+PKE and rejection assumptions, fixed SHA3/SHAKE functions, and the
+Rust-engine security claim remain open. **Concrete C01 remains open;
+R1 is experimental.**
 
 The public [matrix-game replay](research/reproducibility/c01_matrix_game/README.md)
 checks a conditional one-key coupling between the source matrix sampler

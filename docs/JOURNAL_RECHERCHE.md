@@ -1,5 +1,52 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — saut CCA source composé sous dérivation idéale
+
+Le pont entre le mauvais événement CCA et le journal Decaps pré-défi,
+ainsi que la conservation de ce drapeau après le défi, ont été prouvés
+et audités dans EasyCrypt. Le théorème composé borne désormais, pour
+un adversaire classique admissible et `q >= 0`, l'écart de probabilité
+entre vraie préphase et jeu CCA idéal par la correction honnête
+mathématique, `q/2^256` et le débordement de la liste des requêtes
+pré-défi. Les prémisses de terminaison figurent dans son énoncé.
+Le premier rejeu public du lot pré-défi et l'intégration incrémentale
+des ponts ont réussi ; le contrôle de toute la chaîne publiée passe
+ensuite par la CI GitHub. La loi de correction seedée, les avantages
+aux ressources composées, SHA3/SHAKE fixées et le binaire Rust restent
+à établir. **C01 concret reste ouvert.**
+
+## 20 décembre 2026 — borne de rencontre pré-défi dans le jeu instrumenté
+
+Une capsule EasyCrypt scellée et vérifiée borne, sous fonction `G`
+idéale totale, la rencontre du chiffré de défi avec les requêtes
+Decaps journalisées par la vraie préphase probabiliste `A.pre(pk)`.
+Pour tout `q >= 0`, la borne est
+`Pr[hit] <= Pr[corr] + q/2^256 + Pr[|qs|>q]`. Les trois sources et les
+deux audits d'import ont passé le contrôle de la capsule et sont
+intégrés au script de rejeu local public. Le lien avec `BadState.bad`
+des jeux CCA source, une borne de correction pour SHA3/SHAKE fixées et
+la sécurité du moteur Rust ne sont pas prouvés. **C01 concret reste ouvert.**
+
+## 20 décembre 2026 — égalité d'événement et correction honnête
+
+Une capsule EasyCrypt scellée et contre-lue égalise la probabilité de
+`BadState.bad` entre les deux arrangements du jeu CCA source sous la
+prémisse universelle de terminaison. Une seconde capsule, également
+scellée et contre-lue, identifie sous terminaison de `A.pre` le terme
+`corr` du jeu pré-défi à la correction d'une encapsulation honnête
+mathématique. Les preuves passent respectivement 65 et 50 obligations,
+les audits 4 et 5. Les sources sont intégrées au paquet de rejeu local.
+La composition avec `PreHit.hit` et la loi probabiliste des
+échantillonneurs restent ouvertes ; aucune borne de sécurité pour les
+fonctions fixées n'est déduite. **C01 concret reste ouvert.**
+
+La revue indépendante de la voie à fonctions SHA3/SHAKE fixées n'a pas
+identifié de réduction non circulaire avec avantage et coûts chiffrés
+pour le R1 exact. Ce résultat est une frontière de la démonstration
+actuelle, sans conclusion de faiblesse sur le moteur. Le modèle de
+correction honnête conserve des échantillonneurs dont la loi doit être
+définie avant d'importer le certificat numérique historique.
+
 ## 20 décembre 2026 — borne de l'écart du jeu CCA source
 
 Une capsule EasyCrypt scellée et contre-lue compose la préphase réelle,

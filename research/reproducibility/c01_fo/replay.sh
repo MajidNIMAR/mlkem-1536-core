@@ -22,7 +22,11 @@ for name in R1_Finite_Bytes32 R1_Enum_Card R1_Enum_Bound R1_Enum_Explicit R1_FO_
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
-for name in FO_Bounded_Prefix FO_Bounded_Explicit Audit_FO_Bounded_Explicit R1_Enum_Index Audit_R1_Enum_Index R1_ByteCodec R1_RingCodec R1_VectorCodec R1_Quantize R1_PolyCompression R1_MessageCodec R1_PKE_Codec_Semantics R1_FO_Codec_Adapter Audit_R1_Codec_FO R1_Two_Stage_Trace Audit_R1_Two_Stage_Trace R1_FO_Prephase_Envelope R1_FO_Prephase_Budget R1_FO_KEM_Operations Audit_R1_FO_KEM_Operations R1_FO_CCA_Game_Binding Audit_R1_FO_CCA_Game_Binding R1_Eager_CCA_Direct Audit_R1_Eager_CCA_Direct R1_Source_Prephase_AFree Test_AFree_Application Audit_R1_Source_Prephase_AFree R1_Source_Bad Audit_R1_Source_Bad R1_Bad_Bridge Audit_R1_Bad_Bridge; do
+for name in FO_Bounded_Prefix FO_Bounded_Explicit Audit_FO_Bounded_Explicit R1_Enum_Index Audit_R1_Enum_Index R1_ByteCodec R1_RingCodec R1_VectorCodec R1_Quantize R1_PolyCompression R1_MessageCodec R1_PKE_Codec_Semantics R1_FO_Codec_Adapter Audit_R1_Codec_FO R1_Two_Stage_Trace Audit_R1_Two_Stage_Trace R1_FO_Prephase_Envelope R1_FO_Prephase_Budget R1_FO_KEM_Operations Audit_R1_FO_KEM_Operations R1_FO_CCA_Game_Binding Audit_R1_FO_CCA_Game_Binding R1_Eager_CCA_Direct Audit_R1_Eager_CCA_Direct R1_Source_Prephase_AFree Test_AFree_Application Audit_R1_Source_Prephase_AFree R1_Source_Bad Audit_R1_Source_Bad R1_Bad_Bridge Audit_R1_Bad_Bridge R1_Source_PreHit_Pointwise Audit_R1_Source_PreHit_Pointwise R1_Source_PreHit_Game R1_Source_PreHit_FullBound Audit_R1_Source_PreHit_FullBound R1_Bad_Event Audit_R1_Bad_Event R1_Correction_Marginal Audit_R1_Correction_Marginal R1_PreHit_Bridge Audit_R1_PreHit_Bridge R1_Post_Phase_Invariant Audit_R1_Post_Phase_Invariant R1_Post_Phase_Lossless Audit_R1_Post_Phase_Lossless R1_Post_Suffix_Bridge_Direct Audit_R1_Post_Suffix_Bridge_Direct; do
+  cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
+for name in R1_Source_Composition_Partial R1_Source_Composition_Full Audit_R1_Source_Composition_Full; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
@@ -331,3 +335,97 @@ if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unexpected .eco cache after bad-event game replay' >&2; exit 1
 fi
 echo 'PASS source CCA game gap under explicit termination premise; event and concrete C01 remain open'
+
+for name in R1_Source_PreHit_Pointwise Audit_R1_Source_PreHit_Pointwise R1_Source_PreHit_Game R1_Source_PreHit_FullBound Audit_R1_Source_PreHit_FullBound; do
+  log="$workdir/$name-prehit.log"
+  if grep -Eq '^[[:space:]]*axiom[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected axiom declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+
+pointwise_audit="$workdir/Audit_R1_Source_PreHit_Pointwise-prehit.log"
+fullbound_audit="$workdir/Audit_R1_Source_PreHit_FullBound-prehit.log"
+for name in r1_point_mass r1_list_message_bound r1_good_hit_message_in_decodings r1_prechallenge_hit_bound r1_guarded_decoded_bound; do
+  grep -q "^lemma $name:" "$pointwise_audit" || {
+    echo "missing pointwise lemma: $name" >&2; exit 1
+  }
+done
+for name in pre_game_query_cap r1_good_hit_source_bound r1_hit_with_overflow_bound; do
+  grep -q "^lemma $name:" "$fullbound_audit" || {
+    echo "missing source-game lemma: $name" >&2; exit 1
+  }
+done
+if grep -q '^axiom ' "$pointwise_audit" "$fullbound_audit"; then
+  echo 'unexpected axiom in prechallenge-hit audit' >&2; exit 1
+fi
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after prechallenge-hit replay' >&2; exit 1
+fi
+echo 'PASS instrumented source prechallenge-hit bound under total ideal G; concrete C01 remains open'
+
+for name in R1_Bad_Event Audit_R1_Bad_Event R1_Correction_Marginal Audit_R1_Correction_Marginal R1_PreHit_Bridge Audit_R1_PreHit_Bridge R1_Post_Phase_Invariant Audit_R1_Post_Phase_Invariant R1_Post_Phase_Lossless Audit_R1_Post_Phase_Lossless R1_Post_Suffix_Bridge_Direct Audit_R1_Post_Suffix_Bridge_Direct; do
+  log="$workdir/$name-source-bridge.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+grep -q '^lemma bad_event_equality:' "$workdir/Audit_R1_Bad_Event-source-bridge.log"
+grep -q '^lemma corr_marginal:' "$workdir/Audit_R1_Correction_Marginal-source-bridge.log"
+for name in early_late_eq u_log_oracle_pre u_preonly_early; do
+  grep -q "^lemma $name:" "$workdir/Audit_R1_PreHit_Bridge-source-bridge.log"
+done
+grep -q '^lemma post_preserves_bad:' "$workdir/Audit_R1_Post_Phase_Invariant-source-bridge.log"
+grep -q '^lemma post_preserves_bad_phoare:' "$workdir/Audit_R1_Post_Phase_Lossless-source-bridge.log"
+grep -q '^lemma suffix_bad_eq:' "$workdir/Audit_R1_Post_Suffix_Bridge_Direct-source-bridge.log"
+for name in Bad_Event Correction_Marginal PreHit_Bridge Post_Phase_Invariant Post_Phase_Lossless Post_Suffix_Bridge_Direct; do
+  if grep -q '^axiom ' "$workdir/Audit_R1_${name}-source-bridge.log"; then
+    echo "unexpected axiom in source bridge audit: $name" >&2; exit 1
+  fi
+done
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after source bridge replay' >&2; exit 1
+fi
+echo 'PASS source bad-event, correction and prehit bridges under total ideal G; concrete C01 remains open'
+
+for name in R1_Source_Composition_Partial R1_Source_Composition_Full Audit_R1_Source_Composition_Full; do
+  log="$workdir/$name-composition.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+grep -q '^lemma preonly_hit_prob:' "$workdir/Audit_R1_Source_Composition_Full-composition.log"
+grep -q '^lemma source_gap_correction_overflow:' "$workdir/Audit_R1_Source_Composition_Full-composition.log"
+if grep -q '^axiom ' "$workdir/Audit_R1_Source_Composition_Full-composition.log"; then
+  echo 'unexpected axiom in source composition audit' >&2; exit 1
+fi
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after source composition replay' >&2; exit 1
+fi
+echo 'PASS conditional source-game gap under total ideal G; concrete C01 remains open'

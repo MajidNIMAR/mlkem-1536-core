@@ -1,12 +1,28 @@
 # Rejeu EasyCrypt de l'argument FO typé
 
-Le rejeu inclut désormais un couplage du jeu CCA source avec la vraie
-préphase de l'adversaire. Sous une prémisse explicite de terminaison de
-ses deux procédures, `source_gap_bound` majore l'écart de probabilité de
-succès entre ces jeux par un événement du jeu idéal qu'il reste à
-chiffrer. Les deux fichiers de preuve passent 192 et 122 obligations ;
-leurs audits d'import séparés en passent 5 et 6. Le résultat ne donne
-aucune borne IND-CCA pour SHA3/SHAKE fixées ni pour le moteur Rust.
+Le rejeu relie maintenant le jeu CCA source à préphase authentique au jeu
+CCA mathématique après défi utilisant `R1OracleKEM`, avec la même fonction
+`G` idéale totale et le même
+adversaire classique adaptatif. Pour tout entier `q >= 0`, le théorème
+`source_gap_correction_overflow` majore l'écart absolu de leurs
+probabilités de sortie par :
+
+```text
+Pr[R1HonestCorr.corr] + q/2^256 + Pr[R1PreHitGame.|qs|>q].
+```
+
+`qs` journalise les appels Decaps pré-défi. La preuve expose la
+terminaison de `A.pre` et `A.post` pour les oracles admissibles et une
+prémisse distincte de terminaison de l'appel concret `UnblockedBad.W.post`.
+Des sources et audits d'import séparés vérifient le saut du jeu source,
+l'égalité des événements dans les deux arrangements, la rencontre
+pré-défi, la marginale de correction et la conservation du mauvais
+événement après le défi.
+
+Cette borne concerne seulement le saut de jeu sous `G` idéal. La loi
+probabiliste des échantillonneurs déclarés, les avantages aux ressources
+induites, les fonctions SHA3/SHAKE fixées et le programme Rust restent
+à justifier. **C01 concret reste ouvert.**
 
 Ce lot rejoue la preuve générique FO publiée par [Almeida et al.](https://eprint.iacr.org/2024/843), puis vérifie des adaptateurs pour le profil expérimental R1 : tailles et types, algèbre de la PKE, codecs 13/5/1 bits et énumération bornée des messages. Les audits importent les théorèmes depuis un second fichier : cette étape détecte notamment une preuve laissée ouverte à la fin d'un clone. Le modèle de traces à deux phases ancien reste séparé du jeu FO source ; le nouveau raccord du jeu source à une préphase abstraite est décrit ci-dessous.
 
@@ -125,6 +141,81 @@ critiques ou les axiomes imprimés par l'audit. Ce raccord ne borne pas
 la rencontre pré-défi, la correction seedée, les avantages cryptographiques
 aux ressources composées, ni le passage à SHA3/SHAKE fixées et au moteur
 Rust. **C01 concret reste ouvert.**
+
+## Borne du jeu source instrumenté avant le défi
+
+`R1_Source_PreHit_Pointwise.ec` définit le chiffré du défi R1 sur la PKE
+mathématique et donne la borne pour un transcript fixé. Le jeu
+`R1_Source_PreHit_Game.ec` exécute `A.pre(pk)`, journalise chaque requête
+Decaps avant sa réponse, puis tire uniformément le message du défi.
+`R1_Source_PreHit_FullBound.ec` relève la borne dans ce jeu probabiliste
+sans supposer un plafond déterministe de requêtes ni la terminaison de
+`A.pre` :
+
+```text
+Pr[R1PreHitGame.hit]
+  <= Pr[R1PreHitGame.corr] + q/2^256 + Pr[R1PreHitGame.|qs|>q], q >= 0.
+```
+
+Les deux audits d'import réimpriment les lemmes et le programme. Le
+rejeu public compile les trois sources et les deux audits dans l'ordre
+des dépendances, exige 100 % des obligations, les lemmes attendus et
+l'absence de diagnostic critique, de `no object`, d'axiome imprimé par
+les audits et de cache `.eco`. Une capsule locale scellée a passé ces
+preuves et son vérificateur de sources et journaux ; le premier rejeu
+public combiné de ce lot a également réussi sur le PC du projet.
+
+Ce lemme isolé concerne uniquement `R1PreHitGame` ; son raccord au jeu
+CCA source est traité par les preuves suivantes. Un budget concret `q`,
+une borne numérique de `Pr[corr]` pour les fonctions fixées, les coûts
+de réduction et le lien au moteur Rust restent ouverts. **C01 concret
+reste ouvert.**
+
+## Événement CCA et marginale de correction
+
+`R1_Bad_Event.ec` prouve l'égalité des probabilités de l'événement
+pré-défi entre les deux jeux CCA source ; son audit importe l'énoncé et
+ses restrictions. `R1_Correction_Marginal.ec` isole la correction du
+chiffré honnête du jeu instrumenté sous fonction `G` idéale totale. Son
+égalité suppose explicitement que la préphase de l'adversaire termine
+pour les oracles admissibles. Les deux jeux et les audits sont compilés
+dans le rejeu public avec leurs dépendances et la présence des lemmes
+contrôlées.
+
+Ces énoncés pris isolément ne relient pas l'événement CCA au journal pré-défi.
+`R1HonestCorr` utilise des opérateurs d'échantillonnage encore déclarés
+sans loi probabiliste ; le certificat numérique de bruit ne s'y applique
+donc pas directement. Aucun de ces lemmes n'attribue un niveau de sécurité
+au programme Rust ou aux fonctions SHA3/SHAKE fixées. **C01 concret reste
+ouvert.**
+
+## Pont événementiel et saut source composé
+
+`R1_PreHit_Bridge.ec` relie le drapeau du préfixe CCA aux requêtes
+Decaps journalisées dans `R1PreHitGame`, avec le même adversaire et la
+même table `G` idéale. `R1_Post_Phase_Invariant.ec` vérifie que la phase
+post-défi conserve ce drapeau. Sous terminaison explicite de `A.post`,
+`R1_Post_Phase_Lossless.ec` et
+`R1_Post_Suffix_Bridge_Direct.ec` permettent d'identifier la
+probabilité du mauvais événement du jeu complet à celle de son préfixe.
+Chaque source a son audit d'import indépendant.
+
+Le théorème `source_gap_correction_overflow` de
+`R1_Source_Composition_Full.ec` importe ces ponts, l'égalité des deux
+jeux à mauvais événement, la borne de rencontre et la marginale de
+correction. Pour `q >= 0`, il établit, avec ses prémisses de terminaison
+affichées :
+
+```text
+|Pr[FullPre.res] - Pr[CCA_ideal.res]|
+  <= Pr[R1HonestCorr.corr] + q/2^256
+     + Pr[R1PreHitGame.|qs|>q].
+```
+
+Cette preuve chiffre le saut du jeu source **dans le modèle idéal**.
+Elle ne donne pas une borne numérique pour la correction seedée, les
+avantages du PKE ou du rejet aux ressources induites, ni le passage
+à SHA3/SHAKE fixées et au moteur Rust. **C01 concret reste ouvert.**
 
 ## Pont PKE algébrique
 

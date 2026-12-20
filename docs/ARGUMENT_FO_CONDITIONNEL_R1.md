@@ -24,6 +24,33 @@ ensuite la décapsulation adaptative. Le jeu local autorise également des
 requêtes avant le défi. Un lemme de couplage distinct borne le passage
 entre ces deux jeux, sous correction du PKE et message de défi uniforme.
 
+## Saut pré-défi vérifié dans le jeu source
+
+Le [rejeu EasyCrypt](../research/reproducibility/c01_fo/README.md)
+formalise maintenant ce saut pour le jeu CCA source mathématique R1,
+avec la même fonction `G` idéale totale et le même adversaire adaptatif.
+Ici `CCA_ideal` abrège le jeu post-défi `CCA` paramétré par
+`R1OracleKEM` et `PrephaseEnvelope(A)`, et non le théorème FO déjà
+instancié pour toutes les hypothèses cryptographiques de R1.
+Pour chaque entier `q >= 0`, le théorème
+`source_gap_correction_overflow` établit :
+
+```text
+|Pr[FullPre.res] - Pr[CCA_ideal.res]|
+  ≤ Pr[R1HonestCorr.corr] + q/2^256
+    + Pr[R1PreHitGame.|qs|>q].
+```
+
+`qs` ne compte que les appels Decaps avant le défi. L'énoncé suppose
+explicitement la terminaison de `A.pre` et `A.post` pour les oracles
+admissibles, ainsi que celle de l'appel concret `UnblockedBad.W.post`.
+Il n'impose pas de plafond déterministe : le risque de dépassement est
+conservé dans le membre droit. Il s'agit d'une borne de **saut de jeu**,
+pas de l'avantage IND-CCA final ; le théorème FO et ses hypothèses
+quantitatives doivent encore être composés sans perte cachée.
+`R1HonestCorr` utilise toujours des échantillonneurs déclarés sans loi
+probabiliste qui permettrait d'importer directement `δ_004`.
+
 ## Borne de construction
 
 Soit `Δ` l'écart absolu entre les probabilités de sortie dans les deux
@@ -130,8 +157,10 @@ source-visibles et une branche de repli, après contre-lecture interne.
 Le rejeu ajoute désormais l'égalité des deux jeux mathématiques
 `CCA.main`, pour l'adversaire admissible sous oracle partagé et sous
 identités explicites du hachage de clé publique et du rejet. Cette
-égalité ne lie pas encore le jeu local à deux phases, les fonctions
-fixées ou le programme exécuté.
+égalité seule ne liait pas le jeu local à deux phases ; le saut source
+vérifié ci-dessus traite maintenant ce point sous `G` idéal et avec
+ses prémisses annoncées. Les fonctions fixées et le programme exécuté
+restent hors de ce raccord.
 Un lemme EasyCrypt borne la rencontre pré-défi pour une liste et une fonction
 de défi fixées avant un message uniforme de 32 octets :
 `Pr[rencontre] ≤ Pr[erreur de déchiffrement] + q_pre/2^256`. Un modèle de

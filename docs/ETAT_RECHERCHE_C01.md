@@ -1,5 +1,28 @@
 # Current research scope and the conditional C01 argument
 
+The [FO replay](../research/reproducibility/c01_fo/README.md) now connects
+the genuine prechallenge CCA source game to the mathematical
+postchallenge CCA game using `R1OracleKEM`
+through the bad event and the actual Decaps log. Under total ideal `G`,
+explicit adversary termination premises and any integer `q >= 0`, the
+source-game gap is bounded by the honest mathematical decryption-failure
+probability, `q/2^256`, and the probability that the prechallenge Decaps
+log exceeds `q`. The event, correction, prehit and postphase links have
+separate EasyCrypt sources and import audits.
+
+This theorem does not assign a numerical bound to the honest-correction
+term: the sampler operators in its mathematical game still lack a proved
+probabilistic law for the seeded implementation. Nor does it establish
+the resource-indexed PKE and rejection assumptions, a fixed SHA3/SHAKE
+bound, or security of the executed Rust engine. **Concrete C01 remains
+open.**
+
+A separate review of the fixed-function route found no noncircular,
+resource-indexed reduction from these ideal-source results to R1 with
+SHA3/SHAKE fixed. This is a proof boundary, not an observed break or a
+claim that a future construction-specific proof is impossible. The
+native-hardness and seeded-correction premises also remain open.
+
 An independently checked EasyCrypt capsule now bounds the difference
 between the genuine prechallenge CCA game and the published ideal-oracle
 game by an explicit bad-event probability. The source proofs passed 192

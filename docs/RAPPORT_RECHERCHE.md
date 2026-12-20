@@ -1,5 +1,56 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — borne composée du saut CCA source dans le modèle idéal.**
+Les preuves EasyCrypt relient désormais, pour un même adversaire
+classique adaptatif, le jeu avec vraie préphase Decaps au jeu CCA
+mathématique après défi utilisant `R1OracleKEM`, sous fonction `G`
+idéale totale. Pour tout entier
+`q >= 0`, l'écart de leurs probabilités de sortie est au plus
+`Pr[R1HonestCorr.corr] + q/2^256 + Pr[R1PreHitGame.|qs|>q]`, où `qs`
+contient les appels Decaps pré-défi. La preuve expose une hypothèse
+universelle de terminaison de l'adversaire et une prémisse distincte
+pour l'appel post-défi concret. Les ponts événementiels, le suffixe
+après défi et la composition sont accompagnés d'audits d'import dans
+le [rejeu public](../research/reproducibility/c01_fo/README.md).
+Le théorème ne chiffre pas la correction seedée, les avantages du PKE
+et du rejet aux ressources complètes, ni le passage aux fonctions
+SHA3/SHAKE fixées et au binaire Rust. **C01 concret reste ouvert.**
+
+**20 décembre 2026 — rencontre pré-défi dans le jeu R1 instrumenté.**
+Trois sources EasyCrypt, avec deux audits d'import, établissent sous
+fonction `G` idéale totale, pour chaque entier `q >= 0`, la borne
+`Pr[hit] <= Pr[corr] + q/2^256 + Pr[|qs|>q]`. Le jeu exécute la
+préphase probabiliste `A.pre(pk)` et enregistre ses appels Decaps avant
+le tirage uniforme du message de défi. La capsule source scellée passe
+son vérificateur de fichiers et de journaux ; les sources sont maintenant
+intégrées au [rejeu local public](../research/reproducibility/c01_fo/README.md).
+Ce certificat isolé ne relie pas cet événement au `BadState.bad` du jeu
+CCA source et n'établit ni budget concret de requêtes, ni correction
+pour SHA3/SHAKE fixées, ni sécurité du moteur Rust. **C01 concret reste
+ouvert.**
+
+**20 décembre 2026 — événement CCA et marginale de correction.**
+Deux lemmes EasyCrypt supplémentaires, chacun contrôlé par un audit
+d'import, établissent sous la même fonction `G` idéale l'égalité de
+probabilité de l'événement pré-défi dans les jeux CCA source et, sous
+une prémisse explicite de terminaison de la préphase, l'égalité entre
+la correction du jeu instrumenté et celle d'une encapsulation honnête
+mathématique. Les sources passent 65 et 50 obligations ; les audits 4
+et 5. Les capsules locales sont scellées et contre-lues. Ces deux
+lemmes pris isolément n'établissent pas le pont avec les requêtes
+journalisées ; les
+opérateurs d'échantillonnage de la PKE mathématique ne portent pas encore
+la loi nécessaire pour appliquer le certificat numérique de correction.
+Le [paquet de rejeu](../research/reproducibility/c01_fo/README.md)
+contient les sources. **C01 concret reste ouvert.**
+
+Une contre-lecture séparée des fonctions fixées n'a trouvé aucune
+réduction non circulaire et chiffrée reliant ces jeux idéalisés au R1
+exécuté avec SHA3/SHAKE. Ce constat délimite la preuve disponible ; il
+ne constitue ni une attaque ni une impossibilité de preuve future.
+Le raccord probabiliste de la correction seedée et les avantages natifs
+aux ressources composées restent également à justifier.
+
 **20 décembre 2026 — écart du jeu CCA source sous fonction idéale.**
 Un nouveau certificat EasyCrypt, scellé et contre-lu, assemble le jeu à
 préphase authentique et la version FO publiée : sous une hypothèse
