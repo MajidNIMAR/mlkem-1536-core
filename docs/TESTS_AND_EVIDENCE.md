@@ -19,6 +19,12 @@ on a source-level address-wire separation that has not been certified
 for the complete quantum circuit. It still exceeds old H7, so the
 conservative H7′ card remains the public reference.
 
+A source-pinned screen and a separate ideal-role adapter check examine a
+newer QROM FO theorem. Their exact arithmetic and finite table checks
+pass, but they do not prove the full R1 game mapping or a deterministic
+resource card for its expected-time reduction. The favorable symbolic
+coefficients are not used in the published C01 bound.
+
 An independent fixed-function applicability capsule pins nine primary
 and local sources and passes its verifier. It checks elementary proof
 method limits and identifies the two R1-specific theorems needed for a

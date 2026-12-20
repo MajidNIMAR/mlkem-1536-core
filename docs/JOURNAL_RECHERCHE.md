@@ -31,6 +31,19 @@ niveau source, mais aucune netlist vérifiée ne le garantit. L'ancien H7
 reste de toute façon dépassé, même de peu. Nous conservons H7′ comme
 carte publique conservatrice et l'optimisation comme piste privée.
 
+## 20 décembre 2026 — examen d'une réduction QROM plus récente
+
+Le théorème 17 de Ge–Yang–Yu 2026 réduit certaines pertes symboliques
+de la transformation FO. Son application directe à R1 serait incorrecte :
+les rôles de dérivation diffèrent. Un adaptateur local vérifié identifie
+les opérations idéales Encaps/Decaps sous un rejet couplé et une table G
+complète, mais le jeu entier et les oracles auxiliaires ne sont pas encore
+composés. La réduction EAM donne un temps espéré. Une troncature chiffrée
+de sa queue coûte déjà plus d'appels que la carte H7′ ne permet, avant
+le compte complet des circuits. Les constantes nécessaires à ce compte
+ne sont pas toutes explicitées dans l'énoncé. Nous conservons la voie
+comme recherche, sans remplacer la borne QROM publiée ni fermer C01.
+
 ## 20 décembre 2026 — audit indépendant des fonctions fixées
 
 Une revue indépendante de neuf sources épinglées a vérifié la portée

@@ -32,6 +32,20 @@ certifié, et même cette carte dépasse strictement l'ancienne H7. La carte
 conservatrice H7′ reste celle du bilan public ; aucune résistance native
 nouvelle ni sécurité des fonctions fixées n'est déduite de l'optimisation.
 
+**20 décembre 2026 — autre réduction quantique examinée.** Le
+[théorème 17 de Ge–Yang–Yu](https://opencryptology.org/2026/2370.pdf)
+présente une perte algébrique plus favorable dans un modèle FO à rejet
+implicite. Un adaptateur local relie les opérations idéales
+d'encapsulation et de décapsulation R1 à ses rôles, sous couplage du
+rejet ; son contrôle fini et le vérificateur de la table G complète
+passent. La composition de tout le jeu, les oracles auxiliaires et la
+carte de ressources demeurent à établir. La réduction publiée borne
+son temps **en espérance** et utilise une amplification dont une simple
+troncature à perte acceptable dépasserait déjà les plafonds d'appels
+de H7′. Les termes de coût sans constantes empêchent une substitution
+numérique défendable. Cette voie reste une piste, sans transfert aux
+fonctions fixées et sans changement du verdict C01.
+
 **20 décembre 2026 — audit indépendant de l'instanciation fixée.** Neuf
 sources primaires et locales ont été épinglées et relues pour les six
 rôles SHA3/SHAKE conjoints de R1. Les théorèmes examinés ne donnent pas

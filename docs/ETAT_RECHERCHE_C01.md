@@ -24,6 +24,17 @@ separation. It still exceeds old H7; the conservative H7′ card above
 remains the public reference. This optimization establishes no native
 advantage bound or fixed-function transfer.
 
+A source-pinned screen of the newer
+[Ge–Yang–Yu QROM theorem](https://opencryptology.org/2026/2370.pdf)
+finds a tighter symbolic reduction. A local adapter matches ideal R1
+encapsulation and decapsulation under a coupled rejection role, but the
+full game and auxiliary oracles are not yet composed. Its EAM reduction
+has expected-time costs; truncating its stated amplification distribution
+to a sufficiently small game loss already exceeds the H7′ oracle-query
+card. Missing circuit constants prevent a complete replacement resource
+card. The current conditional QROM result remains the reference, and
+**concrete C01 remains open**.
+
 The strict, import-audited `R1_Duman_Delta_Conditional` proves a
 universal correctness-game bound for every terminating adversarial
 message selector after an honest PKE key: `2^-300+aKG+aN12+aN13`.
