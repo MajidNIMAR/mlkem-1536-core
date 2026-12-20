@@ -29,10 +29,12 @@ A source-pinned screen of the newer
 finds a tighter symbolic reduction. A local adapter matches ideal R1
 encapsulation and decapsulation under a coupled rejection role, but the
 full game and auxiliary oracles are not yet composed. Its EAM reduction
-has expected-time costs; truncating its stated amplification distribution
-to a sufficiently small game loss already exceeds the H7′ oracle-query
-card. Missing circuit constants prevent a complete replacement resource
-card. The current conditional QROM result remains the reference, and
+has expected-time costs; the direct internal-call schedule after a
+sufficiently accurate truncation exceeds the named-oracle query caps of
+H7′. A gate-level compilation could project differently, but it has not
+been constructed. Missing circuit constants prevent a complete
+replacement resource card. The current conditional QROM result remains
+the reference, and
 **concrete C01 remains open**.
 
 The strict, import-audited `R1_Duman_Delta_Conditional` proves a

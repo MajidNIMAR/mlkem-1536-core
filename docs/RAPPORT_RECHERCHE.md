@@ -40,10 +40,12 @@ d'encapsulation et de décapsulation R1 à ses rôles, sous couplage du
 rejet ; son contrôle fini et le vérificateur de la table G complète
 passent. La composition de tout le jeu, les oracles auxiliaires et la
 carte de ressources demeurent à établir. La réduction publiée borne
-son temps **en espérance** et utilise une amplification dont une simple
-troncature à perte acceptable dépasserait déjà les plafonds d'appels
-de H7′. Les termes de coût sans constantes empêchent une substitution
-numérique défendable. Cette voie reste une piste, sans transfert aux
+son temps **en espérance**. Le calendrier direct des appels internes
+après une troncature à perte acceptable dépasse les plafonds d'oracles
+nommés de H7′ ; une compilation en portes pourrait changer leur
+projection, mais elle n'est pas construite. Les termes de coût sans
+constantes empêchent une substitution numérique défendable. Cette voie
+reste une piste, sans transfert aux
 fonctions fixées et sans changement du verdict C01.
 
 **20 décembre 2026 — audit indépendant de l'instanciation fixée.** Neuf
