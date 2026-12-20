@@ -5,6 +5,16 @@ The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
 
+The [source-prephase replay](../research/reproducibility/c01_fo/README.md)
+passed 182 EasyCrypt obligations for five composable game lemmas,
+41 for their application from a separate file to another abstract
+adversary, and 8 for an independent import audit. A sealed local
+capsule verifies the source and dependency hashes, and a separate
+reviewer reproduced its read-only check. The result identifies the
+probability gap between genuine prechallenge decapsulation and the
+published CCA source game; it does not bound that gap or establish
+security for fixed SHA3/SHAKE or the Rust engine. C01 remains open.
+
 The public [matrix-game replay](../research/reproducibility/c01_matrix_game/README.md)
 passed its source-pinned local check: 1,000 archived synthetic seeds,
 36,000 matrix streams and three cap-boundary cases. Its one-key,

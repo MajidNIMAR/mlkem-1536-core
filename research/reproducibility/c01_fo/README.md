@@ -1,6 +1,6 @@
 # Rejeu EasyCrypt de l'argument FO typé
 
-Ce lot rejoue la preuve générique FO publiée par [Almeida et al.](https://eprint.iacr.org/2024/843), puis vérifie des adaptateurs pour le profil expérimental R1 : tailles et types, algèbre de la PKE, codecs 13/5/1 bits et énumération bornée des messages. Les audits importent les théorèmes depuis un second fichier : cette étape détecte notamment une preuve laissée ouverte à la fin d'un clone. Un modèle de traces à deux phases et une enveloppe typée sont rejoués séparément ; leur équivalence au jeu FO source n'est pas établie.
+Ce lot rejoue la preuve générique FO publiée par [Almeida et al.](https://eprint.iacr.org/2024/843), puis vérifie des adaptateurs pour le profil expérimental R1 : tailles et types, algèbre de la PKE, codecs 13/5/1 bits et énumération bornée des messages. Les audits importent les théorèmes depuis un second fichier : cette étape détecte notamment une preuve laissée ouverte à la fin d'un clone. Le modèle de traces à deux phases ancien reste séparé du jeu FO source ; le nouveau raccord du jeu source à une préphase abstraite est décrit ci-dessous.
 
 Le script compile aussi le [contrôle KEM R1](../c01_kem_control/README.md),
 qui définit les opérations sur la PKE mathématique et les codecs. Ses
@@ -74,8 +74,8 @@ réponses Decaps. Le rejeu local sur EasyCrypt 2026.10-1 a passé
 prémisses d'identité du hash de clé publique et du rejet.
 
 Le jeu FO publié lance cet adversaire après la génération du défi ; le
-modèle à deux phases et sa correction conjointe ne sont pas liés par ce
-lemme. Les distributions de graines du programme, SHA3/SHAKE fixées,
+modèle de traces à deux phases et sa correction conjointe ne sont pas
+liés par ce lemme seul. Les distributions de graines du programme, SHA3/SHAKE fixées,
 les avantages PKE et rejet aux ressources induites, le coût de la réduction
 et l'équivalence au source ou au binaire Rust restent à établir.
 **C01 concret reste ouvert ; aucun niveau de sécurité n'est attribué à R1.**
@@ -98,6 +98,25 @@ du jeu FO, la préphase de l'adversaire est encore exécutée **après** la
 création du défi, même si ses octets lui sont cachés. Ce lemme ne relie
 donc pas le vrai jeu pré-défi, ne remplace pas l'oracle par SHA3-512 fixé
 et ne qualifie pas le programme Rust. **C01 concret reste ouvert.**
+
+## Raccord de la préphase au jeu CCA source
+
+`R1_Source_Prephase_AFree.ec` reprend la même instance d'oracle idéale
+totale et le même clone FO que le certificat précédent. Il établit,
+pour un adversaire abstrait admissible, l'égalité du vrai ordre pré-défi
+avec un jeu où le défi est calculé d'abord mais où la décapsulation
+pré-défi reste autorisée. Un autre lemme relie exactement le jeu CCA
+source avec oracle paresseux au jeu où ce chiffré est déjà bloqué.
+Le cinquième énoncé exprime l'écart entre ces deux traitements par une
+identité de probabilités, **sans le majorer**. Le rejeu local scellé et
+contre-lu a passé 182 obligations pour la source, 41 pour son application
+externe à un autre adversaire abstrait et 8 pour l'audit d'import.
+
+Le script public compile les trois fichiers et refuse les diagnostics
+critiques ou les axiomes imprimés par l'audit. Ce raccord ne borne pas
+la rencontre pré-défi, la correction seedée, les avantages cryptographiques
+aux ressources composées, ni le passage à SHA3/SHAKE fixées et au moteur
+Rust. **C01 concret reste ouvert.**
 
 ## Pont PKE algébrique
 

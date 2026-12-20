@@ -1,5 +1,17 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — raccord de la préphase au jeu source
+
+Un nouveau certificat EasyCrypt, scellé et contre-lu, relie le jeu CCA
+mathématique R1 à une préphase authentique pour un adversaire abstrait
+admissible, sous fonction `G` idéale. Il prouve deux égalités de jeux et
+une identité exacte qui isole l'écart de réponse pré-défi ; un fichier
+externe vérifie l'application des lemmes à un autre adversaire abstrait.
+Les rejeux passent 182, 41 et 8 obligations. L'écart n'est pas encore
+majoré et aucun résultat sur SHA3/SHAKE fixées ou sur le moteur Rust
+n'en découle. Le [rejeu public](../research/reproducibility/c01_fo/README.md)
+conserve cette portée. **C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — préphase sur traces R1 typées
 
 Une capsule privée scellée et contre-lue passe 420 obligations EasyCrypt

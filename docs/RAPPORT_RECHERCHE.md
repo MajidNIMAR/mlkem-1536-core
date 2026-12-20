@@ -1,5 +1,19 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — raccord formel du jeu source et de la préphase.**
+Une capsule EasyCrypt scellée et contre-lue, désormais ajoutée au
+[rejeu public](../research/reproducibility/c01_fo/README.md), prouve
+pour l'adversaire abstrait admissible et la même fonction `G` idéale
+trois faits composables : le déplacement de la création du défi après
+une préphase non bloquée ne change pas la probabilité de sortie ; le
+jeu CCA source est égal au jeu avec blocage précoce ; leur différence
+est exactement celle des deux traitements de la préphase. Les sources,
+l'application indépendante à un second module abstrait et l'audit
+d'import passent respectivement 182, 41 et 8 obligations. Le certificat
+ne borne pas cette différence et ne donne ni avantages quantitatifs
+pour les fonctions fixées ni conclusion de sécurité du binaire.
+**C01 concret reste ouvert.**
+
 **20 décembre 2026 — borne de préphase dans un modèle de traces R1.** Une
 capsule privée, rejouée et contre-lue indépendamment, vérifie avec 420
 obligations EasyCrypt et 7 obligations d'audit le déplacement du tirage

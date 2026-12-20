@@ -80,6 +80,18 @@ probability. Its eager-oracle clone is distinct from the published clone,
 so this result is not composed into the source CCA theorem. Concrete C01
 remains open.
 
+A new [public source-level replay](../research/reproducibility/c01_fo/README.md)
+now connects the mathematical CCA game to a genuine two-stage adversary
+under the **same ideal `G` instance**. It proves exact equality after
+commuting challenge creation with an unblocked prephase, exact equality
+of the source CCA game with the blocked-prephase game, and an identity
+locating their remaining probability gap. A separate EasyCrypt file
+applies the theorems to another abstract admissible adversary; the
+sealed local runs passed 182, 41 and 8 obligations respectively and
+independent review confirmed their scope. No bound on that gap, fixed
+SHA3/SHAKE transfer or quantitative IND-CCA conclusion follows.
+**Concrete C01 remains open.**
+
 ## Reprise du 20 décembre 2026 — matrice et bornes concrètes
 
 Le rejeu du calcul FO conditionnel et des deux lecteurs de prémisses et de

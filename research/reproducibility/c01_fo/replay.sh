@@ -22,7 +22,7 @@ for name in R1_Finite_Bytes32 R1_Enum_Card R1_Enum_Bound R1_Enum_Explicit R1_FO_
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
-for name in FO_Bounded_Prefix FO_Bounded_Explicit Audit_FO_Bounded_Explicit R1_Enum_Index Audit_R1_Enum_Index R1_ByteCodec R1_RingCodec R1_VectorCodec R1_Quantize R1_PolyCompression R1_MessageCodec R1_PKE_Codec_Semantics R1_FO_Codec_Adapter Audit_R1_Codec_FO R1_Two_Stage_Trace Audit_R1_Two_Stage_Trace R1_FO_Prephase_Envelope R1_FO_Prephase_Budget R1_FO_KEM_Operations Audit_R1_FO_KEM_Operations R1_FO_CCA_Game_Binding Audit_R1_FO_CCA_Game_Binding R1_Eager_CCA_Direct Audit_R1_Eager_CCA_Direct; do
+for name in FO_Bounded_Prefix FO_Bounded_Explicit Audit_FO_Bounded_Explicit R1_Enum_Index Audit_R1_Enum_Index R1_ByteCodec R1_RingCodec R1_VectorCodec R1_Quantize R1_PolyCompression R1_MessageCodec R1_PKE_Codec_Semantics R1_FO_Codec_Adapter Audit_R1_Codec_FO R1_Two_Stage_Trace Audit_R1_Two_Stage_Trace R1_FO_Prephase_Envelope R1_FO_Prephase_Budget R1_FO_KEM_Operations Audit_R1_FO_KEM_Operations R1_FO_CCA_Game_Binding Audit_R1_FO_CCA_Game_Binding R1_Eager_CCA_Direct Audit_R1_Eager_CCA_Direct R1_Source_Prephase_AFree Test_AFree_Application Audit_R1_Source_Prephase_AFree; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
@@ -283,3 +283,27 @@ if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unexpected .eco cache after eager CCA replay' >&2; exit 1
 fi
 echo 'PASS semantic lazy-to-total G coupling for post-challenge CCA game; no table cost or concrete C01 claim'
+
+for name in R1_Source_Prephase_AFree Test_AFree_Application Audit_R1_Source_Prephase_AFree; do
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$workdir/$name-prephase.log" 2>&1 || {
+    tail -n 25 "$workdir/$name-prephase.log" >&2
+    exit 1
+  }
+  if grep -q '\[critical\]' "$workdir/$name-prephase.log"; then
+    echo "critical diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+prephase_audit="$workdir/Audit_R1_Source_Prephase_AFree-prephase.log"
+for name in full_post_unblocked source_post_blocked total_double_init source_to_blocked full_source_gap_identity; do
+  grep -q "^lemma $name:" "$prephase_audit" || {
+    echo "missing scoped source-prephase lemma: $name" >&2; exit 1
+  }
+done
+if grep -q '^axiom ' "$prephase_audit"; then
+  echo 'unexpected axiom in source-prephase audit' >&2; exit 1
+fi
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after source-prephase replay' >&2; exit 1
+fi
+echo 'PASS source-game prephase identities and external abstract-adversary application; event gap and concrete C01 remain open'
