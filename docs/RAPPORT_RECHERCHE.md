@@ -24,6 +24,14 @@ des hybrides quantiques. Une revue native séparée ne justifie pas
 indépendamment la valeur exigée pour H7′ ; les fonctions SHA3/SHAKE fixées
 restent hors de cette composition. **C01 concret reste ouvert.**
 
+Une carte exploratoire sépare la largeur des adresses d'oracle du stockage
+du défi caché. Son calcul entier et une contre-revue indépendante passent
+dans leur portée : le surcoût théorique serait beaucoup plus faible.
+Le lemme de séparation des fils du circuit complet n'est cependant pas
+certifié, et même cette carte dépasse strictement l'ancienne H7. La carte
+conservatrice H7′ reste celle du bilan public ; aucune résistance native
+nouvelle ni sécurité des fonctions fixées n'est déduite de l'optimisation.
+
 **20 décembre 2026 — audit indépendant de l'instanciation fixée.** Neuf
 sources primaires et locales ont été épinglées et relues pour les six
 rôles SHA3/SHAKE conjoints de R1. Les théorèmes examinés ne donnent pas

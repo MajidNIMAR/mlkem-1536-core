@@ -13,6 +13,12 @@ evidence gives no independent upper bound at H7′. These checks do not
 machine-verify every quantum hybrid or qualify fixed SHA3/SHAKE. This is
 a proof-scope result, not an engine failure or attack finding.
 
+A separate two-parameter resource-card calculation and an independent
+integer comparison pass their sealed verifiers. The smaller card relies
+on a source-level address-wire separation that has not been certified
+for the complete quantum circuit. It still exceeds old H7, so the
+conservative H7′ card remains the public reference.
+
 An independent fixed-function applicability capsule pins nine primary
 and local sources and passes its verifier. It checks elementary proof
 method limits and identifies the two R1-specific theorems needed for a

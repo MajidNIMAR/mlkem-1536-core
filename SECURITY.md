@@ -125,9 +125,9 @@ bound or transfer to fixed SHA3/SHAKE is established by these studies.
 At the M17 stage, research included a targeted consolidation of C01. The
 [current public scope note](docs/ETAT_RECHERCHE_C01.md) now records a renewed
 audit of that historical QROM/RC1 composition. Its earlier completeness
-assessment is suspended while the quantum prechallenge linkage is
-rechecked; a corrected local ideal-oracle adapter has passed its scoped
-verifier and independent audit. The
+assessment under H7 was withdrawn. A corrected ideal-oracle adapter and
+prechallenge coupling now pass scoped checks; their paper composition
+requires the new, unestablished H7′ premise. The
 classical source certificates and ideal arithmetic retain their stated
 scope. This research does not close the qualification of the fully
 concrete R1 KEM.

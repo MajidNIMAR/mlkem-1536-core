@@ -18,6 +18,12 @@ The former claim under old H7 remains withdrawn. The classical source
 certificates and ideal calculations retain their stated scope. This is
 a proof-scope finding, not an R1 break. **Concrete C01 remains open.**
 
+A two-parameter resource-card exploration passes exact integer replay and
+an internal counter-review, but it relies on an unverified circuit-wire
+separation. It still exceeds old H7; the conservative H7′ card above
+remains the public reference. This optimization establishes no native
+advantage bound or fixed-function transfer.
+
 The strict, import-audited `R1_Duman_Delta_Conditional` proves a
 universal correctness-game bound for every terminating adversarial
 message selector after an honest PKE key: `2^-300+aKG+aN12+aN13`.

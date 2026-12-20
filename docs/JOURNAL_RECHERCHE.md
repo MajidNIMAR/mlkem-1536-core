@@ -24,6 +24,13 @@ contre-lecture interne n'a pas trouvé de nouvelle divergence dans cette
 portée. H7′ n'est pas justifiée par une borne native indépendante ; les
 fonctions fixées restent ouvertes. **C01 concret reste ouvert.**
 
+Une carte de ressources à deux paramètres a été recalculée et relue
+indépendamment. Elle conserve une largeur de champ inférieure si les fils
+d'oracle restent séparés du tampon caché. Cet invariant est argumenté au
+niveau source, mais aucune netlist vérifiée ne le garantit. L'ancien H7
+reste de toute façon dépassé, même de peu. Nous conservons H7′ comme
+carte publique conservatrice et l'optimisation comme piste privée.
+
 ## 20 décembre 2026 — audit indépendant des fonctions fixées
 
 Une revue indépendante de neuf sources épinglées a vérifié la portée
