@@ -1,5 +1,16 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — compteur du jeu CCA non arrêté
+
+Une instrumentation fantôme du jeu source CCA compte les appels Decaps
+sans changer leurs réponses. L'égalité des probabilités et l'incrément
+d'un appel terminé sont vérifiés dans EasyCrypt (82 obligations et 5 pour
+l'audit d'import), puis contre-lus sur la capsule privée scellée. Les
+tentatives inachevées de relier ce jeu au jeu arrêté sont conservées et
+signalées comme telles. Aucun plafond `q_D` pour l'adversaire original,
+aucune borne de dépassement et aucune borne IND-CCA fixe n'en découlent.
+Le commit public précédent a passé ses cinq contrôles GitHub.
+
 ## 20 décembre 2026 — table idéale du jeu CCA complet
 
 Un lot EasyCrypt et son audit d'import ont vérifié 74 puis 6 obligations.

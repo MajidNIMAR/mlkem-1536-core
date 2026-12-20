@@ -1,5 +1,16 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — comptage du jeu CCA d'origine.** Une capsule privée
+rejouée et contre-lue indépendamment relie exactement le jeu CCA formel à
+sa version instrumentée : celle-ci compte chaque appel de décapsulation,
+y compris un appel portant sur le défi, sans modifier les réponses. Le
+source EasyCrypt et son audit d'import passent avec 82 puis 5 obligations ;
+le vérificateur de la capsule passe en lecture seule. La preuve porte sur
+l'égalité des probabilités et sur l'incrément d'un appel terminé. Elle ne
+borne ni le nombre total d'appels de l'adversaire ni la probabilité de
+dépassement d'un plafond. Le raccord au jeu arrêté demeure ouvert et ce
+résultat n'ajoute aucune borne IND-CCA pour R1 fixé.
+
 **20 décembre 2026 — couplage formel du jeu CCA idéal.** Un nouveau
 [rejeu public](../research/reproducibility/c01_fo/README.md) prouve dans
 EasyCrypt l'égalité de probabilité du jeu CCA mathématique R1 entre
@@ -8,7 +19,10 @@ audit d'import séparé passent avec 74 puis 6 obligations. Cette table
 de `2^512` entrées est une représentation sémantique : aucune réduction
 efficace ne la construit. Le jeu reste dans l'ordre FO où la préphase
 est après la création du défi ; le vrai pré-défi, les budgets composés
-et les fonctions fixées restent à démontrer. **C01 concret reste ouvert.**
+et les fonctions fixées restent à démontrer. Le commit public
+`5f6198518d224160c84b961510e3f20eb63d3ec2` a passé ses cinq contrôles
+GitHub, dont le rejeu de cette preuve, ainsi qu'une contre-lecture locale
+indépendante. **C01 concret reste ouvert.**
 
 **20 décembre 2026 — contrôle contradictoire des voies C01.** Des capsules
 privées ont confronté plusieurs résultats récents de cryptanalyse aux

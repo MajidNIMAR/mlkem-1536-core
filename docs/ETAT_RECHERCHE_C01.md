@@ -60,6 +60,15 @@ The theorem keeps the FO envelope's prephase after challenge creation.
 It therefore does not prove the real prechallenge game transition, a
 fixed-function bound or concrete C01 closure.
 
+A separate, independently reviewed private proof now instruments the
+original CCA game with a ghost Decaps counter. The instrumented game keeps
+the original replies, and its success probability is exactly equal to the
+source game; an individual terminating Decaps call increments the count.
+The source and import audit passed 82 and 5 obligations. This establishes
+neither a total `q_D` cap for an unrestricted adversary nor a probability
+of cap overflow. It does not transfer the stopped-game bound to the
+original game or close concrete C01.
+
 ## Reprise du 20 décembre 2026 — matrice et bornes concrètes
 
 Le rejeu du calcul FO conditionnel et des deux lecteurs de prémisses et de
