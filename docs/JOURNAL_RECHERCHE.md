@@ -10,6 +10,15 @@ de complétude conditionnelle est donc suspendu jusqu'à une construction
 vérifiée. Les certificats classiques et les calculs idéaux conservent
 leur portée. Aucun défaut de R1 n'est déduit. **C01 concret reste ouvert.**
 
+Un adaptateur corrigé de l'oracle `G` idéal complet a ensuite passé son
+vérificateur scellé et une relecture indépendante, y compris les bords
+d'adressage RC1 et les comptes d'appels. Ce résultat ferme le raccord
+local de distribution et de dispatch ; la composition QROM avec une vraie
+préphase et les hypothèses quantitatives restent à établir. Une
+contre-vérification du wrapper de préphase montre que son coût mémoire
+agrandit le budget du réducteur au-delà de l'ancienne hypothèse H7.
+La marge de probabilité idéale seule ne rétablit donc pas le repère RC1.
+
 ## 20 décembre 2026 — audit indépendant des fonctions fixées
 
 Une revue indépendante de neuf sources épinglées a vérifié la portée

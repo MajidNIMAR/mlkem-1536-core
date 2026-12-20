@@ -4,8 +4,15 @@ A renewed audit of the historical QROM/RC1 composition found that its
 executable witness does not yet cover the full public oracle interface
 claimed by the report. The later resource ledger alone does not close
 that proof step. A separate composition for a quantum prechallenge
-phase is also under review. Until both links are established, the
-earlier "complete conditional QROM" characterization is suspended.
+phase is also under review. A corrected full-interface ideal `G`
+adapter now passes its sealed finite verifier and an independent
+source/cost audit, resolving the local oracle-dispatch issue under the
+declared RC1 conventions. The quantum prechallenge composition is still
+unestablished. A quantitative wrapper review shows that the historical
+H7 resource card does not cover the enlarged reduction budget; its
+probability-only checkpoint cannot be reused without a new premise.
+The earlier "complete conditional QROM"
+characterization remains suspended.
 The classical source certificates and ideal arithmetic keep their
 stated scope. This is a proof-scope finding, not an R1 break.
 **Concrete C01 remains open.**

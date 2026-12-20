@@ -39,8 +39,12 @@ evidence needed to examine its evolution.
 
 ## Project checkpoint — 20 December 2026
 
-A renewed audit found that the historical QROM/RC1 proof package has
-two composition links still under review. Its previous complete
+A renewed audit found that the historical QROM/RC1 proof package had
+two composition links needing review. A corrected full-interface ideal
+oracle adapter now passes a sealed verifier and independent audit; the
+quantum prechallenge composition remains open. Its proposed wrapper
+also exceeds the historical H7 reduction budget, so a newly costed
+premise would be required even if that composition is proved. Its previous complete
 conditional characterization is therefore suspended; the verified
 classical source results and ideal calculations retain their stated
 scope. This is a proof-scope correction, not an engine failure.

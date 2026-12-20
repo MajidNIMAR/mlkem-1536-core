@@ -6,6 +6,14 @@ public-oracle composition, and the quantum prechallenge linkage remains
 under review. This is a scope result from source inspection, not a
 failure of the engine tests or an attack finding. The earlier conditional
 completeness description is suspended pending a verified composition.
+A corrected full-interface ideal-oracle adapter now passes a sealed
+finite verifier and independent source/cost review, including the RC1
+addressing boundary. It closes the local dispatch issue under the
+declared model; the prechallenge QROM composition remains open.
+A separate resource check found that the proposed prechallenge wrapper
+would exceed the historical H7 reduction card. The ideal probability
+margin remains positive in exact fractions, but the prior conditional
+checkpoint does not apply to the enlarged resource vector.
 
 An independent fixed-function applicability capsule pins nine primary
 and local sources and passes its verifier. It checks elementary proof

@@ -10,6 +10,16 @@ preuves. Les certificats classiques et les calculs idéaux restent
 valides dans leurs portées. Aucun défaut du moteur n'est établi.
 **C01 concret reste ouvert.**
 
+Un adaptateur réversible corrigé pour l'interface idéale `G` complète
+a ensuite passé un contrôle fini scellé et une relecture indépendante,
+y compris les adresses RC1 invalides. Son coût d'appels correspond à la
+carte M12 sous la convention de dispatch annoncée. Il répare ce raccord
+local, sans établir encore la composition avec la préphase quantique.
+Le wrapper envisagé pour cette préphase ajoute de la mémoire au
+réducteur ; une contre-vérification de la carte M14 montre que l'ancienne
+hypothèse H7 ne couvre plus le budget résultant. Sa borne de probabilité
+idéale favorable ne suffit pas à rétablir l'ancien checkpoint.
+
 **20 décembre 2026 — audit indépendant de l'instanciation fixée.** Neuf
 sources primaires et locales ont été épinglées et relues pour les six
 rôles SHA3/SHAKE conjoints de R1. Les théorèmes examinés ne donnent pas
