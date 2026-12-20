@@ -1,5 +1,14 @@
 # Rattachement du certificat de correction à R1
 
+**Complément du 20 décembre 2026 :** un [lot public de rejeu
+scalaire et NTT](../research/reproducibility/c01_rust_ntt/README.md)
+vérifie l'arithmétique modulaire et les matrices NTT du source épinglé
+dans une transcription mathématique. La linéarité et la bilinéarité
+étendent ces contrôles à tous les polynômes canoniques de ce modèle.
+Cela renforce le rattachement de l'identité algébrique ci-dessous,
+sans prouver la sémantique générale de Rust, le binaire ou une borne
+de correction pour SHA3/SHAKE fixées.
+
 **Complément du 26 octobre 2026 :** [M05](SECURITE_CONCRETE_R1_M05.md)
 traite maintenant le passage du bruit frais au bruit expansé par graines
 dans le modèle RO, y compris la collision des graines. Sa borne est une

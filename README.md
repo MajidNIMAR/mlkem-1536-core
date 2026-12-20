@@ -22,6 +22,7 @@ evidence needed to examine its evolution.
 [Conditional classical FO argument](docs/ARGUMENT_FO_CONDITIONNEL_R1.md) ·
 [EasyCrypt FO and R1 replay](research/reproducibility/c01_fo/README.md) ·
 [R1 matrix game coupling and replay](research/reproducibility/c01_matrix_game/README.md) ·
+[R1 scalar NTT contract and replay](research/reproducibility/c01_rust_ntt/README.md) ·
 [R1 KEM control and source check](research/reproducibility/c01_kem_control/README.md) ·
 [R1 sampler model and replay](research/reproducibility/c01_sampler/README.md) ·
 [Verification and test record](docs/TESTS_AND_EVIDENCE.md) ·
@@ -48,6 +49,13 @@ ROM result; the executed fixed-function engine and a numerical R1
 IND-CCA bound are not established. **Concrete C01 remains open; R1 is
 experimental.**
 The Rust engine, parameters and formats are unchanged.
+
+A separate [source-pinned scalar NTT replay](research/reproducibility/c01_rust_ntt/README.md)
+checks the modular arithmetic and the full forward and inverse basis
+matrices of a transcription of the Rust loops. Its algebraic argument
+extends the result to all canonical polynomial inputs in that model.
+The transcription remains a trust boundary; it is not a proof of the
+compiled binary or of KEM security.
 
 ## Project checkpoint — 10 December 2026
 

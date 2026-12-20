@@ -38,6 +38,19 @@ méthode de preuve, sans conclure à une faiblesse du KEM. La correction
 du R1 fixé demande un pont calculatoire ou une analyse directe ; les
 coûts complets de la réduction restent aussi ouverts.
 
+**20 décembre 2026 — coût idéal borné et arithmétique du source.** Un
+calcul exact, contre-vérifié, donne un résidu inférieur à `2^-194` dans
+le jeu classique arrêté à six rôles typés, sous permutation aléatoire
+sans accès direct à celle-ci et sous ses caps explicites. Une borne sous
+`2^-128` y reste conditionnée à deux avantages Module-LWE chacun
+inférieurs à `2^-145` aux budgets induits ; ces avantages ne sont pas
+établis. Ce calcul ne qualifie pas Keccak-f fixé, le QROM ni le jeu
+non arrêté. Un [rejeu public](../research/reproducibility/c01_rust_ntt/README.md)
+et sa contre-lecture indépendante vérifient le contrat modulaire et la
+NTT du source épinglé dans un modèle transcrit, pour tous les polynômes
+canoniques par linéarité. La transcription et le binaire restent des
+frontières de preuve. Le moteur est inchangé ; **C01 concret reste ouvert.**
+
 **10 décembre 2026 — sémantique bornée de l'échantillonnage.** Le
 [lot de rejeu](../research/reproducibility/c01_sampler/README.md) définit
 la conversion des octets XOF en bruit CBD(3), un préfixe plafonné du rejet

@@ -88,6 +88,25 @@ résultats d'attaques particulières examinés ne majorent pas le meilleur
 avantage R1 aux ressources induites par la preuve. Les jeux natifs et
 leur budget physique restent donc des prémisses quantitatives ouvertes.
 
+Un calcul local contre-lu compose les plafonds du jeu **classique arrêté à
+six rôles typés, sans accès direct à la permutation**, avec la borne
+multi-débit sous permutation aléatoire. Il borne le coût à
+`1 130 365 952` appels à la permutation et le résidu hors hypothèses
+Module-LWE à moins de `2^-194`. Chacun des deux avantages natifs inférieur
+à `2^-145` aux ressources complètes des distingueurs induits suffirait
+alors pour une borne sous `2^-128` **dans ce seul jeu**. Ces avantages,
+les budgets physiques, la permutation Keccak-f fixée et le jeu non arrêté
+ne sont pas couverts par ce calcul. Il ne se combine pas automatiquement
+avec le nouveau lemme EasyCrypt du jeu défi-avant-adversaire.
+
+Un [lecteur public de l'arithmétique scalaire et de la NTT](../research/reproducibility/c01_rust_ntt/README.md)
+épingle le source actuel. Il vérifie le contrat modulaire sur tous les
+entiers `u32`, puis les matrices avant et inverse et les produits de
+base ; la linéarité étend le résultat à tous les polynômes canoniques
+**dans le modèle transcrit**. Deux rejeux indépendants passent. La
+transcription manuelle, le reste du programme, la compilation et les
+fonctions fixées ne sont pas prouvés par ce lot.
+
 Le moteur et les formats sont inchangés. **C01 concret reste ouvert.**
 
 ## FO resource and fixed-primitive follow-up — 10 December

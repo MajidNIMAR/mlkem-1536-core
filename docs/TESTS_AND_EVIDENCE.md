@@ -21,6 +21,21 @@ variant passed 39 and 3 obligations. Both retain explicit hash/rejection
 identity premises and a shared random oracle. The fixed-function and
 executed-engine security claims remain open.
 
+The public [scalar NTT replay](../research/reproducibility/c01_rust_ntt/README.md)
+passed locally on Windows and WSL with the standard Python library.
+It checked 559,168 quotient intervals covering all `u32` values,
+15,362 reduction inputs, the 256-by-256 forward and inverse basis
+matrices and 65,536 negacyclic basis products. An independent reader
+matched the transcribed loops to the pinned Rust source and confirmed
+the all-input algebraic inference. Hosted CI for this new lot is assessed
+on its publication commit. It does not prove a compiler image or C01.
+
+The local scoped ideal-permutation composition and an independent
+counter-reader passed their exact-arithmetic checks. Their numerical
+condition applies only to a capped classical API game with no direct
+permutation access; the native advantages and fixed functions remain
+open. Detailed source inputs for this calculation remain local.
+
 Two further local readers passed against the current source: the
 historical multi-rate sponge call accounting was checked across a
 test-only source change, and the ideal CBD(3) correction certificate

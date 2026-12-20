@@ -1,0 +1,23 @@
+{
+  "scope": "source-pinned transcribed scalar NTT, all canonical polynomial inputs",
+  "sha256": {
+    "engine": "3de875c98b9dfd2d511d3774d263da24fdcfe03e917a90bbb6bcadd540a175b0",
+    "kem": "8c4a307103bb1338344986e2426c1ae5d8b04a5bcd614a2842b99dec495c0a28",
+    "spec": "f9174d6daa5fc8e06513579c366279970c775d79cf85d9d8ed2e6b16cb89d47a"
+  },
+  "scalar_checks": {
+    "quotient_intervals": 559168,
+    "reduce_once_inputs": 15362,
+    "max_canonical_product": 58982400
+  },
+  "checks": {
+    "forward_matrix_entries": 65536,
+    "inverse_matrix_entries": 65536,
+    "orthogonality_cases": 256,
+    "negacyclic_basis_products": 65536
+  },
+  "assumptions": [
+    "transcription of pinned Rust loop semantics into modular arithmetic",
+    "no claim about compiler output, SHA3/SHAKE or KEM security"
+  ]
+}

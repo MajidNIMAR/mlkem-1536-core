@@ -32,6 +32,9 @@ confirme la conclusion avec 39 et 3 obligations. La tentative initiale
 inachevée est conservée à part et exclue du rejeu. Les deux identités
 de fonctions sont toujours des prémisses ; ce résultat ne vaut pas
 pour SHA3/SHAKE fixées ni pour le binaire Rust et ne chiffre pas C01.
+Un clone secondaire à opérateurs partagés a été conservé localement
+comme non concluant après audit : il ne rattache pas le jeu au contrôle
+KEM original. Il n'entre ni dans le rejeu ni dans les conclusions.
 
 Une lecture actualisée des voies de preuve à fonctions fixées n'a pas
 identifié de théorème indépendant applicable au R1 inchangé parmi les
@@ -58,6 +61,22 @@ récents. Elle confirme que les coûts d'attaques particulières ne donnent
 pas une majoration du meilleur avantage R1 aux ressources composées de
 la réduction. La porte quantitative native reste ouverte ; les méthodes
 examinées et leurs limites sont conservées dans la capsule locale.
+
+Le lot local `c01-fo-ip-composition-review-20261220` réunit les caps
+source et la réduction classique historique dans un jeu arrêté à six
+rôles, sans accès direct à la permutation. Son lecteur et une
+contre-vérification indépendante passent ; le résidu conditionnel est
+inférieur à `2^-194`, mais les deux avantages Module-LWE requis restent
+des hypothèses non établies. Ce calcul ne concerne ni Keccak-f fixé ni
+le raccord, encore ouvert, du modèle à deux phases au nouveau `CCA.main`.
+
+Un contrôle séparé de l'arithmétique du moteur a été conservé localement
+et adapté en [lot public autonome](../research/reproducibility/c01_rust_ntt/README.md).
+Le lecteur épingle le source et vérifie le contrat scalaire, les deux
+matrices NTT et les produits négacycliques de base. Une revue indépendante
+confirme l'extension algébrique à tous les polynômes canoniques du modèle
+transcrit. Ce résultat renforce le lien arithmétique source/modèle, sans
+prouver la sémantique du binaire ou la sécurité du KEM. **C01 reste ouvert.**
 
 ## 10 décembre 2026 — rejeu EasyCrypt et comptabilité FO
 
