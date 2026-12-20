@@ -80,6 +80,25 @@ les avantages PKE et rejet aux ressources induites, le coût de la réduction
 et l'équivalence au source ou au binaire Rust restent à établir.
 **C01 concret reste ouvert ; aucun niveau de sécurité n'est attribué à R1.**
 
+## Couplage du jeu CCA avec une table idéale totale
+
+`R1_Eager_CCA_Direct.ec` prend le jeu `CCA.main` mathématique R1 déjà
+raccordé ci-dessus, conserve son adversaire adaptatif et prouve l'égalité
+de sa probabilité de sortie lorsque l'oracle `G` paresseux est représenté
+par une fonction aléatoire totale. Un premier lemme absorbe une
+initialisation redondante de l'oracle ; deux lemmes de la bibliothèque
+EasyCrypt établissent ensuite le couplage des représentations. Le rejeu
+local a vérifié 74/74 obligations et l'import indépendant
+`Audit_R1_Eager_CCA_Direct.ec` en a vérifié 6/6.
+
+La table totale a un domaine de `2^512` entrées. Elle sert uniquement au
+raisonnement probabiliste : sa matérialisation et son temps de calcul ne
+sont ni proposés ni imputés à une réduction efficace. Dans l'enveloppe
+du jeu FO, la préphase de l'adversaire est encore exécutée **après** la
+création du défi, même si ses octets lui sont cachés. Ce lemme ne relie
+donc pas le vrai jeu pré-défi, ne remplace pas l'oracle par SHA3-512 fixé
+et ne qualifie pas le programme Rust. **C01 concret reste ouvert.**
+
 ## Pont PKE algébrique
 
 `R1_Ring.ec` fixe `q=7681` et le quotient par `X^256+1`. `R1_PKE_Algebra.ec` fixe le rang 6 et les équations de génération, chiffrement et déchiffrement ; son lemme de bruit annule le produit matrice–secret. `R1_PKE_Semantics.ec` compose ces équations avec les tailles sérialisées et la suite de nonces R1. Le second clone FO utilise ces fonctions définies, et `Audit_R1_PKE_FO.ec` les importe séparément.

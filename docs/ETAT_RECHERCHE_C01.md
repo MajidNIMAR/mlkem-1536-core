@@ -51,6 +51,15 @@ instrumentation checks its Decaps counter invariant on terminating runs.
 Neither result proves the genuine pre-challenge game link or bounds the
 original CCA adversary's Decaps count. These remain concrete C01 gates.
 
+A further EasyCrypt theorem couples the **complete mathematical CCA game**
+under its lazy ideal `G` oracle to a total random-function table with the
+same input and output types. The source and a separate import audit passed
+74 and 6 obligations respectively. The table has `2^512` inputs and is
+used only as a semantic coupling; no efficient reduction samples it.
+The theorem keeps the FO envelope's prephase after challenge creation.
+It therefore does not prove the real prechallenge game transition, a
+fixed-function bound or concrete C01 closure.
+
 ## Reprise du 20 décembre 2026 — matrice et bornes concrètes
 
 Le rejeu du calcul FO conditionnel et des deux lecteurs de prémisses et de

@@ -22,7 +22,7 @@ for name in R1_Finite_Bytes32 R1_Enum_Card R1_Enum_Bound R1_Enum_Explicit R1_FO_
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
-for name in FO_Bounded_Prefix FO_Bounded_Explicit Audit_FO_Bounded_Explicit R1_Enum_Index Audit_R1_Enum_Index R1_ByteCodec R1_RingCodec R1_VectorCodec R1_Quantize R1_PolyCompression R1_MessageCodec R1_PKE_Codec_Semantics R1_FO_Codec_Adapter Audit_R1_Codec_FO R1_Two_Stage_Trace Audit_R1_Two_Stage_Trace R1_FO_Prephase_Envelope R1_FO_Prephase_Budget R1_FO_KEM_Operations Audit_R1_FO_KEM_Operations R1_FO_CCA_Game_Binding Audit_R1_FO_CCA_Game_Binding; do
+for name in FO_Bounded_Prefix FO_Bounded_Explicit Audit_FO_Bounded_Explicit R1_Enum_Index Audit_R1_Enum_Index R1_ByteCodec R1_RingCodec R1_VectorCodec R1_Quantize R1_PolyCompression R1_MessageCodec R1_PKE_Codec_Semantics R1_FO_Codec_Adapter Audit_R1_Codec_FO R1_Two_Stage_Trace Audit_R1_Two_Stage_Trace R1_FO_Prephase_Envelope R1_FO_Prephase_Budget R1_FO_KEM_Operations Audit_R1_FO_KEM_Operations R1_FO_CCA_Game_Binding Audit_R1_FO_CCA_Game_Binding R1_Eager_CCA_Direct Audit_R1_Eager_CCA_Direct; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
@@ -258,3 +258,28 @@ if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unexpected .eco cache after whole-game replay' >&2; exit 1
 fi
 echo 'PASS mathematical R1/FO CCA.main equality under two operator identities; concrete C01 remains open'
+
+for name in R1_Eager_CCA_Direct Audit_R1_Eager_CCA_Direct; do
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$workdir/$name-eager.log" 2>&1 || {
+    tail -n 25 "$workdir/$name-eager.log" >&2
+    exit 1
+  }
+  if grep -q '\[critical\]' "$workdir/$name-eager.log"; then
+    echo "critical diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+eager_audit="$workdir/Audit_R1_Eager_CCA_Direct-eager.log"
+for name in cca_double_init_lazy cca_mainD_eager cca_lazy_to_total_g; do
+  grep -q "^lemma $name:" "$eager_audit" || {
+    echo "missing scoped eager CCA lemma: $name" >&2
+    exit 1
+  }
+done
+if grep -q '^axiom ' "$eager_audit"; then
+  echo 'unexpected axiom in eager CCA audit' >&2; exit 1
+fi
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after eager CCA replay' >&2; exit 1
+fi
+echo 'PASS semantic lazy-to-total G coupling for post-challenge CCA game; no table cost or concrete C01 claim'

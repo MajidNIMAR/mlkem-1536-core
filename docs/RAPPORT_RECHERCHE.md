@@ -1,5 +1,15 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — couplage formel du jeu CCA idéal.** Un nouveau
+[rejeu public](../research/reproducibility/c01_fo/README.md) prouve dans
+EasyCrypt l'égalité de probabilité du jeu CCA mathématique R1 entre
+l'oracle `G` paresseux et une table aléatoire totale. La source et son
+audit d'import séparé passent avec 74 puis 6 obligations. Cette table
+de `2^512` entrées est une représentation sémantique : aucune réduction
+efficace ne la construit. Le jeu reste dans l'ordre FO où la préphase
+est après la création du défi ; le vrai pré-défi, les budgets composés
+et les fonctions fixées restent à démontrer. **C01 concret reste ouvert.**
+
 **20 décembre 2026 — contrôle contradictoire des voies C01.** Des capsules
 privées ont confronté plusieurs résultats récents de cryptanalyse aux
 dimensions et aux distributions de R1. Les calculs publiés ont été rejoués,

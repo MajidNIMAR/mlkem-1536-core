@@ -1,5 +1,16 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — table idéale du jeu CCA complet
+
+Un lot EasyCrypt et son audit d'import ont vérifié 74 puis 6 obligations.
+Ils relient le jeu CCA mathématique R1 avec oracle paresseux à la même
+expérience sous une fonction aléatoire totale. Une initialisation
+redondante est absorbée dans le programme vérifié. La table est une
+construction de preuve de domaine `2^512`, sans coût exécutable revendiqué.
+L'adversaire pré-défi réel, la comptabilité complète des ressources et
+le passage à SHA3/SHAKE fixées restent hors du théorème. Le lot est ajouté
+au rejeu public FO/R1. **C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — vérification contradictoire des hypothèses C01
 
 Trois résultats récents de cryptanalyse ont été contrôlés contre les
