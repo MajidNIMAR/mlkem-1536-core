@@ -31,9 +31,11 @@ verifier. The theorem covers every terminating post-key PKE message
 selector and exposes all three unbounded primitive-game gaps.
 `R1_Duman_Finite_Selector` then passed a separate strict EasyCrypt replay,
 import audit and sealed verifier: it selects a maximizing message for
-each key and bounds the resulting correctness game. The explicit
-game-probability equality with the published `E[max_m]` expression is
-not yet a machine-checked lemma; the selector is symbolic and uncosted.
+each key and bounds the resulting correctness game.
+`R1_Duman_Delta_Expectation` passed the same strict checks in a third
+sealed capsule. It proves the game-probability identity with the
+expected per-key maximum over messages and fresh coins. The selector
+is symbolic and uncosted; three primitive gaps remain unbounded.
 
 A second source-pinned QROM theorem screen and an independent formula
 review confirm that the alternative message term can pass a stronger

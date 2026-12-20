@@ -22,10 +22,10 @@ universal correctness-game bound for every terminating adversarial
 message selector after an honest PKE key: `2^-300+aKG+aN12+aN13`.
 `R1_Duman_Finite_Selector` now constructs a symbolic maximizer over the
 exact 32-byte message domain, proves its per-key property and applies
-that universal bound to its correctness game. Both sealed verifiers pass.
-The separate machine equality of this game probability to the published
-`E[max_m]` expression is still being formalized, and the selector has no
-resource-bounded implementation. The three primitive gaps have no numeric
+that universal bound to its correctness game. `R1_Duman_Delta_Expectation`
+strictly proves the remaining equality with the expected per-key maximum
+over messages and fresh coins; all three sealed verifiers pass. The selector
+is symbolic, and the three primitive gaps have no numeric
 bound for the fixed instance. **Concrete C01 remains open.**
 
 A source-pinned [QROM FO theorem screen](https://opencryptology.org/2021/1351/versions/20240114T061328Z.pdf)

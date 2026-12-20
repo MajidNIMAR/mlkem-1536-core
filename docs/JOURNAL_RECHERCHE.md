@@ -42,10 +42,11 @@ après la clé PKE honnête, l'échec de correction par
 `2^-300+aKG+aN12+aN13`. Son audit et le vérificateur de capsule passent.
 Un second certificat construit le sélecteur symbolique maximal sur les
 messages de 32 octets, prouve sa propriété pour chaque clé et borne son
-jeu de correction ; son rejeu strict et son audit passent. L'égalité
-machine séparée de la probabilité de ce jeu avec l'espérance des maxima
-du théorème QROM reste en cours. Les trois écarts de primitives ne sont
-pas chiffrés pour R1 fixé.
+jeu de correction ; son rejeu strict et son audit passent. Un troisième
+certificat établit l'égalité de la probabilité de ce jeu avec l'espérance
+des maxima sur les clés honnêtes et les coins de chiffrement frais. Son
+rejeu et son audit stricts passent aussi. Les trois écarts de primitives
+ne sont pas chiffrés pour R1 fixé.
 
 Une seconde lecture du théorème FO de Ge–Liao–Xue trouve une borne dont
 le terme de message évite le plancher arithmétique de la première voie

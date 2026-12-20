@@ -52,9 +52,10 @@ scope. This is a proof-scope correction, not an engine failure.
 A strict theorem now bounds the PKE correction game for every
 terminating message choice made after seeing an honest key by
 `2^-300+aKG+aN12+aN13`. A second strict proof constructs the symbolic
-worst-message selector and bounds its game; an explicit machine identity
-with the QROM theorem's `E[max_m]` expression is still being formalized.
-A separate
+worst-message selector and bounds its game. A third strict proof identifies
+that game's probability with the QROM theorem's expected maximum over
+honest keys, messages and fresh encryption randomness. These results
+still depend on three unbounded primitive-game gaps. A separate
 review found a QROM FO bound whose message term avoids an arithmetic
 obstacle in an earlier bound, but its construction and costs are not yet
 instantiated for R1. The fixed SHA3/SHAKE and native PKE assumptions

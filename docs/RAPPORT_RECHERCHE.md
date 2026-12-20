@@ -41,8 +41,9 @@ pour tout sélecteur terminant du message après la clé honnête par
 `2^-300+aKG+aN12+aN13`. Le rejeu strict et le vérificateur scellé
 passent. Un second théorème strict construit un choix symbolique du pire
 message sur les 32 octets et borne son jeu, avec audit et rejeu scellés.
-L'identité machine séparée de la probabilité de ce jeu avec l'espérance
-des maxima du théorème publié est encore en cours ; les trois écarts de
+Un troisième théorème strict identifie cette probabilité à l'espérance,
+sur les clés honnêtes, du maximum des probabilités d'échec sur des coins
+frais. Son audit, son sceau et son rejeu passent. Les trois écarts de
 primitives ne sont pas bornés pour l'instance fixée.
 **C01 concret reste ouvert.**
 
