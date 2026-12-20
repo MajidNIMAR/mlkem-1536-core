@@ -22,7 +22,7 @@ for name in R1_Finite_Bytes32 R1_Enum_Card R1_Enum_Bound R1_Enum_Explicit R1_FO_
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
-for name in FO_Bounded_Prefix FO_Bounded_Explicit Audit_FO_Bounded_Explicit R1_Enum_Index Audit_R1_Enum_Index R1_ByteCodec R1_RingCodec R1_VectorCodec R1_Quantize R1_PolyCompression R1_MessageCodec R1_PKE_Codec_Semantics R1_FO_Codec_Adapter Audit_R1_Codec_FO R1_Two_Stage_Trace Audit_R1_Two_Stage_Trace R1_FO_Prephase_Envelope R1_FO_Prephase_Budget R1_FO_KEM_Operations Audit_R1_FO_KEM_Operations; do
+for name in FO_Bounded_Prefix FO_Bounded_Explicit Audit_FO_Bounded_Explicit R1_Enum_Index Audit_R1_Enum_Index R1_ByteCodec R1_RingCodec R1_VectorCodec R1_Quantize R1_PolyCompression R1_MessageCodec R1_PKE_Codec_Semantics R1_FO_Codec_Adapter Audit_R1_Codec_FO R1_Two_Stage_Trace Audit_R1_Two_Stage_Trace R1_FO_Prephase_Envelope R1_FO_Prephase_Budget R1_FO_KEM_Operations Audit_R1_FO_KEM_Operations R1_FO_CCA_Game_Binding Audit_R1_FO_CCA_Game_Binding; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
@@ -235,4 +235,26 @@ fi
 if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unexpected .eco cache after operation replay' >&2; exit 1
 fi
-echo 'PASS scoped R1 KeyGen/Encaps/Decaps equivalences; CCA.main and concrete C01 remain open'
+echo 'PASS scoped R1 KeyGen/Encaps/Decaps equivalences; concrete C01 remains open'
+
+for name in R1_FO_CCA_Game_Binding Audit_R1_FO_CCA_Game_Binding; do
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$workdir/$name-cca.log" 2>&1 || {
+    tail -n 25 "$workdir/$name-cca.log" >&2
+    exit 1
+  }
+  if grep -q '\[critical\]' "$workdir/$name-cca.log"; then
+    echo "critical diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+cca_audit="$workdir/Audit_R1_FO_CCA_Game_Binding-cca.log"
+grep -q '^lemma fo_r1_cca:' "$cca_audit" || {
+  echo 'missing scoped whole-game lemma' >&2; exit 1
+}
+if grep -q '^axiom ' "$cca_audit"; then
+  echo 'unexpected axiom in whole-game audit' >&2; exit 1
+fi
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after whole-game replay' >&2; exit 1
+fi
+echo 'PASS mathematical R1/FO CCA.main equality under two operator identities; concrete C01 remains open'

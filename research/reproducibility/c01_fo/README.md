@@ -10,14 +10,14 @@ Il compile enfin une [variante d'échantillonnage](../c01_sampler/README.md)
 où la conversion des octets de bruit est définie, tandis que leurs sources
 SHAKE et la matrice restent déclarées.
 
-Le rejeu inclut aussi `R1_FO_KEM_Operations.ec` et son audit d'import.
-Ils vérifient séparément les équivalences fonctionnelles de KeyGen,
-Encaps et Decaps entre la construction FO générique instanciée aux types
-R1 et un KEM sur la PKE mathématique R1 avec le même oracle. Les identités
-du hachage de clé publique et du rejet entre les deux modèles sont des
-prémisses explicites. Le jeu `CCA.main` entier n'est pas prouvé par ces
-trois lemmes ; aucune borne de sécurité pour les fonctions fixées ou le
-moteur Rust n'en découle.
+Le rejeu inclut aussi `R1_FO_KEM_Operations.ec` et un raccord du jeu
+`CCA.main`, chacun avec son audit d'import. Ils vérifient les opérations
+KeyGen, Encaps et Decaps, puis l'égalité du jeu CCA complet entre la
+construction FO générique et le KEM sur la PKE mathématique R1, avec le
+même oracle et le même adversaire adaptatif. Les identités du hachage de
+clé publique et du rejet entre les deux modèles sont des prémisses
+explicites. Aucune borne pour les fonctions fixées ou le moteur Rust
+n'en découle.
 
 La preuve concerne un jeu classique à dérivation aléatoire. L'adaptateur PKE prouve l'identité algébrique du bruit de déchiffrement avant décodage ; l'extension codec définit les encodages et prouve un résidu centré maximal de 120 pour la compression 5 bits. Les fonctions SHA3/SHAKE fixées, l'échantillonnage seedé, le rejet et le programme Rust restent des interfaces non démontrées. Pour les plafonds illustratifs choisis, l'énumération des messages, sa condition de cardinalité et un préfixe calculable sont prouvés. Le théorème conserve des prémisses sur les requêtes de l'adversaire, la terminaison, la correction, l'avantage CPA et le rejet. **Ce lot ne ferme pas C01 concret et ne donne aucun niveau de sécurité à R1.**
 
@@ -25,11 +25,12 @@ La preuve concerne un jeu classique à dérivation aléatoire. L'adaptateur PKE 
 
 Prévoir WSL Ubuntu 22.04 (ou un environnement Linux compatible), `git`, `curl`, `dpkg-deb`, `python3`, `sha256sum` et PRoot exécutable. Les archives de l'outillage sont téléchargées sous une racine temporaire explicite, puis vérifiées par SHA-256. Aucune installation globale n'est effectuée.
 
-Depuis la racine du dépôt sous WSL ; adapter `C01_WORK_ROOT` au besoin :
+Depuis la racine du dépôt sous WSL, définir `C01_WORK_ROOT` vers un
+répertoire de travail temporaire autorisé avant le rejeu :
 
 ```sh
 package="$PWD/research/reproducibility/c01_fo"
-export C01_WORK_ROOT="$(dirname "$PWD")/.codex-data/scratch"
+: "${C01_WORK_ROOT:?Set C01_WORK_ROOT to an authorized scratch directory}"
 work=$C01_WORK_ROOT/c01-fo-public-replay
 sh "$package/replay.sh" "$work"
 ```
@@ -56,10 +57,28 @@ l'absence de diagnostic critique et l'absence de cache `.eco`.
 
 L'égalité des deux opérateurs de hash de clé publique et celle des deux
 opérateurs de rejet ne sont pas déduites de leurs définitions : ces
-opérateurs sont déclarés dans deux modèles distincts. Aucune preuve du
-jeu IND-CCA adaptatif complet, de SHA3/SHAKE fixées, de la loi des graines
-ou de l'équivalence au source et au binaire Rust n'est ajoutée ici.
-**C01 concret reste ouvert.**
+opérateurs sont déclarés dans deux modèles distincts. Les trois lemmes
+d'opérations ne suffisent pas seuls à transférer une propriété du jeu
+IND-CCA ; le raccord du jeu complet est donné ci-dessous.
+
+## Raccord du jeu CCA mathématique
+
+`R1_FO_CCA_Game_Binding.ec` prouve `fo_r1_cca` : pour un adversaire
+classique adaptatif dans l'interface FO et un même oracle aléatoire,
+`CCA.main` a la même probabilité de sortie dans la construction FO
+générique et dans le KEM mathématique R1. L'invariant couple l'état
+global du challenger, de l'adversaire et de l'oracle, y compris les
+réponses Decaps. Le rejeu local sur EasyCrypt 2026.10-1 a passé
+38/38 obligations ; l'import indépendant
+`Audit_R1_FO_CCA_Game_Binding.ec` en a passé 4/4 et imprime les deux
+prémisses d'identité du hash de clé publique et du rejet.
+
+Le jeu FO publié lance cet adversaire après la génération du défi ; le
+modèle à deux phases et sa correction conjointe ne sont pas liés par ce
+lemme. Les distributions de graines du programme, SHA3/SHAKE fixées,
+les avantages PKE et rejet aux ressources induites, le coût de la réduction
+et l'équivalence au source ou au binaire Rust restent à établir.
+**C01 concret reste ouvert ; aucun niveau de sécurité n'est attribué à R1.**
 
 ## Pont PKE algébrique
 

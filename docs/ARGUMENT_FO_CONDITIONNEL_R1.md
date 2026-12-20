@@ -111,6 +111,11 @@ Rust n'est pas formellement rattaché. Son
 permet de vérifier cette portée. Un inventaire des opérations
 visibles de ses réductions existe ; un complément borne leurs appels PKE
 source-visibles et une branche de repli, après contre-lecture interne.
+Le rejeu ajoute désormais l'égalité des deux jeux mathématiques
+`CCA.main`, pour l'adversaire admissible sous oracle partagé et sous
+identités explicites du hachage de clé publique et du rejet. Cette
+égalité ne lie pas encore le jeu local à deux phases, les fonctions
+fixées ou le programme exécuté.
 Un lemme EasyCrypt borne la rencontre pré-défi pour une liste et une fonction
 de défi fixées avant un message uniforme de 32 octets :
 `Pr[rencontre] ≤ Pr[erreur de déchiffrement] + q_pre/2^256`. Un modèle de
@@ -119,7 +124,7 @@ borne dans les deux sens l'écart de ses jeux sous une correction conjointe
 symbolique. Son setup et ses oracles n'ont pas encore été identifiés au jeu
 FO source ; la correction R1 demeure non chiffrée. L'enveloppe formelle
 compose des budgets de requêtes directes et la terminaison, sans établir
-l'équivalence des jeux ou le coût total.
+l'équivalence du modèle à deux phases au jeu FO ou le coût total.
 Il manque toujours un budget complet en
 temps, mémoire, préparation et requêtes sur une cible précise. Un petit
 rejeu Rust/référence confirme des cas de fonctionnement sans prouver

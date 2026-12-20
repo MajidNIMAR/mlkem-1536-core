@@ -24,15 +24,40 @@ KeyGen, Encaps et Decaps entre la construction FO générique instanciée
 aux types R1 et le KEM mathématique R1 sous oracle partagé. La compilation
 et l'import indépendant passent, avec 84 puis 9 obligations. Les identités
 des fonctions de hachage et de rejet des deux modèles restent des
-prémisses explicites. Une tentative de relèvement au jeu `CCA.main` est
-conservée séparément comme inachevée et exclue du rejeu ; **aucune égalité
-du jeu CCA entier n'est revendiquée**. Le lecteur de la capsule passe.
+prémisses explicites. Un relèvement supplémentaire établit l'égalité
+des jeux mathématiques `CCA.main` sous ces mêmes prémisses, pour
+l'adversaire admissible et l'oracle partagé : 38 obligations et 4
+obligations d'import passent. Une seconde formalisation indépendante
+confirme la conclusion avec 39 et 3 obligations. La tentative initiale
+inachevée est conservée à part et exclue du rejeu. Les deux identités
+de fonctions sont toujours des prémisses ; ce résultat ne vaut pas
+pour SHA3/SHAKE fixées ni pour le binaire Rust et ne chiffre pas C01.
 
 Une lecture actualisée des voies de preuve à fonctions fixées n'a pas
 identifié de théorème indépendant applicable au R1 inchangé parmi les
 sources examinées. Cette conclusion ne préjuge pas de sa résistance
 effective. Le moteur, ses paramètres et ses formats sont inchangés.
 **C01 concret reste ouvert.**
+
+Deux capsules locales de contre-vérification ont ensuite passé leurs
+lecteurs au source courant : `c01-fixed-sponge-recheck-20261220` et
+`c01-r1-correction-statistical-gap-20261220`. La première rattache le
+calcul multi-débit historique aux appels de production encore identiques,
+sans convertir une borne de permutation aléatoire en garantie pour
+Keccak-f fixé. La seconde vérifie le rattachement du certificat de
+correction idéal et établit qu'une substitution statistique globale du
+bruit seedé ne donne pas une borne utile. Ce résultat ne constitue ni une
+attaque ni une mesure de fréquence d'échec du moteur. Une hypothèse
+calculatoire dans un jeu précis ou une analyse directe reste nécessaire.
+La publication récente de Stehlé sur la correction du ML-KEM standard
+ne résout pas ce transfert pour R1. **C01 reste ouvert.**
+
+Une revue native distincte, `c01-native-finite-bound-review-20261220`,
+rejoue trois lecteurs existants et réexamine des travaux cryptanalytiques
+récents. Elle confirme que les coûts d'attaques particulières ne donnent
+pas une majoration du meilleur avantage R1 aux ressources composées de
+la réduction. La porte quantitative native reste ouverte ; les méthodes
+examinées et leurs limites sont conservées dans la capsule locale.
 
 ## 10 décembre 2026 — rejeu EasyCrypt et comptabilité FO
 

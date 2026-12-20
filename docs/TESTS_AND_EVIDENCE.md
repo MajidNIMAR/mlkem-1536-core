@@ -13,9 +13,21 @@ has not been bounded. A separate local EasyCrypt replay passed 84
 obligations for the scoped FO/R1 KeyGen, Encaps and Decaps operation
 equivalences and 9 obligations in an independent import audit. The
 [public FO replay](../research/reproducibility/c01_fo/README.md) now
-contains those sources and checks. Its extended full replay awaits the
-public CI result. The complete adaptive CCA-game lift and fixed-function
-security claim remain open.
+contains those sources and checks. The extended full replay passed in
+the [public Ubuntu CI job for commit `68be597`](https://github.com/MajidNIMAR/mlkem-1536-core/actions/runs/50570045319).
+The mathematical `CCA.main` lift also passed locally: 38 EasyCrypt
+obligations and 4 independent import obligations. A separately authored
+variant passed 39 and 3 obligations. Both retain explicit hash/rejection
+identity premises and a shared random oracle. The fixed-function and
+executed-engine security claims remain open.
+
+Two further local readers passed against the current source: the
+historical multi-rate sponge call accounting was checked across a
+test-only source change, and the ideal CBD(3) correction certificate
+was reattached while a whole-vector statistical transfer from fixed
+seed expansion was ruled out as a useful proof step. These checks do
+not estimate R1's actual failure rate or establish fixed-function CCA
+security. Their detailed capsules remain local.
 
 The public [R1 KEM control lot](../research/reproducibility/c01_kem_control/README.md)
 passed 69/69 EasyCrypt obligations and a separate 17/17 import audit in a

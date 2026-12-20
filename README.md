@@ -41,11 +41,12 @@ checks a conditional one-key coupling between the source matrix sampler
 and its bounded mathematical model, including adaptive Decaps responses.
 Its 1,000 archived seeds are a finite control, not a population bound for
 fixed SHA3/SHAKE. The [FO replay](research/reproducibility/c01_fo/README.md)
-now also checks the separate KeyGen, Encaps and Decaps operation
-equivalences between the generic FO construction and mathematical R1 KEM
-under shared-oracle and explicit hash/rejection premises. The complete
-adaptive CCA game and the executed fixed-function engine are not proved
-equivalent by these checks. **Concrete C01 remains open; R1 is experimental.**
+now checks the separate KeyGen, Encaps and Decaps operation equivalences
+and their lift to the full mathematical `CCA.main` game under a shared
+oracle and explicit hash/rejection identities. This remains a conditional
+ROM result; the executed fixed-function engine and a numerical R1
+IND-CCA bound are not established. **Concrete C01 remains open; R1 is
+experimental.**
 The Rust engine, parameters and formats are unchanged.
 
 ## Project checkpoint — 10 December 2026

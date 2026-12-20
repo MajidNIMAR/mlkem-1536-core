@@ -2,6 +2,17 @@
 
 Cette revue complète l'étude historique `run-001`. Elle identifie les résultats pertinents pour le candidat à n=256, k=6, q=3329 ou 7681 et CBD(2)/CBD(3). Elle n'est pas une garantie d'exhaustivité. « Repéré » signifie que la notice ou le texte indiqué a été consulté ; « exécuté » est réservé aux calculs conservés avec leur provenance. Une publication récente n'est pas nécessairement incorporée au dernier commit d'un estimateur.
 
+## Complément du 20 décembre 2026
+
+Les textes intégraux de [Qu et al., 2026/2117](https://opencryptology.org/2026/2117/text)
+et de [Bashiri, 2026/2565](https://opencryptology.org/2026/2565/text),
+indisponibles lors de la revue historique ci-dessous, ont été examinés,
+ainsi que deux autres travaux récents dans le contrôle local C01.
+Ils renseignent des méthodes ou des cadres d'analyse précis, sans
+majorer le meilleur avantage décisionnel du profil R1 aux ressources
+composées de notre réduction. Aucun nombre de sécurité R1 n'en est déduit.
+L'historique de l'accès initial aux notices reste conservé plus bas.
+
 ## Résultats à prendre en compte
 
 | Référence primaire et version repérée | Nature | Conséquence pour notre étude |

@@ -51,9 +51,14 @@ FO générique instanciée aux types R1 et le KEM mathématique R1 avec le
 même oracle. Les compilations du source et de son import indépendant
 passent avec 84 et 9 obligations. L'égalité des opérateurs de hachage
 de clé publique et de rejet des deux modèles est une prémisse explicite.
-Le fichier du jeu `CCA.main` reste une tentative non certifiée et exclue
-du rejeu. Ces équivalences d'opérations ne prouvent donc ni l'égalité
-des jeux complets, ni la sécurité du moteur à fonctions fixées.
+Un troisième lemme vérifié relève ces équivalences au jeu mathématique
+`CCA.main` complet, pour l'adversaire admissible sous oracle partagé
+et les mêmes identités abstraites de fonctions : 38 obligations et
+4 obligations d'audit d'import, avec codes de sortie nuls. Une preuve
+alternative indépendante passe aussi avec 39 puis 3 obligations.
+La première tentative inachevée reste conservée à part et exclue du
+rejeu. Le relèvement ne prouve ni les identités des fonctions fixées,
+ni le transfert au moteur Rust, ni une borne numérique IND-CCA R1.
 
 La lecture de [Luck, Mao et O'Neill (2026)](https://opencryptology.org/2026/2365)
 signale une limite générale d'instanciation pour une variante FO à rejet
@@ -61,6 +66,27 @@ implicite ; elle ne conclut rien sur la sécurité de R1. La construction
 de [Xu, Mandal et Gong (2026)](https://opencryptology.org/2026/2442)
 modifie le KEM et conserve un oracle aléatoire. Aucune de ces deux
 sources ne fournit une borne IND-CCA pour le R1 fixé.
+
+Deux contre-vérifications locales supplémentaires passent au source
+actuel. Le comptage des six rôles SHA3/SHAKE d'une ancienne capsule
+reste applicable aux fonctions de production : l'écart de source
+intervenu depuis son épinglage ne touche qu'un test. Sa borne multi-débit
+reste toutefois une borne **classique sous permutation aléatoire** ;
+elle ne se transfère pas à Keccak-f fixé ni automatiquement à la réduction
+CCA et à ses coûts. Le certificat de correction pour des bruits CBD(3)
+indépendants reste rattaché au modèle mathématique actuel. Une preuve
+exacte de support montre qu'une substitution *statistique* globale de
+l'expansion seedée par ce modèle est trop lâche ; elle ne constitue pas
+une attaque ni une mesure d'échec de R1. Il faut un argument calculatoire
+ou une borne directe dans le jeu exact. La nouvelle étude de
+[Stehlé (2026)](https://opencryptology.org/2026/3104/text) améliore
+la correction prouvée du ML-KEM standard en modèle d'oracle aléatoire,
+mais ne donne pas cette borne pour R1 fixé.
+
+Une contre-lecture native datée du même jour confirme aussi que les
+résultats d'attaques particulières examinés ne majorent pas le meilleur
+avantage R1 aux ressources induites par la preuve. Les jeux natifs et
+leur budget physique restent donc des prémisses quantitatives ouvertes.
 
 Le moteur et les formats sont inchangés. **C01 concret reste ouvert.**
 

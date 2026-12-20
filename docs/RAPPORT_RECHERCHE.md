@@ -19,10 +19,24 @@ KeyGen, Encaps et Decaps entre la construction FO générique aux types
 R1 et le KEM mathématique R1 sous oracle partagé. La compilation passe
 84 obligations et un import indépendant en passe 9, avec codes de
 sortie nuls. Les identités de hachage et de rejet des deux modèles sont
-des prémisses ; le jeu `CCA.main` entier n'est pas prouvé. La tentative
-inachevée est conservée à part et exclue du rejeu. Ce résultat ne
-transfère aucune borne à SHA3/SHAKE fixées ni au binaire Rust.
+des prémisses. Un lemme supplémentaire vérifie l'égalité des deux jeux
+mathématiques `CCA.main` complets sous ces prémisses et le même oracle :
+38 obligations et un import indépendant de 4 obligations passent.
+Une preuve alternative passe séparément avec 39 et 3 obligations.
+La première tentative inachevée est conservée à part et exclue du rejeu.
+Ce résultat ne transfère aucune borne à SHA3/SHAKE fixées ni au binaire Rust.
 **C01 concret reste ouvert.**
+
+**20 décembre 2026 — contrôle des transferts de modèle.** Deux lecteurs
+locaux passent sur le source actuel. Le premier confirme que les appels
+de production concernés par l'ancien calcul multi-débit n'ont pas changé ;
+sa borne dépend d'une permutation aléatoire et ne vaut pas pour Keccak-f
+fixé. Le second rattache le certificat de correction idéal à l'actuel
+modèle R1 et démontre qu'une substitution statistique du vecteur complet
+issu des graines est trop lâche pour C01. Ce résultat porte sur la
+méthode de preuve, sans conclure à une faiblesse du KEM. La correction
+du R1 fixé demande un pont calculatoire ou une analyse directe ; les
+coûts complets de la réduction restent aussi ouverts.
 
 **10 décembre 2026 — sémantique bornée de l'échantillonnage.** Le
 [lot de rejeu](../research/reproducibility/c01_sampler/README.md) définit
