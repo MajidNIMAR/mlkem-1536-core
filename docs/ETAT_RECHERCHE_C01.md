@@ -27,6 +27,24 @@ finite R1 bound at degree 256, and the fixed seeded matrix needs a separate
 transfer. It changes neither the concrete C01 verdict nor R1's experimental
 status; see [the attack watch](VEILLE_ATTAQUES_2026.md).
 
+A further private, independently replayed screen examined three recent
+cryptanalytic works against the exact rank, modulus and noise dimensions.
+It reproduced the authors' published controls and checked the conditions
+under which their calculations apply. None supplies a validated finite
+attack cost for the running R1 construction or an upper bound on the
+adversary advantage needed by C01. The results are retained with source
+hashes and read-only verifiers; they are not security-bit estimates.
+
+A separate review checked two candidate routes from the ideal-oracle proof
+to the fixed SHA3/SHAKE construction. The general replacement of a public
+fixed function by an ideal oracle cannot give the small whole-interface
+gap needed here. A standard-model theorem for a deterministic encryption
+interface also has a premise that this R1 interface does not meet, while
+the re-encryption filter's functional rigidity can be established exactly.
+These are decisions about proof routes, not findings of a KEM break. A
+construction-specific numerical argument for the fixed functions and the
+adaptive game remains open.
+
 A local EasyCrypt replay now certifies the post-challenge expansion of the
 source CCA game into explicit adversary calls. A separate stopped-game
 instrumentation checks its Decaps counter invariant on terminating runs.

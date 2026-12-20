@@ -1,5 +1,17 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — contrôle contradictoire des voies C01.** Des capsules
+privées ont confronté plusieurs résultats récents de cryptanalyse aux
+dimensions et aux distributions de R1. Les calculs publiés ont été rejoués,
+leurs conditions d'application contrôlées et deux vérificateurs corrigés
+après une contre-lecture indépendante. Aucun résultat examiné ne donne un
+coût d'attaque fini validé pour le moteur exact ni le majorant d'avantage
+nécessaire à la preuve. Une autre revue établit une propriété fonctionnelle
+du filtre de réencapsulation, mais écarte deux transferts directs vers un
+argument de sécurité pour les fonctions fixées. Les résultats détaillés,
+leurs sources épinglées et les contrôles restent dans les capsules locales.
+Le moteur et ses formats n'ont pas changé. **C01 concret reste ouvert.**
+
 **20 décembre 2026 — reprise de C01.** Le rejeu des bornes FO
 conditionnelles confirme leurs calculs, sans fournir les avantages
 cryptographiques indépendants requis aux ressources composées. Une nouvelle

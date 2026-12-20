@@ -1,5 +1,23 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — vérification contradictoire des hypothèses C01
+
+Trois résultats récents de cryptanalyse ont été contrôlés contre les
+paramètres réels de R1. Les contrôles publiés par leurs auteurs ont été
+reproduits ; une grille expérimentale a été recalculée par une seconde
+lecture et les vérificateurs ont été rendus strictement en lecture seule.
+Les hypothèses des modèles étudiés ne décrivent pas entièrement la matrice
+et les fonctions fixées du moteur. Ces calculs ne fournissent donc ni
+attaque finie validée contre R1, ni borne supérieure de l'avantage adversaire.
+
+Une revue indépendante de deux voies de preuve pour les fonctions fixées
+confirme une propriété exacte du filtre de réencapsulation, mais relève
+des prémisses non satisfaites par l'interface actuelle. Ces conclusions
+concernent les voies de preuve, sans conclusion de faiblesse du KEM.
+Les dossiers détaillés sont conservés dans les capsules locales sous
+`artifacts/retained`. Aucun code, paramètre ni format n'a été changé.
+**C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — reprise de C01, couplage de la matrice
 
 Le calcul conditionnel FO et ses lecteurs de ressources ont été rejoués.
