@@ -131,8 +131,10 @@ en quatre vecteurs et un polynôme, ainsi que l'empaquetage des 13
 tirages utiles au cas de collision. `R1_N25_Total_Ideal.ec` achève le
 réordonnancement du tirage de table et la marginalisation des graines :
 `N25Total` et la liste idéale conditionnelle ont exactement la même
-probabilité d'événement. Son audit strict passe. Le dernier empaquetage
-probabiliste de cette liste vers le jeu typé `Ideal25` reste ouvert.
+probabilité d'événement. Son audit strict passe. `R1_N25_Typed_Bridge.ec`
+relie cette liste à la loi booléenne de cinq tirages typés, ou de trois
+tirages avec alias exacts lorsque les graines coïncident. Le raccord de
+cette loi au programme séquentiel `Ideal25` reste ouvert.
 
 `R1_FO_Phase_Contracts.ec` transporte universellement les certificats
 Hoare et de terminaison des deux phases aux deux prémisses du théorème
@@ -234,14 +236,19 @@ doit encore être raccordé en probabilité à cette somme ; la
 borne numérique n'est donc pas encore établie pour ce jeu.
 `R1_MGF_Byte25.ec` prouve que chaque bloc d'octets idéal donne la liste
 de CBD(3) attendue et identifie, point par point, le calcul du bruit
-sur 25 blocs avec celui sur leurs listes de coefficients. La loi jointe
-des cinq tirages et l'égalité de probabilité du jeu `ByteSignedArray`
-avec la loi `dcorrect12` restent à démontrer.
+sur 25 blocs avec celui sur leurs listes de coefficients.
+`R1_Product5_Algebra.ec` et `R1_MGF_Byte25_Prob.ec` prouvent la loi
+jointe des cinq tirages séquentiels et l'égalité, pour chaque coefficient,
+de `ByteSignedArray` avec le calcul CBD(3) sur ces tirages. Le lien de ce
+dernier calcul avec la loi `dcorrect12` reste à démontrer.
+`R1_MGF_Byte25_Event.ec` étend cette égalité à tout événement booléen
+sur un coefficient fixé. Sa capsule stricte et son audit passent ; la loi
+reste celle des 25 blocs idéaux et ne qualifie pas SHAKE fixée.
 `R1_MGF_Eval12.ec` établit en outre l'identité déterministe entre le
 coefficient de bruit signé calculé par les tableaux R1 et la somme des
 douze blocs de produits signés avec le terme additif. Son audit et sa
 capsule stricte passent. L'égalité de probabilité du programme complet
-reste une obligation séparée.
+avec la loi `dcorrect12` reste une obligation séparée.
 `R1_MGF_Rational_Tail.ec` compose la MGF de la loi abstraite et Markov
 bilatéral : `256 × Pr[|coefficient| > 1799] ≤ bound`, sous quatre égalités
 de moments atomiques et une comparaison rationnelle affichées. Le lecteur
@@ -250,6 +257,14 @@ retrouve le certificat run-004 et vérifie `δ_004 < 2^-310`. La preuve
 EasyCrypt et son audit passent strictement. Le contrôle arithmétique
 Python ne démontre pas les égalités atomiques dans EasyCrypt, et cette
 loi abstraite n'est pas encore rattachée au coefficient complet de R1.
+`R1_MGF_Symmetric_Moment.ec` prouve que les moments de CBD(3) et de son
+produit sont invariants sous `z ↦ 1/z`. Son corollaire n'exige donc que
+les deux moments à `z` et la comparaison rationnelle explicite pour la
+borne de queue abstraite. Un second corollaire remplace ces moments par
+leurs expressions finies déjà prouvées : seule la comparaison rationnelle
+reste alors en prémisse du théorème idéal. Le lecteur indépendant la
+recalcule au paramètre retenu. Cette preuve ne traite pas la loi du jeu
+complet ni les primitives fixées.
 `R1_MGF_Atomic_CBD.ec` prouve désormais dans EasyCrypt la formule finie
 à sept termes du moment de `dcbd 3` pour tout `z`. L'évaluation numérique
 spécialisée reste contrôlée par le calcul rationnel indépendant.

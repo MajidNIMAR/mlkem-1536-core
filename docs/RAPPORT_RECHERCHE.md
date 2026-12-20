@@ -1,5 +1,23 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — chaîne de loi idéale approfondie.** Le rejeu strict
+relie désormais la table idéale à une liste conditionnelle puis aux
+tirages typés, en conservant la branche de collision. Un autre certificat
+relie, par coefficient, le programme séquentiel des 25 blocs d'octets
+idéaux au calcul sur cinq tirages CBD(3), pour tout événement sur ce
+coefficient. L'identité déterministe de ce
+calcul avec la somme signée de douze blocs est prouvée. La loi abstraite
+de cette somme dispose d'une borne MGF conditionnelle, dont les moments
+sont formalisés et dont la comparaison rationnelle est vérifiée par un
+lecteur exact. Le passage final de la loi des cinq tirages à la somme
+abstraite, celui du jeu typé au programme `Ideal25`, les primitives
+fixes et les avantages aux ressources induites restent ouverts.
+**C01 concret reste ouvert.**
+
+Le rejeu public FO du commit `ec27f09` a réussi intégralement, avec les
+quatre autres contrôles CI. Ce résultat valide la reproductibilité du
+dossier conditionnel publié ; il ne ferme pas ses hypothèses ouvertes.
+
 **20 décembre 2026 — borne source FO reliée à la queue idéale.** Une
 égalité EasyCrypt auditée identifie la marginale de bruit du jeu honnête
 FO à celle de `BadAlone`, sous `G` idéal et sans prémisse de loi sur
@@ -12,15 +30,18 @@ est `393227·(tail_bound+2^-256+eps_N)` ; `tail_bound` est une prémisse
 explicite sur la queue signée et `eps_N` celle d'un jeu à 25 sorties avec
 budgets et admissibilité déclarés. Le lecteur rationnel recalcule
 `δ_004<2^-310` et l'arithmétique qui donnerait, **dans le modèle idéal**,
-une contribution de correction `<2^-237`. Il ne prouve pas l'inégalité
-MGF dans EasyCrypt. Les termes CPA, rejet, ressources, passage aux
+une contribution de correction `<2^-237`. EasyCrypt prouve l'inégalité
+MGF pour la loi abstraite sous la comparaison rationnelle explicite,
+vérifiée par le lecteur exact hors du système. Les termes CPA, rejet,
+ressources, passage aux
 fonctions fixées et rattachement au Rust exact demeurent distincts.
 **C01 concret reste ouvert.**
 
 Une preuve séparée instancie le calendrier exact des 25 requêtes à un
 oracle `N` idéal indexé par graine et nonce, et égale ses représentations
-paresseuse et totale. La projection de cette table totale vers le jeu de
-25 sorties est encore étudiée. Les opérateurs `kg_expand` et `noise_poly`
+paresseuse et totale. Sa projection vers la liste conditionnelle et les
+tirages typés est maintenant prouvée ; le raccord séquentiel au jeu
+`Ideal25` est encore étudié. Les opérateurs `kg_expand` et `noise_poly`
 du théorème composé restent des interfaces mathématiques ; le nom
 `Fixed25` ne constitue pas une preuve pour SHAKE fixé. Une revue privée
 des voies à fonctions fixées confirme que la borne idéale ne fournit

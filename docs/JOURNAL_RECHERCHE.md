@@ -1,5 +1,37 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — événement sur un coefficient idéal et rejeu public
+
+Une capsule EasyCrypt stricte et auditée transporte tout événement booléen
+sur un coefficient du programme à 25 blocs idéaux vers le calcul à cinq
+tirages CBD(3). Son lecteur indépendant passe. Le rejeu public de la
+preuve FO conditionnelle, après correction de l'isolation des imports,
+est entièrement vert sur GitHub au commit `ec27f09`. La loi à douze blocs
+et le transfert aux primitives fixées restent à établir ; **C01 concret
+reste ouvert.**
+
+## 20 décembre 2026 — loi typée et coefficient du programme idéal
+
+Une capsule EasyCrypt stricte et auditée rattache la liste conditionnelle
+du jeu à 25 sorties à la loi de tirages typés ; les deux branches de
+collision et leurs alias sont conservés. Une autre capsule prouve que le
+programme séquentiel des 25 blocs d'octets idéaux a, pour chaque
+coefficient, la loi du calcul sur cinq tirages CBD(3). Leurs lecteurs
+indépendants passent. L'égalité du premier résultat avec le programme
+`Ideal25` et celle du second avec la loi abstraite à douze blocs sont
+encore ouvertes. **C01 concret reste ouvert.**
+
+## 20 décembre 2026 — symétrie des moments de bruit idéaux
+
+Une capsule EasyCrypt stricte et auditée prouve que les moments du CBD(3)
+et du produit de deux CBD(3) sont identiques aux paramètres `z` et `1/z`.
+Le certificat de queue abstrait n'exige plus que deux égalités de moments
+atomiques, avec la comparaison rationnelle toujours explicite. Un second
+corollaire remplace ces moments par leurs expressions finies prouvées ; le
+lecteur exact recalcule la comparaison au point retenu. Le lecteur de la
+capsule passe. La loi du jeu complet et les fonctions fixées restent
+à raccorder ; **C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — loi du jeu idéal à 25 sorties
 
 Une capsule EasyCrypt stricte et auditée prouve l'égalité exacte entre

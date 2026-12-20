@@ -1,28 +1,37 @@
 # Current research scope and the conditional C01 argument
 
-An audited source bridge now maps one 192-byte ideal sampler block to
-256 independent CBD(3) coefficients and identifies the full 25-block
-noise calculation with its coefficient-list image, pointwise. The joint
-five-draw law and its probability equality with `ByteSignedArray` remain
-open; this source result alone does not establish a correction bound.
+An audited source bridge maps one 192-byte ideal sampler block to
+256 independent CBD(3) coefficients. A further strict, audited capsule
+proves that the sequential 25-block ideal byte program has, at each
+coefficient, exactly the law of the five-draw CBD(3) calculation, including
+the probability of every Boolean event on that coefficient. The
+deterministic R1 coefficient calculation is also identified with twelve
+signed product blocks and an additive term. The probability law of that
+five-draw calculation as the abstract twelve-block sum remains open.
+
+A separate strict, audited chain equates the total-function 25-output
+event with a conditional list game, then equates that list event with
+the typed 25/13-draw law. The exact collision aliases are retained and
+no uniformity of the key-expansion seed is assumed. The final typed-law
+link to the sequential `Ideal25` program remains open.
 
 A strict, audited theorem now shows that twelve independent ideal CBD(3)
 polynomial pairs plus the independent additive CBD(3) term have exactly
 the abstract coefficient law used by the rational tail. The remaining
-mathematical link is the whole 25-byte-block game's joint probability law.
+mathematical link is the probability law from the five-draw coefficient
+calculation to that twelve-block sum.
 Fixed SHAKE and native cryptographic advantages remain
 separate obligations. **Concrete C01 remains open.**
 
-An audited strict theorem now derives a two-sided tail bound for the
+An audited strict theorem derives a two-sided tail bound for the
 **abstract** law of 3,072 independent CBD(3) products and one independent
-CBD(3) term. Its four atomic moment equalities and exact rational comparison
-remain visible premises in EasyCrypt. An independent Python checker enumerates
-the 64 six-bit inputs, recomputes the moments as fractions, matches the
-run-004 certificate, and verifies its `delta_004 < 2^-310` diagnostic.
-A further strict lemma proves the seven-mass CBD(3) moment formula for
-arbitrary `z`. Another strict lemma expands the product CBD(3) moment
-to a finite nested expression for arbitrary `z`. Their rational
-specialization is still checked independently in Python.
+CBD(3) term. New strict symmetry lemmas and finite moment expansions reduce
+its premises to a displayed rational comparison and `z >= 1`. An independent
+Python checker enumerates the 64 six-bit inputs, recomputes the moments
+as exact fractions, matches the run-004 certificate, and verifies
+`delta_004 < 2^-310` at the selected point. The EasyCrypt corollary keeps
+the rational comparison as an explicit premise; the reader checks it
+outside EasyCrypt.
 The theorem does not yet identify that abstract law with the complete R1
 coefficient distribution, nor transfer it to fixed SHAKE. **C01 concrete
 remains open.**

@@ -1,0 +1,5 @@
+require import R1_MGF_Symmetric_Moment.
+print R1_MGF_Symmetric_Moment.cbd3_inverse_moment.
+print R1_MGF_Symmetric_Moment.cbd3_product_inverse_moment.
+print R1_MGF_Symmetric_Moment.abstract_tail_from_two_atom_moments.
+print R1_MGF_Symmetric_Moment.abstract_tail_from_finite_moment_bound.

@@ -1,5 +1,36 @@
 # Selected verification and test record
 
+`R1_MGF_Byte25_Event` and its import audit passed strict EasyCrypt replay
+in a sealed capsule, and its independent verifier passed. For any one
+coefficient and any Boolean event, it equates the 25-block ideal byte
+program's probability with the five-draw CBD(3) calculation's law.
+It does not itself establish that law as the twelve-block abstract law.
+
+Public CI run `50664768175` for commit `ec27f09` completed successfully:
+the conditional FO proof replay and all four other jobs passed. This
+confirms the isolated `DistrExtras.ec` import fix in the published tree.
+
+`R1_N25_Typed_Bridge` and its import audit passed strict EasyCrypt replay
+in a sealed capsule, and the capsule verifier passed. It identifies the
+conditional 25/13-item list event with the typed draw law, including exact
+aliasing on seed collision. The sequential `Ideal25` program link remains
+open.
+
+`R1_Product5_Algebra`, `R1_MGF_Byte25_Prob` and their import audit passed
+strict EasyCrypt replay in a sealed capsule, and its independent verifier
+passed. The theorem gives exact per-coefficient equality between the
+25-block ideal byte program and the five-draw CBD(3) calculation. The law
+of that calculation as `dcorrect12` is a separate open bridge.
+
+`R1_MGF_Symmetric_Moment` and its import audit passed strict EasyCrypt
+compilation in a sealed capsule, and the independent verifier passed. Its
+corollary reduces the abstract tail theorem from four atomic moment
+equalities to two; a second corollary substitutes the already proved finite
+moment expressions, retaining only the explicit rational comparison in
+the ideal theorem. The exact-fraction reader checks it at the selected
+point. This does not establish the full R1 byte-game law or any
+fixed-function bound.
+
 `R1_N25_Total_Ideal` and its import audit passed strict EasyCrypt replay
 in a sealed capsule, and the independent verifier passed. The theorem
 equates the total-function 25-output bad-noise probability to a conditional
