@@ -14,6 +14,8 @@ python -I -S -B research/reproducibility/c01_rust_codec/verify.py
 
 The checker pins both Rust source files, all nine local EasyCrypt PKE and
 codec dependencies, and the public NTT and KEM control readers. It checks
+the EasyCrypt text pins after normalizing CRLF to Git's LF representation;
+Rust and Python source pins use their exact bytes. It checks
 every `u32` quotient input through an interval argument, all canonical
 inputs to the 5-bit and 1-bit quantizers, and the bit-position mapping for
 all 256-coefficient arrays at widths 13, 5 and 1. It also reruns the public

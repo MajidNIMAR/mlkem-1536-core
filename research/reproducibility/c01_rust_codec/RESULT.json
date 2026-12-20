@@ -4,7 +4,7 @@
     "crates/kem1536/src/dev_kem.rs": "8c4a307103bb1338344986e2426c1ae5d8b04a5bcd614a2842b99dec495c0a28",
     "crates/kem1536/src/engine_poly.rs": "3de875c98b9dfd2d511d3774d263da24fdcfe03e917a90bbb6bcadd540a175b0",
     "research/reproducibility/c01_fo/R1_PKE_Codec_Semantics.ec": "ed110ea47fa118b0777cf5cc3073cc5bf42cf306761661d6df50c7fc08408918",
-    "research/reproducibility/c01_fo/R1_ByteCodec.ec": "35ff9bbf35d11ffc53e7fd6123ed6b39992a7787988d1abd575c7d2c57e54931",
+    "research/reproducibility/c01_fo/R1_ByteCodec.ec": "5623ec270534e2cc6c907655b922c8e5a6e49dd18ad02614fbd679d733d2f4ad",
     "research/reproducibility/c01_fo/R1_Quantize.ec": "529575e9769a3ba2a98520aecc8ffe4000379a448fbe1d89721598743726a652",
     "research/reproducibility/c01_fo/R1_Ring.ec": "81f79789c5cd38a2169553aeffb206c38a4b8cb384c3e7eb77804def5194f847",
     "research/reproducibility/c01_fo/R1_PKE_Algebra.ec": "2ee7358f54f46964bb31e0e5ae674c830d9c4244cddedaa6027fd2d555bbb433",

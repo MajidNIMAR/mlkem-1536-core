@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "local_source_commit": "f4a5787cb41c175b426cafa61616cb829918d6a3",
+  "local_source_commit": "ddadb7b7e9e67c08396d435f80b3cfb4e0fbd378",
   "profile": "KEM1536-DEV-Q7681-R1",
   "excluded_paths": [
     "AGENTS.md",
@@ -347,10 +347,10 @@
     "research/reproducibility/c01_matrix_game/RESULT.json": "afe8aed83b8f95e9098c5d4c48c9e2cbdc79e7408a112afadff09325909ad272",
     "research/reproducibility/c01_matrix_game/verify.py": "e125b40dd2caae19c220f4e0f9fc413f45285cb574c0cd6deaf0ef7e5866bed2",
     "research/reproducibility/c01_rust_codec/PROOF.md": "dc9e7579387b0222dae071aef4c106ab7910eb9e544f0108f32d932dc4d1cd18",
-    "research/reproducibility/c01_rust_codec/README.md": "a4d78601e71e1917b00b07b2a2a86ac58f99302f1cfa84e701296026acc8ae78",
+    "research/reproducibility/c01_rust_codec/README.md": "474a22d6039c205f245a3627b28e60de260e71a6b63a93fb927f479c8198b0e0",
     "research/reproducibility/c01_rust_codec/REPORT.md": "d4b11d3ec88aa7485c07288c60bf55a00877241b03a2169e0cbda1aa72f69489",
-    "research/reproducibility/c01_rust_codec/RESULT.json": "014393868237e9b5168f1353e0750c0ae96a6416bd834a3994cffc649d2fd990",
-    "research/reproducibility/c01_rust_codec/verify.py": "42487cf92f6f780e2027ef3eb39da1c291f975fe5317b71b59916c045d421ed4",
+    "research/reproducibility/c01_rust_codec/RESULT.json": "14678dc8217730b46c9b20ad6536de31cb34bc6278b0f6eb67813e4919d05640",
+    "research/reproducibility/c01_rust_codec/verify.py": "66b50ea0f8f01b311408feea4bb141b51321339c5c8a879a831dd81f4c3576f7",
     "research/reproducibility/c01_rust_ntt/PROOF.md": "7351a0291fc0d99096e5b2943efafca2b128fe306ebe5327b74d980205f55a8f",
     "research/reproducibility/c01_rust_ntt/README.md": "14ea9f303ab2b9ca9345e6b2c3504b866c3d658c734378f956108f0fb150cfda",
     "research/reproducibility/c01_rust_ntt/REPORT.md": "ed471e3c7a54988d9a1ef6f74395b6a4e6b81e3114e5303899c22e40793ffdb7",
@@ -3006,10 +3006,10 @@
     "research/reproducibility/c01_matrix_game/RESULT.json": "afe8aed83b8f95e9098c5d4c48c9e2cbdc79e7408a112afadff09325909ad272",
     "research/reproducibility/c01_matrix_game/verify.py": "e125b40dd2caae19c220f4e0f9fc413f45285cb574c0cd6deaf0ef7e5866bed2",
     "research/reproducibility/c01_rust_codec/PROOF.md": "dc9e7579387b0222dae071aef4c106ab7910eb9e544f0108f32d932dc4d1cd18",
-    "research/reproducibility/c01_rust_codec/README.md": "a4d78601e71e1917b00b07b2a2a86ac58f99302f1cfa84e701296026acc8ae78",
+    "research/reproducibility/c01_rust_codec/README.md": "474a22d6039c205f245a3627b28e60de260e71a6b63a93fb927f479c8198b0e0",
     "research/reproducibility/c01_rust_codec/REPORT.md": "d4b11d3ec88aa7485c07288c60bf55a00877241b03a2169e0cbda1aa72f69489",
-    "research/reproducibility/c01_rust_codec/RESULT.json": "014393868237e9b5168f1353e0750c0ae96a6416bd834a3994cffc649d2fd990",
-    "research/reproducibility/c01_rust_codec/verify.py": "42487cf92f6f780e2027ef3eb39da1c291f975fe5317b71b59916c045d421ed4",
+    "research/reproducibility/c01_rust_codec/RESULT.json": "14678dc8217730b46c9b20ad6536de31cb34bc6278b0f6eb67813e4919d05640",
+    "research/reproducibility/c01_rust_codec/verify.py": "66b50ea0f8f01b311408feea4bb141b51321339c5c8a879a831dd81f4c3576f7",
     "research/reproducibility/c01_rust_ntt/PROOF.md": "7351a0291fc0d99096e5b2943efafca2b128fe306ebe5327b74d980205f55a8f",
     "research/reproducibility/c01_rust_ntt/README.md": "14ea9f303ab2b9ca9345e6b2c3504b866c3d658c734378f956108f0fb150cfda",
     "research/reproducibility/c01_rust_ntt/REPORT.md": "ed471e3c7a54988d9a1ef6f74395b6a4e6b81e3114e5303899c22e40793ffdb7",
@@ -5334,5 +5334,5 @@
     "vectors/nist-acvp/ML-KEM-keyGen-FIPS203/prompt.json": "3f9ce34f6c836c77958bad2729e837c3b213f44ac36c3065976e7acca6389523",
     "vectors/nist-acvp/NIST-NOTICE.txt": "5cf49b45a3eb4bee05d9491dbd05af1ceae4adf5f0ca59890e633469cb1f8156"
   },
-  "previous_public_commit": "c27ecdb7214980dad45e459670a924d750a7c706"
+  "previous_public_commit": "dec4527c1c942b93bfb90e18b9ea8e311c1ae833"
 }
