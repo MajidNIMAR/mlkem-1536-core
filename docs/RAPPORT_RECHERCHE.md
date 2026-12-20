@@ -1,5 +1,18 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — borne de préphase dans un modèle de traces R1.** Une
+capsule privée, rejouée et contre-lue indépendamment, vérifie avec 420
+obligations EasyCrypt et 7 obligations d'audit le déplacement du tirage
+du message de défi et l'égalité des sorties hors rencontre du chiffré
+du défi dans une trace R1 typée à fonction `G` idéale totale. Elle donne
+une borne ponctuelle « correction + longueur de prétrace / `2^256` »
+pour une clé, une fonction et une prétrace fixées. Les transitions de
+l'adversaire y sont des opérateurs déterministes abstraits. Le résultat
+ne démontre ni sa réification en adversaire probabiliste du jeu CCA
+source, ni une borne de probabilité du mauvais événement dans le jeu
+complet. Son clone d'oracle est distinct du lot public et aucune
+composition directe n'est revendiquée. **C01 concret reste ouvert.**
+
 **20 décembre 2026 — comptage du jeu CCA d'origine.** Une capsule privée
 rejouée et contre-lue indépendamment relie exactement le jeu CCA formel à
 sa version instrumentée : celle-ci compte chaque appel de décapsulation,

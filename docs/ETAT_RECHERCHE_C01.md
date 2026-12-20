@@ -69,6 +69,17 @@ neither a total `q_D` cap for an unrestricted adversary nor a probability
 of cap overflow. It does not transfer the stopped-game bound to the
 original game or close concrete C01.
 
+A separately sealed and independently reviewed private trace model fixes
+the R1 mathematical PKE and a total ideal `G`. It proves challenge-message
+sampling commutation, equality of direct and blocked prephase outputs away
+from a prechallenge ciphertext encounter, and a pointwise encounter bound
+of correctness error plus `pre_fuel/2^256`. Its abstract transitions are
+deterministic and capped by trace length. It neither reifies the arbitrary
+probabilistic source-game adversary nor bounds the whole-game bad-event
+probability. Its eager-oracle clone is distinct from the published clone,
+so this result is not composed into the source CCA theorem. Concrete C01
+remains open.
+
 ## Reprise du 20 décembre 2026 — matrice et bornes concrètes
 
 Le rejeu du calcul FO conditionnel et des deux lecteurs de prémisses et de

@@ -1,5 +1,16 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — préphase sur traces R1 typées
+
+Une capsule privée scellée et contre-lue passe 420 obligations EasyCrypt
+et 7 obligations d'audit. Elle raccorde les deux ordres du tirage du
+message de défi dans un modèle de traces R1 déterministe et établit une
+égalité hors rencontre pré-défi, avec une borne ponctuelle fondée sur
+la correction et la longueur de trace. Le lien avec l'adversaire
+probabiliste du jeu CCA source et la probabilité globale de cette
+rencontre ne sont pas prouvés ; la tentative de borne de programme est
+conservée séparément comme inachevée. **C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — compteur du jeu CCA non arrêté
 
 Une instrumentation fantôme du jeu source CCA compte les appels Decaps
