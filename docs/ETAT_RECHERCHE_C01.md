@@ -17,6 +17,34 @@ the resource-indexed PKE and rejection assumptions, a fixed SHA3/SHAKE
 bound, or security of the executed Rust engine. **Concrete C01 remains
 open.**
 
+An independently replayed cross-clone CCA equality preserves the same
+mathematical `R1OracleKEM` and adaptive adversary while coupling the two
+ideal-oracle states. A second theorem carries the source-game gap to the
+codec clone's `FO_K` challenger under explicit public-key-hash and
+rejection identities. This settles a game-alignment obligation only;
+the FO theorem's H-query contract and numerical premises remain open.
+The codec-clone H-counter now has a replayed wrapper rule: prephase and
+postphase Hoare caps imply the exact `CountH` cap required by FO when
+their sum fits. These caps and termination conditions must still be
+certified for the adversary class under analysis; no universal cap is
+inferred from the wrapper alone.
+Two further imported lemmas lift these rules universally for the same
+two-stage adversary: certified phase contracts and their sum imply the
+FO H-query premise, and universal phase termination implies the FO
+wrapper's two-oracle termination premise. The phase certificates are
+still assumptions, and the original Decaps cap is separate.
+
+An independently import-checked theorem now applies the full classical
+FO inequality to the codec clone's challenger and composes it with the
+source-game hop. Its right side retains the two CPA biases, four
+correctness probabilities, rejection PRF gap, message-domain term,
+honest correction probability, prechallenge hit and Decaps-log
+overflow. The H cap is 65,536 in this clone, while the prechallenge
+Decaps cap is a separate parameter. No induced cryptographic advantage
+or seeded correction probability is numerically established here.
+The fixed-function and executed-program transfers remain unproved.
+**Concrete C01 remains open.**
+
 A separate review of the fixed-function route found no noncircular,
 resource-indexed reduction from these ideal-source results to R1 with
 SHA3/SHAKE fixed. This is a proof boundary, not an observed break or a

@@ -1,5 +1,46 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — composition de la borne FO et du jeu source
+
+La borne classique de `conclusion_fo_mlkem` a été appliquée au challenger
+`FO_K` pertinent, puis composée avec le saut pré-défi contrôlé. Les huit
+contributions FO et les trois termes du jeu source figurent sans valeur
+substituée dans l'énoncé EasyCrypt. Le rejeu source et l'audit d'import
+passent 155/4 obligations, avec capsule scellée. Cette preuve relie
+deux pans auparavant séparés ; ses contrats et avantages cryptographiques
+restent à établir pour les ressources et fonctions réelles. **C01
+concret reste ouvert.**
+
+## 20 décembre 2026 — levée des contrats universels des phases
+
+La composition FO gardait deux prémisses universelles sur `guess`.
+Deux lemmes vérifiés (60/5 obligations) les déduisent désormais des
+contrats correspondants de `pre` et `post` pour le même adversaire et
+le type exact d'oracle. La somme des plafonds H reste une condition et
+aucun plafond n'est déduit pour un adversaire sans certificat.
+La capsule est scellée ; **C01 concret reste ouvert.**
+
+## 20 décembre 2026 — composition du budget H du clone codec
+
+Le compteur direct H utilisé par le théorème FO a été raccordé à
+`TwoStageAdv` et à `PrephaseEnvelope(A)` du clone `Codec`. Trois règles
+vérifiées composent les contrats des deux phases et leur terminaison ;
+une quatrième instancie le type à deux oracles de FO.
+le plafond final demeure conditionné aux plafonds Hoare donnés pour
+l'adversaire et à leur somme. La capsule a passé la preuve EasyCrypt
+et l'audit d'import 77/7, puis son vérificateur scellé. Ce raccord
+élimine une ambiguïté de clone et ne ferme pas C01 concret.
+
+## 20 décembre 2026 — raccord des clones CCA au challenger FO_K
+
+Les clones FO `Explicit` et `Codec` ont été couplés dans EasyCrypt avec
+leurs oracles propres, sans assimiler le PKE plafonné au PKE mathématique
+total. Sous deux identités explicites de hachage et de rejet, la borne
+du saut source cible maintenant le challenger `FO_K` du clone `Codec`.
+Les preuves et audits passent 53/6 puis 54/4 obligations ; les capsules
+ont été contre-vérifiées. L'application du théorème FO complet attend
+son compteur H et ses prémisses chiffrées. **C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — saut CCA source composé sous dérivation idéale
 
 Le pont entre le mauvais événement CCA et le journal Decaps pré-défi,

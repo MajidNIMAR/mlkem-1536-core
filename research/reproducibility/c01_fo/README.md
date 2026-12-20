@@ -24,6 +24,34 @@ probabiliste des échantillonneurs déclarés, les avantages aux ressources
 induites, les fonctions SHA3/SHAKE fixées et le programme Rust restent
 à justifier. **C01 concret reste ouvert.**
 
+Le rejeu vérifie également l'égalité des deux challengers CCA des clones
+`Explicit` et `Codec`, puis transporte la borne du jeu source jusqu'au
+challenger exact `FO_K` du clone `Codec` sous les identités de hachage de
+clé publique et de rejet écrites comme prémisses. Trois autres lemmes
+contrôlent le compteur H de ce clone : les contrats Hoare des phases
+`pre` et `post` impliquent le plafond FO lorsque leur somme le respecte,
+et leur terminaison implique celle de l'enveloppe, y compris au type à
+deux oracles exact du théorème. Les contrats des
+phases, les coûts des réductions et leurs avantages restent à établir.
+
+`R1_Source_FO_FullBound.ec` importe et applique réellement le théorème
+`conclusion_fo_mlkem` au challenger du clone `Codec`, avec l'enveloppe
+du même adversaire à deux phases. Le théorème `source_fo_full_conditional`
+conserve les huit contributions de FO et les trois termes du saut du
+jeu source ; son audit d'import les affiche en entier. La preuve source
+a passé 155/155 obligations et l'audit 4/4 dans une capsule scellée.
+Le plafond H du clone vaut 65 536, tandis que le plafond Decaps pré-défi
+du saut source reste un paramètre séparé. Les hypothèses de ressources,
+les avantages cryptographiques et le passage aux fonctions fixées
+demeurent ouverts. **C01 concret n'est pas fermé par ce théorème.**
+
+`R1_FO_Phase_Contracts.ec` transporte universellement les certificats
+Hoare et de terminaison des deux phases aux deux prémisses du théorème
+FO pour le même adversaire. Son audit d'import et la source passent
+5/5 et 60/60 obligations. Les certificats des phases restent des
+hypothèses à vérifier pour la classe d'adversaires concernée ; le
+plafond Decaps n'est pas remplacé par le plafond H.
+
 Ce lot rejoue la preuve générique FO publiée par [Almeida et al.](https://eprint.iacr.org/2024/843), puis vérifie des adaptateurs pour le profil expérimental R1 : tailles et types, algèbre de la PKE, codecs 13/5/1 bits et énumération bornée des messages. Les audits importent les théorèmes depuis un second fichier : cette étape détecte notamment une preuve laissée ouverte à la fin d'un clone. Le modèle de traces à deux phases ancien reste séparé du jeu FO source ; le nouveau raccord du jeu source à une préphase abstraite est décrit ci-dessous.
 
 Le script compile aussi le [contrôle KEM R1](../c01_kem_control/README.md),

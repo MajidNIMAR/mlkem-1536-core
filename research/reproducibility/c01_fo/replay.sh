@@ -30,6 +30,10 @@ for name in R1_Source_Composition_Partial R1_Source_Composition_Full Audit_R1_So
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
+for name in R1_Cross_Clone_CCA Audit_R1_Cross_Clone_CCA R1_Source_To_FO_K Audit_R1_Source_To_FO_K R1_Codec_Prephase_Budget Audit_R1_Codec_Prephase_Budget R1_Source_FO_Composition R1_Source_FO_FullBound Audit_R1_Source_FO_FullBound R1_FO_Phase_Contracts Audit_R1_FO_Phase_Contracts; do
+  cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
 for name in R1_KEM_Control Audit_R1_KEM_Control; do
   cp "$kem_here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$kem_here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
@@ -429,3 +433,107 @@ if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unexpected .eco cache after source composition replay' >&2; exit 1
 fi
 echo 'PASS conditional source-game gap under total ideal G; concrete C01 remains open'
+
+for name in R1_Cross_Clone_CCA Audit_R1_Cross_Clone_CCA R1_Source_To_FO_K Audit_R1_Source_To_FO_K; do
+  log="$workdir/$name-fo-link.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+for name in cca_same_oracle cca_clone_oracles cca_cross_clone_prob; do
+  grep -q "^lemma $name:" "$workdir/Audit_R1_Cross_Clone_CCA-fo-link.log"
+done
+grep -q '^lemma source_gap_to_fo_k:' "$workdir/Audit_R1_Source_To_FO_K-fo-link.log"
+if grep -q '^axiom ' "$workdir/Audit_R1_Cross_Clone_CCA-fo-link.log" "$workdir/Audit_R1_Source_To_FO_K-fo-link.log"; then
+  echo 'unexpected axiom in FO game-link audit' >&2; exit 1
+fi
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after FO game-link replay' >&2; exit 1
+fi
+echo 'PASS source-game hop to cloned FO_K challenger under explicit identities; concrete C01 remains open'
+
+for name in R1_Codec_Prephase_Budget Audit_R1_Codec_Prephase_Budget; do
+  log="$workdir/$name-codec-budget.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+for name in codec_wrapper_count codec_wrapper_lossless codec_wrapper_cap codec_wrapper_lossless_x2; do
+  grep -q "^lemma $name:" "$workdir/Audit_R1_Codec_Prephase_Budget-codec-budget.log" || {
+    echo "missing codec H-budget lemma: $name" >&2; exit 1
+  }
+done
+if grep -q '^axiom ' "$workdir/Audit_R1_Codec_Prephase_Budget-codec-budget.log"; then
+  echo 'unexpected axiom in codec H-budget audit' >&2; exit 1
+fi
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after codec H-budget replay' >&2; exit 1
+fi
+echo 'PASS conditional codec-clone direct-H query budget; concrete C01 remains open'
+
+for name in R1_Source_FO_Composition R1_Source_FO_FullBound Audit_R1_Source_FO_FullBound; do
+  log="$workdir/$name-full-fo.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+grep -q '^lemma source_fo_full_conditional:' "$workdir/Audit_R1_Source_FO_FullBound-full-fo.log"
+if grep -q '^axiom ' "$workdir/Audit_R1_Source_FO_FullBound-full-fo.log"; then
+  echo 'unexpected axiom in complete conditional FO audit' >&2; exit 1
+fi
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after complete conditional FO replay' >&2; exit 1
+fi
+echo 'PASS complete conditional source-to-FO bound; concrete C01 remains open'
+
+for name in R1_FO_Phase_Contracts Audit_R1_FO_Phase_Contracts; do
+  log="$workdir/$name-phase-contracts.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+grep -q '^lemma fo_count_from_phase_contracts:' "$workdir/Audit_R1_FO_Phase_Contracts-phase-contracts.log"
+grep -q '^lemma fo_lossless_from_phase_contracts:' "$workdir/Audit_R1_FO_Phase_Contracts-phase-contracts.log"
+if grep -q '^axiom ' "$workdir/Audit_R1_FO_Phase_Contracts-phase-contracts.log"; then
+  echo 'unexpected axiom in FO phase-contract audit' >&2; exit 1
+fi
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after FO phase-contract replay' >&2; exit 1
+fi
+echo 'PASS universal two-phase-to-FO contracts; concrete C01 remains open'

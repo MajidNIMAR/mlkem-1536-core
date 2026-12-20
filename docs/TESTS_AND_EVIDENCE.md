@@ -1,5 +1,17 @@
 # Selected verification and test record
 
+The sealed full source-to-FO capsule passed 155/155 EasyCrypt source
+obligations and 4/4 import-audit obligations. It calls the imported FO
+theorem on the codec clone's `PrephaseEnvelope(A)` and keeps its eight
+contributions plus the three source-hop terms. The public replay includes
+the proof files and expected-lemma checks. All cryptographic advantage
+and resource premises remain conditional; concrete C01 remains open.
+
+The universal phase-contract lift passed 60/60 source and 5/5 import
+obligations in a sealed capsule. It derives the FO H-query and two-oracle
+termination wrapper premises from matching certified pre/post contracts;
+the certificates are not supplied for arbitrary adversaries.
+
 The sealed source-game composition capsule passed 65/65 EasyCrypt
 obligations and 5/5 independent import-audit obligations. Its SHA-256
 manifest and 88 pinned local EasyCrypt imports passed a separate
@@ -669,3 +681,10 @@ concrete C01 remains open.
 - Resistance evaluations are reported here only by their scope, budgeted
   status and inference limits. They do not establish a general hardness
   bound. R1 is experimental and concrete C01 remains open.
+
+The codec-clone direct-H wrapper budget has a sealed, independently
+checked source/audit capsule (77/77 and 7/7 obligations). The public
+FO replay now includes both proof files and checks all four imported
+lemmas. Its Hoare phase caps and termination hypotheses remain explicit;
+this is not a numerical C01 security result.
+

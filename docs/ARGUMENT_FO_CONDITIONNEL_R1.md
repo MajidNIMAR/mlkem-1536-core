@@ -46,10 +46,48 @@ explicitement la terminaison de `A.pre` et `A.post` pour les oracles
 admissibles, ainsi que celle de l'appel concret `UnblockedBad.W.post`.
 Il n'impose pas de plafond déterministe : le risque de dépassement est
 conservé dans le membre droit. Il s'agit d'une borne de **saut de jeu**,
-pas de l'avantage IND-CCA final ; le théorème FO et ses hypothèses
-quantitatives doivent encore être composés sans perte cachée.
+pas de l'avantage IND-CCA final. La composition formelle avec le théorème
+FO apparaît ci-dessous ; ses hypothèses quantitatives restent ouvertes.
 `R1HonestCorr` utilise toujours des échantillonneurs déclarés sans loi
 probabiliste qui permettrait d'importer directement `δ_004`.
+
+## Composition vérifiée avec le théorème FO complet
+
+Le théorème EasyCrypt `source_fo_full_conditional` du
+[rejeu FO](../research/reproducibility/c01_fo/README.md) applique
+maintenant `conclusion_fo_mlkem(PrephaseEnvelope(A))` au clone `Codec`
+dont les codecs et la PKE mathématique sont définis. Il établit,
+sous toutes ses prémisses écrites dans le fichier source :
+
+```text
+|Pr[FullPre(A).res] - 1/2|
+  ≤ F_FO(A, q_H=65536) + Pr[R1HonestCorr.corr]
+    + cap/2^256 + Pr[R1PreHitGame.|qs|>cap].
+```
+
+`F_FO` désigne exactement les huit contributions affichées dans le
+théorème et son audit : deux biais CPA avec coefficient 2, trois
+probabilités de correction avec coefficient `2q_H+3`, une quatrième
+probabilité de correction, l'écart PRF du rejet, et le terme de domaine
+des messages `2(2q_H+2) ε_msg`. Les hypothèses portent sur le compteur H
+pour tous les oracles admissibles, la terminaison, les identités de
+hachage de clé publique et de rejet, et les restrictions de module de
+l'adversaire. `cap` borne seulement la liste Decaps pré-défi dans le
+terme de débordement ; il n'est pas le compteur H. La règle de budget
+du clone `Codec` permet d'obtenir le contrat H depuis des certificats
+Hoare des deux phases, mais ces certificats restent à fournir pour la
+classe d'adversaires étudiée.
+Deux lemmes universels supplémentaires prouvent aussi le passage de ces
+certificats aux deux prémisses `guess` exactes de FO pour le même
+adversaire, y compris le type à deux oracles. Leur preuve et leur audit
+d'import passent 60/60 et 5/5 obligations. Cela ne fournit pas les
+certificats des phases eux-mêmes ni un avantage numérique.
+
+La preuve source a passé 155/155 obligations et son audit d'import 4/4.
+Elle ne donne aucune valeur aux avantages CPA, correction et PRF induits,
+ne prouve pas la loi des échantillonneurs seedés, ni le passage du modèle
+à `G` idéal vers SHA3/SHAKE fixées et le binaire Rust. **C01 concret
+reste ouvert.**
 
 ## Borne de construction
 

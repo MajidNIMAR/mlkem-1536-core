@@ -1,5 +1,53 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — borne classique FO complète pour le jeu source.**
+Le théorème EasyCrypt `source_fo_full_conditional` applique
+`conclusion_fo_mlkem` au challenger `FO_K` du clone `Codec` avec
+`PrephaseEnvelope(A)`, puis ajoute par inégalité triangulaire le saut
+du jeu avec Decaps pré-défi. Il conserve séparément les deux biais CPA,
+quatre probabilités de correction, l'écart PRF du rejet, le terme de
+cardinalité des messages, la correction honnête, la rencontre pré-défi
+et le débordement du journal Decaps. La preuve source et l'audit d'import
+passent 155/155 et 4/4 obligations dans une capsule scellée et
+contre-vérifiée. Les contrats H, la terminaison, les identités des
+fonctions et les avantages aux ressources induites sont des prémisses ;
+aucune borne numérique pour le R1 fixé ni pour le binaire Rust n'en
+résulte. **C01 concret reste ouvert.**
+
+**20 décembre 2026 — levée universelle des contrats de phases.** Deux
+lemmes EasyCrypt supplémentaires déduisent les prémisses universelles
+CountH et terminaison du théorème FO depuis les contrats correspondants
+de `A.pre` et `A.post`, pour le même adversaire et les mêmes classes
+d'oracles. La somme des plafonds H doit rester sous `cap_q=65536` ;
+le plafond Decaps pré-défi est distinct. La source et l'audit d'import
+passent 60/60 et 5/5 obligations dans une capsule scellée et
+contre-vérifiée. Les contrats des phases demeurent à établir pour les
+adversaires visés. **C01 concret reste ouvert.**
+
+**20 décembre 2026 — budget H du clone codec.** Trois lemmes EasyCrypt
+contrôlent le compteur H du clone `Codec` effectivement utilisé par la
+borne FO : composition des plafonds des phases `pre` et `post`, leur
+terminaison, puis implication du plafond `cap_q` quand la somme des deux
+budgets n'excède pas ce plafond. Un quatrième lemme instancie la règle
+de terminaison au type à deux oracles du théorème FO. La source et
+l'audit d'import passent 77 et 7 obligations dans une capsule scellée
+et contre-vérifiée. Les
+contrats Hoare des phases restent des prémisses ; ce résultat ne borne
+pas un adversaire abstrait sans restriction ni les termes cryptographiques
+de la réduction. **C01 concret reste ouvert.**
+
+**20 décembre 2026 — alignement des deux clones CCA et du challenger FO.**
+Une égalité EasyCrypt entre les challengers CCA des clones `Explicit`
+et `Codec` conserve le même `R1OracleKEM`, le même adversaire adaptatif
+et les oracles idéaux propres à chaque clone. Sa preuve et son audit
+d'import passent 53 et 6 obligations. Le théorème suivant transporte
+la borne du saut source jusqu'au challenger `FO_K` du clone `Codec`
+avec les identités de hachage de clé publique et de rejet écrites comme
+prémisses ; sa preuve et son audit passent 54 et 4 obligations. Les
+capsules ont été scellées et contre-vérifiées. Cette jonction ne prouve
+ni le contrat de requêtes H du théorème FO, ni ses termes CPA, correction
+et PRF aux ressources induites. **C01 concret reste ouvert.**
+
 **20 décembre 2026 — borne composée du saut CCA source dans le modèle idéal.**
 Les preuves EasyCrypt relient désormais, pour un même adversaire
 classique adaptatif, le jeu avec vraie préphase Decaps au jeu CCA

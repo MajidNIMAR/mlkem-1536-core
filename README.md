@@ -55,6 +55,29 @@ PKE and rejection assumptions, fixed SHA3/SHAKE functions, and the
 Rust-engine security claim remain open. **Concrete C01 remains open;
 R1 is experimental.**
 
+A separately checked equality now couples the CCA games of the two FO
+clones while retaining `R1OracleKEM` and each clone's own ideal oracle.
+Under explicit public-key-hash and rejection identities, the source-hop
+bound reaches the exact `FO_K` challenger of the codec clone. Applying
+its full FO security theorem still requires the correct H-query budget,
+termination contracts and resource-indexed cryptographic advantages.
+A separately checked codec-clone wrapper rule now converts certified
+prephase and postphase H-query caps into the exact FO query contract when
+their sum fits the declared cap. The phase contracts remain premises;
+this rule assigns no cap to an arbitrary adversary.
+Its termination rule has also been checked against the exact two-oracle
+type used by the FO theorem.
+Universal lift lemmas now derive both FO wrapper premises from matching
+prephase and postphase contracts for the same adversary. Those phase
+contracts still require evidence for any chosen adversary class.
+
+A newly imported EasyCrypt theorem now composes this source hop with the
+full classical FO theorem for the codec clone. It preserves all eight FO
+contributions separately and adds honest correction, prechallenge hit
+and Decaps-log overflow. Its query and termination contracts, hash and
+rejection identities, and induced CPA/correction/PRF advantages remain
+explicit. It supplies **no numeric IND-CCA claim for fixed R1**.
+
 The public [matrix-game replay](research/reproducibility/c01_matrix_game/README.md)
 checks a conditional one-key coupling between the source matrix sampler
 and its bounded mathematical model, including adaptive Decaps responses.
