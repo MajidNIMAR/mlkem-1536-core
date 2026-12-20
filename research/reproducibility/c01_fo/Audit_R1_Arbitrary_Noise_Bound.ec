@@ -1,0 +1,5 @@
+require import R1_Arbitrary_Noise_Bound.
+print R1_Arbitrary_Noise_Bound.bad_noise.
+print R1_Arbitrary_Noise_Bound.keypair_noise_plus_delta_radius.
+print R1_Arbitrary_Noise_Bound.arbitrary_decoding_safe.
+print R1_Arbitrary_Noise_Bound.arbitrary_failure_implies_bad.

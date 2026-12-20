@@ -45,6 +45,75 @@ du saut source reste un paramètre séparé. Les hypothèses de ressources,
 les avantages cryptographiques et le passage aux fonctions fixées
 demeurent ouverts. **C01 concret n'est pas fermé par ce théorème.**
 
+`R1_Correction_Bad_Marginal.ec` définit l'événement de bruit pour la
+distribution de clés honnêtes exacte du clone. Avec
+`R1_Correction_FO_Four.ec`, il majore la somme pondérée des quatre jeux
+de correction FO par `cap_Q * Pr[BadAlone.bad_noise]`, où
+`cap_Q=393226`. Trois procédures d'adversaire doivent être sans perte
+de masse ; cette condition figure dans l'énoncé. Le quatrième cas est
+prouvé sans cette prémisse. `R1_Honest_Bad_Conditional.ec` applique
+également l'implication d'échec au jeu honnête, mais son égalité de
+marginale avec `BadAlone` reste une prémisse. Les audits d'import
+vérifient ces portées.
+`R1_Honest_Context_Law.ec` et `R1_Honest_Bad_Exact_Law.ec` prouvent
+désormais cette égalité dans le jeu FO à `G` idéal, sans prémisse
+additionnelle. L'ancien lemme conditionnel reste une étape intermédiaire.
+
+`R1_Source_FO_Bad_Composed.ec` réutilise le théorème FO complet et ces
+lemmes de correction. Il donne un seul coefficient `cap_Q+1=393227`
+devant `Pr[BadAlone.bad_noise]`, avec les deux termes CPA, le rejet,
+le terme de domaine, la rencontre pré-défi et le dépassement Decaps
+conservés. Son énoncé garde l'égalité de la marginale honnête et les
+contrats de terminaison comme prémisses. Il ne leur attribue aucune
+valeur ni propriété de SHA3/SHAKE fixées.
+`R1_Source_FO_Ideal_Certificate.ec` compose encore cette inégalité
+avec le saut symbolique vers N idéal : le terme devient
+`(cap_Q+1) * (bound+2^-256+eps_N)`. `bound` est la probabilité
+du mauvais bruit dans le jeu indépendant et `eps_N` le saut déclaré.
+Ils restent tous deux des prémisses ; les autres termes et les
+conditions de terminaison de la borne FO restent présents.
+`R1_Source_FO_Tail_Certificate.ec` rassemble maintenant les raccords
+probabilistes prouvés : la marginale honnête n'est plus une prémisse,
+`bound` est remplacé par la prémisse précise
+`Pr[ByteBadSigned] ≤ tail_bound`, et `eps_N` par le jeu à 25 sorties avec
+admissibilité et budgets explicites. Le terme de correction devient
+`393227·(tail_bound+2^-256+eps_N)`. Le théorème garde les deux CPA,
+le rejet et les autres coûts FO. Ses opérateurs PKE restent des interfaces
+mathématiques déclarées : `Fixed25` ne prouve pas l'instanciation SHAKE
+fixée. C01 concret reste ouvert.
+
+`R1_FO_Bad_Ideal_Gap.ec` expose séparément le passage du même événement
+au jeu de 25 bruits idéaux : le coût est `2^-256 + eps_N`. La borne
+sur `eps_N` pour les fonctions fixées, ainsi que l'égalité de la
+marginale du programme FO au jeu intermédiaire, ne sont pas prouvées
+par cet énoncé. `R1_FO_Actual_Law.ec` et son audit prouvent maintenant
+la seconde égalité : `BadAlone` a exactement la loi du jeu qui tire
+`d` et les coins indépendants puis évalue les fonctions de bruit R1
+déclarées sur `kg_expand(d)`. Ils ne bornent pas `eps_N`.
+`R1_FO_Actual_Ideal_Gap.ec` remplace alors la prémisse symbolique par
+l'écart unilatéral entre ce programme effectif et le jeu seedé idéal.
+Son audit vérifie la substitution ; aucune borne de cet écart pour
+SHAKE fixé n'est attribuée.
+`R1_N25_PRG_Game.ec` décrit ce saut comme un jeu de distinction sur
+les 25 sorties de bruit, sous la vraie loi `sigma=kg_expand(d).2` et
+des coins frais. Son théorème instancie une hypothèse uniforme sur les
+tests admissibles avec le test de mauvais bruit. L'appartenance de ce
+test à la classe, ses budgets de temps et mémoire et la valeur de
+`eps_N` restent explicitement à établir. Le test ne reçoit pas les
+graines ; aucune propriété de SHAKE fixé n'est déduite du modèle.
+`R1_N_Lazy_Eager.ec` définit séparément l'oracle `N` idéal sur les couples
+`(graine de 32 octets, nonce u8)`. Son théorème audité identifie les
+probabilités d'un distingueur admissible devant une table idéale remplie
+à la demande et une fonction idéale totale. Le calendrier exact des 25
+appels et sa projection vers le jeu de bruit sont des raccords distincts ;
+ce théorème ne borne pas le jeu à SHAKE fixé.
+`R1_N25_Lazy_Instance.ec` instancie maintenant ce pont pour les 25 appels
+réels du calendrier R1 : douze sous `sigma`, treize sous les coins, avec
+réemploi des adresses identiques. Le théorème égalise les représentations
+paresseuse et totale de cet oracle idéal pour le test de bruit. La loi de
+projection de la table totale vers `Ideal25` et l'avantage du SHAKE fixé
+restent à établir séparément.
+
 `R1_FO_Phase_Contracts.ec` transporte universellement les certificats
 Hoare et de terminaison des deux phases aux deux prémisses du théorème
 FO pour le même adversaire. Son audit d'import et la source passent
@@ -66,6 +135,39 @@ exactement les MGF et la fraction de `δ_004`. Il contrôle la loi d'entrée,
 le comptage des facteurs et l'arithmétique du certificat,
 sans prouver la majoration de l'échec du jeu EasyCrypt par ce certificat.
 
+`R1_CBD_Bad_Transfer.ec` et son audit prouvent un autre morceau de ce
+raccord : la loi d'un vecteur idéal de six bruits est l'image de six
+blocs uniformes, et tout mauvais coefficient du bruit ainsi encodé
+implique l'événement de queue entière signée. Le lecteur rationnel
+épingle aussi ces sources. L'égalité des probabilités du **jeu entier**
+à cinq tirages avec le jeu à 25 blocs et la borne MGF EasyCrypt ne sont
+pas démontrées par ce module.
+`R1_CBD_Bad_Probability.ec` ajoute l'inégalité probabiliste, dans le
+jeu à 25 blocs indépendants, entre l'événement de mauvais bruit R1 et
+la queue signée. Le passage du jeu indépendant d'origine à ces blocs
+est traité ci-dessous ; le majorant numérique MGF reste distinct.
+`R1_CBD_Bad_Five_Draw_Law.ec` ferme maintenant le premier de ces deux
+raccords : le jeu complet de quatre vecteurs et un polynôme a exactement
+la même probabilité de mauvais bruit que le jeu des 25 blocs indépendants.
+Il compose cette égalité avec la queue signée et expose une prémisse
+numérique `Pr[ByteBadSigned] ≤ delta` sans lui attribuer une valeur.
+Le contrôle Python rationnel vérifie séparément le calcul de `δ_004` ;
+une preuve EasyCrypt de l'inégalité MGF reste ouverte.
+`R1_Independent_Corr_Bad.ec` et son audit prouvent dans le jeu à
+25 tirages CBD indépendants que l'échec de correction est majoré par
+le seul événement de bruit. La loi de cet événement reste à raccorder
+au certificat rationnel dans le jeu complet ; aucune probabilité pour
+SHAKE fixé n'en résulte.
+
+`R1_Arbitrary_KG_Ideal_Noise.ec` étend ce **jeu de couplage idéal** à une
+loi arbitraire, éventuellement corrélée, de `(rho,sigma)` issue de KeyGen.
+Avec des coins d'encapsulation uniformes indépendants, il prouve la
+collision exacte `Pr[sigma=coins]=2^-256` et majore l'échec du jeu couplé
+par celui du jeu à 25 bruits indépendants plus cette collision. Sa
+preuve et son audit passent strictement. Le fichier ne construit pas
+une table d'oracle N paresseux ni une garantie pour SHAKE fixé ; la
+borne du jeu indépendant reste une prémisse explicite.
+
 `R1_Noise_Only_Deterministic.ec` prouve maintenant une identité
 **déterministe** du décodage PKE mathématique R1 : après l'aller-retour
 des vecteurs 13 bits et la compression 5 bits de `v`, l'échec de
@@ -78,10 +180,10 @@ lemmes, et `replay.sh` les recompile dans un dossier de travail neuf sous
 `C01_WORK_ROOT`, avec journaux conservés hors du dépôt. Certains
 journaux locaux ont signalé des avertissements de chargement de plugins
 Why3 malgré 100 % d'obligations vérifiées ; le rejeu les signale sans
-les masquer. Cette identité **ne borne pas** une probabilité d'échec :
-le raccord du bruit modulo 7681 au bruit signé entier du certificat
-`δ_004`, l'application du seuil au bruit source, les sorties SHA3/SHAKE fixées et le binaire
-Rust restent à établir. **C01 concret reste ouvert.**
+les masquer. Cette identité **ne borne pas** une probabilité d'échec.
+Les sources ci-dessous traitent séparément le seuil de décodage et le
+bruit signé ; la loi des graines, les fonctions SHA3/SHAKE fixées et le
+binaire Rust restent à établir. **C01 concret reste ouvert.**
 
 `R1_Decode_Safety.ec` ajoute une fenêtre de décodage **déterministe** :
 pour tout message de 32 octets et tout polynôme d'erreur, si ses 256
@@ -89,9 +191,43 @@ coefficients centrés sont compris entre `−1919` et `1919`, le décodage
 de `message_poly(m)+err` rend exactement `m`. La preuve EasyCrypt a
 passé 82/82 obligations et son audit d'import séparé 6/6 ; le rejeu
 public recompile les deux sources et conserve les journaux. Ce lemme
-ne démontre pas que le bruit `noise_eta+compression_delta` satisfait
-la fenêtre avec une probabilité donnée. Le pont vers le bruit signé du
-certificat et les distributions de graines reste ouvert.
+seul ne démontre pas que le bruit `noise_eta+compression_delta` satisfait
+la fenêtre avec une probabilité donnée. Les sources suivantes traitent
+le pont déterministe ; la loi des graines reste distincte.
+
+`R1_Signed_Noise_Bridge.ec` et `R1_Compression_Delta.ec` relient les
+coefficients du bruit signé au polynôme d'anneau sous une congruence
+explicite, identifient le résidu exact de compression et prouvent qu'un
+bruit entier dans `[-1799,1799]` est décodé correctement malgré le
+résidu dans `[-120,120]`. La congruence avec la convolution entière des
+tirages CBD(3) est maintenant prouvée par
+`R1_Convolution_Base.ec`, `R1_Convolution_Noise.ec` et
+`R1_Convolution_CBD.ec`, avec un audit d'import séparé. Pour chacun
+des 256 coefficients, le bruit du modèle R1 et la convolution signée
+issue des 25 blocs de 192 octets sont congrus modulo 7681. Cette
+égalité pointwise ne donne pas encore la probabilité d'une sortie
+SHAKE fixée.
+
+`R1_Arbitrary_Key_Noise.ec` donne une identité de déchiffrement pour
+**toute** paire de clés sérialisée, sans prémisse de génération honnête.
+`R1_Arbitrary_Noise_Bound.ec` démontre alors pour toute paire, tous
+coins et tout message qu'un échec implique un événement de bruit qui
+ne dépend pas du message. `R1_Honest_Keypair_Noise.ec` spécialise cet
+événement aux clés produites par `kg_total` et retrouve exactement les
+polynômes des rôles et nonces R1. Les preuves et leurs audits sont
+rejouables. `R1_Bad_Noise_Exists.ec` met l'événement sous sa forme
+exacte : il existe un coefficient centré de valeur au plus `−1800` ou
+au moins `1800`. Ces résultats ne fournissent encore ni la loi probabiliste de
+`noise_poly` ni une borne pour SHAKE fixée. **C01 concret reste ouvert.**
+
+`R1_Ideal_N_Bad_Law.ec` relie cet événement au jeu de bruit seul :
+`kg_expand(d)` peut produire n'importe quelle paire corrélée
+`(rho,sigma)`, et les coins de chiffrement restent uniformes et
+indépendants. Dans son **couplage abstrait** de 25 sorties CBD idéales,
+la probabilité de l'événement seedé est au plus celle du jeu entièrement
+indépendant plus `2^-256`. L'audit d'import contrôle cette implication.
+Le théorème n'instancie ni une table N paresseuse, ni la loi des sorties
+SHAKE fixées, ni la fraction `δ_004` dans EasyCrypt.
 
 Ce lot rejoue la preuve générique FO publiée par [Almeida et al.](https://eprint.iacr.org/2024/843), puis vérifie des adaptateurs pour le profil expérimental R1 : tailles et types, algèbre de la PKE, codecs 13/5/1 bits et énumération bornée des messages. Les audits importent les théorèmes depuis un second fichier : cette étape détecte notamment une preuve laissée ouverte à la fin d'un clone. Le modèle de traces à deux phases ancien reste séparé du jeu FO source ; le nouveau raccord du jeu source à une préphase abstraite est décrit ci-dessous.
 

@@ -1,5 +1,81 @@
 # Selected verification and test record
 
+The exact honest-FO marginal and full five-draw CBD law each passed strict
+EasyCrypt source compilation and independent statement audit in sealed
+capsules. The latter capsule's final verifier also replays the pinned
+rational certificate. The 25-call lazy/eager ideal-`N` instance and its
+generic oracle bridge passed their own strict source and audit replays.
+`R1_Source_FO_Tail_Certificate` then composed these results into the
+classical source IND-CCA inequality and passed strict source compilation
+and import audit. Its signed-tail numerical bound, 25-output advantage,
+resource premises and fixed-function transfer are explicit obligations.
+The Python reader passes the exact arithmetic check
+`393227*(δ_004+2^-256)<2^-237`; this is a conditional ideal correction
+contribution, not a KEM security level. The combined public replay and
+hosted CI for this new lot remain to be checked after publication.
+A separate sealed native-contract reader passes its exact conditional
+arithmetic under illustrative caps; it establishes no native advantage
+or physical adversary budget.
+
+The FO bad-event to actual-seed program law passed strict EasyCrypt proof
+and import audit in a sealed capsule, and its read-only verifier passed
+independently. The CBD bad-event transfer likewise passed a second
+strict replay: a six-polynomial ideal vector has the distribution of
+six uniform 192-byte blocks through the declared CBD codec, and the
+byte-level bad event implies the signed tail event pointwise. Neither
+capsule proves a fixed-SHAKE bound. A subsequent capsule proves the full
+five-draw probability equality. The public rational-certificate reader pins both transfer
+sources and continues to pass.
+
+An additional sealed EasyCrypt source and audit prove the probability
+inequality for that bad event and the signed-tail event under 25
+independent byte blocks. Its independent replay passed.
+
+The actual-noise to ideal-noise substitution passed strict source and
+audit replay in a sealed capsule, and its read-only verifier passed
+independently. Its `eps_N` premise is explicit and unquantified.
+
+The 25-output PRG game and import audit passed strict replay in a sealed
+capsule, independently checked by its verifier. The theorem exposes
+test admissibility, time and memory budgets, and the distinguishing
+advantage as separate premises; none is numerically established here.
+
+The independent-CBD correction-to-bad-event theorem passed strict source
+and import audit in a sealed capsule, and its verifier passed independently.
+Its two local debug files were excluded from the seal and public export
+after automatic cleanup review refused their removal.
+
+The exact four-correction FO envelope and contextual first-G-get lemma
+passed strict EasyCrypt source replay and independent import audit in a
+sealed local capsule. The weighted correction sum is at most
+`393226 * Pr[BadAlone.bad_noise]` under three displayed losslessness
+premises. A separate conditional honest-correction capsule and a
+symbolic FO-to-ideal-N capsule passed strict source and audit replay;
+neither gives a numerical fixed-SHAKE bound. Public combined replay
+remains to be completed for this new lot.
+
+The full FO bad-noise composition also passed strict source and import
+audit replay in a sealed capsule, and a second invocation of its
+`verify.sh` completed successfully. It substitutes the four correction
+terms plus honest correction with coefficient `393227` while retaining
+the remaining FO and source-hop terms. The honest-game marginal is an
+explicit premise, not a result of this composition.
+
+The signed-convolution capsule completed strict EasyCrypt replay for
+three sources and an independent import audit, all at 100%. Its
+sealed manifest passed a read-only check. The theorem relates 25
+CBD(3) byte blocks to the mathematical R1 ring noise modulo 7681;
+the public rational-certificate reader now pins the exact proof
+sources. This algebraic check does not establish a fixed-SHAKE law.
+
+Six additional deterministic correction sources and their separate import
+audits passed strict EasyCrypt replay in sealed local capsules. They
+identify the compression residual, the message-independent keypair
+noise for arbitrary serialized keys, its honest-KeyGen specialization,
+and the exact out-of-window event implied by decryption failure.
+The public sources are byte-identical to the sealed inputs. These
+checks do not assign a distribution to the fixed SHAKE outputs.
+
 The deterministic decoder-window capsule passed 82/82 EasyCrypt source
 obligations and 6/6 independent import-audit obligations, then a fresh
 replay with the pinned public R1 imports. Its sealed manifest passed a
@@ -25,8 +101,17 @@ The public `verify_cbd_independent.py` also checks the 192-byte CBD(3)
 bit partition, 25 independent polynomial draws, 3,072 disjoint
 negacyclic product pairings for each of 256 output coefficients, and
 the exact rational MGF/certificate comparison against pinned public
-sources. It does not
-prove the failure-event implication in EasyCrypt.
+sources. The failure-event implication is now proved separately in
+EasyCrypt for the mathematical PKE; the certificate's probabilistic
+law has not yet been imported as an EasyCrypt theorem for that game.
+
+Two later ideal-noise capsules passed strict source compilation and
+separate import audits. The first accepts any lossless, possibly
+correlated law of `(rho,sigma)` and was replayed independently after
+sealing. The second uses the actual declared `kg_expand(d)` output and
+proved its noise-only coupling in 176/176 obligations, with a 10/10
+audit. Both retain an exact `2^-256` seed-collision term. They model
+ideal draws; neither certifies a lazy N oracle or fixed SHAKE.
 
 The sealed full source-to-FO capsule passed 155/155 EasyCrypt source
 obligations and 4/4 import-audit obligations. It calls the imported FO

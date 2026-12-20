@@ -1,0 +1,3 @@
+require import R1_Honest_Keypair_Noise.
+print R1_Honest_Keypair_Noise.honest_keypair_noise.
+print R1_Honest_Keypair_Noise.keygen_noise.

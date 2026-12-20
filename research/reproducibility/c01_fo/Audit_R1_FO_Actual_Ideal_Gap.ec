@@ -1,0 +1,3 @@
+require import R1_FO_Actual_Ideal_Gap.
+print fo_actual_ideal_gap.
+print fo_actual_ideal_certificate.

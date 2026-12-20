@@ -1,0 +1,17 @@
+require import R1_Correction_Bad_Marginal R1_Correction_FO_Four
+  R1_FunRO_FirstGet_Marginal.
+
+print R1_Correction_Bad_Marginal.BadAlone.main.
+print R1_Correction_Bad_Marginal.BadWithA.main.
+print R1_Correction_Bad_Marginal.bad_with_a_pointwise.
+print R1_Correction_Bad_Marginal.bad_with_a_marginal.
+print R1_Correction_Bad_Marginal.fail_le_bad_with_a.
+print R1_Correction_Bad_Marginal.fo_corr_same.
+print R1_Correction_Bad_Marginal.fo_correctness_le_bad.
+print R1_Correction_Bad_Marginal.fo_correctness_exact_le_bad.
+print R1_Correction_Bad_Marginal.exact_bad_pointwise.
+print R1_Correction_FO_Four.corr4_find_ll.
+print R1_Correction_FO_Four.four_fo_correction_terms_le_bad.
+print R1_FunRO_FirstGet_Marginal.first_get_coins_marginal.
+print R1_FunRO_FirstGet_Marginal.independent_query_coins_marginal.
+print R1_FunRO_FirstGet_Marginal.independent_context_coins_marginal.

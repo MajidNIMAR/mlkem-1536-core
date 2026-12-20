@@ -25,6 +25,30 @@ PINS = {
         "2ee7358f54f46964bb31e0e5ae674c830d9c4244cddedaa6027fd2d555bbb433",
     "research/reproducibility/c01_fo/R1_Noise_Only_Deterministic.ec":
         "ad7732457d84bf7f8d46b0e8ac04721d4de425fb57898df6557cfe4375dd06cd",
+    "research/reproducibility/c01_fo/R1_FO_Codec_Adapter.ec":
+        "599480db5d6a75518e611b151c6f8e694c40743ff931b81ae2d89ce0b0697281",
+    "research/reproducibility/c01_fo/R1_Source_FO_Ideal_Certificate.ec":
+        "e074fafedf7d85d5201986bfbd0c0b92efdabb5c80ae3c5b4f4f999caf0401e7",
+    "research/reproducibility/c01_fo/R1_Convolution_Base.ec":
+        "eddbc08a4347d2f05360742992db547311657b3129800ddf2b307d4785c368bc",
+    "research/reproducibility/c01_fo/R1_Convolution_Noise.ec":
+        "b025a60cb57cc53ff06a02d79e5357b60df77efd0d53b0eb71196333029ad1a0",
+    "research/reproducibility/c01_fo/R1_Convolution_CBD.ec":
+        "3613e553bdf91a09137a588912f3e2c63aec026004d9d53ea0852c3f10a38268",
+    "research/reproducibility/c01_fo/Audit_R1_Convolution.ec":
+        "4b6b4a67657f286896036916c04062a7a2a6e5c5c382520a40fbb6182894d37a",
+    "research/reproducibility/c01_fo/R1_CBD_Bad_Transfer.ec":
+        "8e1e8d01126dbc0a7c68678522ed2eabf590f01bfef9ff8761ce11fc3c170561",
+    "research/reproducibility/c01_fo/Audit_R1_CBD_Bad_Transfer.ec":
+        "3a520e4eccc5088af2bd7a8311126c10c56399458f588f8100e42486234c9af0",
+    "research/reproducibility/c01_fo/R1_CBD_Bad_Probability.ec":
+        "5c6666cbda67b500711d86990d7fc028c9f54c398f2b5d2d96d676cab4bf786a",
+    "research/reproducibility/c01_fo/Audit_R1_CBD_Bad_Probability.ec":
+        "97a52fc030538f056a9da2f170fbe8b0f5869b8f334f1f2b19717617d16a2a6d",
+    "research/reproducibility/c01_fo/R1_CBD_Bad_Five_Draw_Law.ec":
+        "4884320023e47c909ece15b3a4d83704a2a19bfd1565efe1c3b2b6d894ef3a01",
+    "research/reproducibility/c01_fo/Audit_R1_CBD_Bad_Five_Draw_Law.ec":
+        "95a9846342cb417058476a890b2e3ca2eb01c61b5b0bcfaa40b786f574e2e5a0",
     "research/reproducibility/c01_fo/R1_Ring.ec":
         "81f79789c5cd38a2169553aeffb206c38a4b8cb384c3e7eb77804def5194f847",
     "research/reproducibility/c01_fo/R1_RingCodec.ec":
@@ -217,11 +241,30 @@ def main() -> None:
                               int(recorded["denominator_hex"], 16)),
             "run-004 rational envelope differs")
     require(delta < Fraction(1, 1 << 310), "run-004 upper bound failed")
+    # Arithmetic only: the source theorem supplies this coefficient, while
+    # the whole-game distribution and fixed-function gap remain separate.
+    adapter = (ROOT / "research/reproducibility/c01_fo/"
+               "R1_FO_Codec_Adapter.ec").read_text(encoding="utf-8")
+    source_bound = (ROOT / "research/reproducibility/c01_fo/"
+                    "R1_Source_FO_Ideal_Certificate.ec").read_text(
+                        encoding="utf-8")
+    cap_match = re.search(r"op cap_q : int = ([0-9]+)\.", adapter)
+    require(cap_match is not None, "FO cap_q declaration changed")
+    require(has(r"op cap_Q : int = 6 \* cap_q \+ 10\.", adapter),
+            "FO correction multiplier changed")
+    require(has(r"\(R1_FO_Codec_Adapter\.cap_Q \+ 1\)%r \*\s*"
+                r"\(bound \+ R1_PreChallenge_Hit\.eps_msg \+ eps_N\)",
+                source_bound), "composed FO correction term changed")
+    ideal_correction = (6 * int(cap_match.group(1)) + 11) * (
+        delta + Fraction(1, 1 << 256))
+    require(ideal_correction < Fraction(1, 1 << 237),
+            "ideal correction envelope exceeds 2^-237")
 
     print("PASS ideal CBD law: 192 bytes -> 256 disjoint CBD(3) coefficients")
     print("PASS independent R1 noise schedule: 24 vector rows + one e2 polynomial")
     print("PASS negacyclic pairing: 3,072 disjoint products per output coefficient")
     print("PASS exact run-004 MGF and rational certificate comparison")
+    print("PASS ideal correction arithmetic: 393227*(delta+2^-256) < 2^-237")
 
 
 if __name__ == "__main__":

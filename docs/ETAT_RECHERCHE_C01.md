@@ -10,12 +10,27 @@ probability, `q/2^256`, and the probability that the prechallenge Decaps
 log exceeds `q`. The event, correction, prehit and postphase links have
 separate EasyCrypt sources and import audits.
 
-This theorem does not assign a numerical bound to the honest-correction
+This theorem does not yet assign a numerical bound to the honest-correction
 term: the sampler operators in its mathematical game still lack a proved
-probabilistic law for the seeded implementation. Nor does it establish
-the resource-indexed PKE and rejection assumptions, a fixed SHA3/SHAKE
-bound, or security of the executed Rust engine. **Concrete C01 remains
-open.**
+probabilistic law for the seeded implementation. New deterministic proofs
+below identify the exact noise event needed for that transfer. An audited
+source theorem bounds all four FO correctness contributions by
+`393226 * Pr[BadAlone.bad_noise]`, under three explicit termination
+premises. A separate audited composition inserts these four terms and
+the honest correction term into the full-source IND-CCA theorem, with
+coefficient `393227` and the honest-game marginal as a visible premise.
+A further audited composition substitutes the symbolic ideal-noise
+certificate, retaining the term
+`393227 * (bound + 2^-256 + eps_N)`. Neither `bound` nor `eps_N`
+is assigned a value by this theorem. A subsequent audited theorem proves
+the honest-game marginal under ideal `G`, so that premise can be
+discharged in a composed corollary. The new strict, audited
+`source_fo_tail_certificate` does so and substitutes the signed 25-block
+tail bound as a named premise, with the 25-output distinction budgeted
+explicitly. It keeps both CPA terms, rejection and the other FO costs.
+The resource-indexed PKE and
+rejection advantages, a bound for fixed SHA3/SHAKE and the executed
+Rust engine are not established. **Concrete C01 remains open.**
 
 An independently replayed cross-clone CCA equality preserves the same
 mathematical `R1OracleKEM` and adaptive adversary while coupling the two
@@ -57,8 +72,29 @@ A second independently audited theorem proves the exact decoder window:
 if every centered coefficient of a mathematical error polynomial is in
 `[-1919,1919]`, recovering an encoded 32-byte message returns that
 message. It passed 82/82 source and 6/6 import-audit obligations,
-including a fresh replay. The implication from the actual noise plus
-compression residual to this window is not yet established.
+including a fresh replay. Subsequent independently audited lemmas now
+bound the compression residual, prove this implication for every serialized
+key pair, and show that a decryption failure implies an out-of-window
+coefficient of the message-independent keypair noise. For honest key
+generation, the keypair noise specializes to the exact R1 nonce roles.
+The signed-integer convolution identity is now proved separately for
+the 25 ideal CBD byte blocks and imported by an audit; it identifies
+the ring noise modulo 7681 coefficient by coefficient. The distribution
+of one six-polynomial ideal noise vector is also proved to equal the
+image of six independent uniform 192-byte blocks, and the ideal-byte
+bad event implies the signed tail event pointwise. The probability
+inequality between those two events under five independent byte-list
+draws is now proved. The probability equality for the full five-draw
+noise game has also passed a separate strict EasyCrypt proof and import
+audit. Its corollary bounds the ideal bad event by the signed tail event
+over 25 independent byte blocks. The rational MGF reader verifies the
+`δ_004 < 2^-310` arithmetic, while an EasyCrypt proof of that tail
+inequality remains open; no fixed-SHAKE probability follows.
+
+An independent-game theorem also bounds decryption failure by the
+noise-only bad event for 25 independent CBD draws. This removes the
+message and matrix from that game's correction envelope, while leaving
+the numeric tail transfer and fixed-function gap open.
 
 The two CPA and four correctness games in the composed FO theorem now
 have separately recalculated source-level PKE operation vectors in a
@@ -74,12 +110,33 @@ R1 nonce roles. It proves that the seeded game's failure probability
 is at most the independent-noise game's failure probability plus
 `2^-256`. This theorem does not identify that game with `R1HonestCorr`,
 import the rational `δ_004` certificate, or justify fixed SHAKE.
-A separate source-pinned paper analysis identifies a narrower
+A newer sealed ideal-noise coupling permits any lossless joint law for
+the two KeyGen outputs `(rho,sigma)`, including correlation and bias.
+It retains the exact `2^-256` collision probability because encryption
+coins are independent and uniform. A companion noise-only game uses
+the actual declared `kg_expand(d)` without assuming a uniform output.
+Neither game proves equality to a lazy random oracle N or a bound for
+the fixed SHAKE implementation.
+A separately audited conditional game now relates that exact FO bad event
+to the ideal seeded game with a visible additive `eps_N`. The FO
+bad-event probability is independently proved equal to the exact
+program that draws `d` and fresh coins and evaluates the declared R1
+noise functions under the actual `kg_expand(d)` law. This removes one
+program-marginal gap. A separately audited theorem now states the ideal
+comparison with `eps_N` defined between that actual-noise program and
+the ideal seeded program. It assigns no value to `eps_N` for fixed
+SHAKE. A separate audited 25-output distinction game expresses `eps_N` through an
+explicitly budgeted universal test assumption under the actual sigma
+law. The admissibility of the bad-noise test, the budgets and the
+advantage value remain premises, not established properties of SHAKE.
+A separate
+source-pinned paper analysis identifies a narrower
 correction route through a deterministic noise event and contextual
 KG/G/N distribution games. For the existing ideal-G FO source game,
 the G transition is unnecessary; the remaining KG and N advantages
-have no established R1 values. Applying the same noise bound to all
-four FO correctness terms also awaits a marginal-game proof.
+have no established R1 values. The four FO correctness terms now share
+the same bad-noise probability in a checked theorem, subject to the
+termination contracts of the exact correction adversaries.
 
 A separate review of the fixed-function route found no noncircular,
 resource-indexed reduction from these ideal-source results to R1 with

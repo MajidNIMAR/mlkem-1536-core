@@ -1,0 +1,8 @@
+require import R1_Honest_Bad_Conditional.
+
+print R1_Honest_Bad_Conditional.honest_bad_same_failure.
+print R1_Honest_Bad_Conditional.honest_bad_pointwise.
+print R1_Honest_Bad_Conditional.honest_bad_failure_le_bad.
+print R1_Honest_Bad_Conditional.honest_bad_conditional_le_base.
+print R1_Honest_Bad_Conditional.honest_bad_exact_failure_le_bad.
+print R1_Honest_Bad_Conditional.honest_bad_exact_conditional_le_base.

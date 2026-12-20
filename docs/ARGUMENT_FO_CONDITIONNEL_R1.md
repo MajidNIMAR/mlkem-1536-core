@@ -104,16 +104,20 @@ Une identité déterministe vérifiée dans EasyCrypt ramène le décodage
 mathématique, après les codecs 13 bits et la compression 5 bits, au
 message encodé plus le bruit d'anneau et le résidu exact de compression.
 La matrice se simplifie dans cette équation. Cette identité rapproche
-le terme de correction de l'événement étudié par le certificat, mais
-ne démontre encore ni la loi du bruit signé entier ni sa probabilité
-dans les jeux seedés ou à SHAKE fixé.
+le terme de correction de l'événement étudié par le certificat.
 
 Un second lemme EasyCrypt prouve que `recover_message(message_poly(m)+err)`
 rend `m` si les 256 coefficients centrés de `err` restent dans
 `[-1919,1919]`. Son audit séparé a passé 6/6 obligations après 82/82
-pour la source. Il reste à démontrer que l'erreur issue de l'identité
-précédente satisfait cette condition sauf dans l'événement de bruit
-borné par le certificat.
+pour la source. La condition est reliée à l'identité précédente :
+hors de l'événement de bruit dépassant le seuil, l'erreur totale reste
+dans la fenêtre de décodage. Cette implication est maintenant démontrée
+pour toute paire de clés sérialisée et tout message dans le modèle PKE
+défini : un échec implique un coefficient centré du bruit de la paire
+de clés hors de `[-1799,1799]`. La spécialisation à la génération
+honnête identifie ce bruit aux rôles et nonces R1. Les preuves sont
+publiées avec leurs audits d'import. Leur portée est déterministe ;
+elles ne donnent aucune probabilité pour l'échantillonnage seedé.
 
 Dans le jeu où les 25 polynômes CBD(3) sont indépendants, chaque
 coefficient du bruit signé est la somme de 3 072 produits de deux
@@ -126,9 +130,33 @@ coefficients, les MGF rationnelles et la fraction du certificat
 `δ_004`. Avec `z=13/10`, l'inégalité exponentielle et la réunion des
 256 événements donnent le majorant rationnel
 `δ_004 = 2·256·MGF_produit(z)^3072·MGF_CBD(z)/z^1800 < 2^-310`
-**dans ce jeu indépendant**, sous l'implication déterministe entre
-échec et dépassement du seuil. Cela ne remplace pas
-une preuve de cette implication pour le jeu seedé du moteur.
+**dans ce jeu indépendant**, sous le lien entre cette convolution
+entière et le bruit d'anneau de la PKE. Ce lien de congruence est
+maintenant prouvé dans EasyCrypt pour les 25 blocs CBD(3), avec un
+audit d'import séparé ; le lecteur du certificat épingle ces nouvelles
+sources. Le seuil d'échec est aussi une implication prouvée du modèle
+PKE. La majoration probabiliste exacte de l'événement EasyCrypt et le
+transfert aux graines et fonctions fixées restent distincts.
+Un second pont prouve la loi d'un vecteur de six bruits CBD idéaux comme
+image de six blocs uniformes de 192 octets et établit que l'événement
+de bruit dans cette représentation implique la queue entière signée.
+Une preuve probabiliste distincte majore le premier événement par le
+second dans le jeu des 25 blocs indépendants.
+Une nouvelle preuve EasyCrypt établit aussi l'égalité de probabilité du
+jeu complet à cinq tirages avec le jeu de 25 blocs, puis l'implication
+`Pr[BadAlone] ≤ Pr[ByteBadSigned]`. Elle n'utilise pas d'inverse du
+codec CBD. L'inégalité MGF pour la queue signée n'est pas encore
+formalisée dans EasyCrypt ; le lecteur Python vérifie son calcul
+rationnel exact et la justification mathématique repose sur les
+indépendances de coefficients contrôlées séparément.
+
+La [preuve de Stehlé (2026)](https://opencryptology.org/2026/3104/text)
+établit des bornes de correction sans heuristique d'arrondi indépendant
+pour les trois paramètres **standardisés** de ML-KEM, en modèle d'oracle
+aléatoire. Ses valeurs numériques et son modèle de compression ne sont
+pas des résultats pour R1. Ici, le résidu de `v` est majoré par son rayon
+déterministe de 120 ; aucune indépendance entre ce résidu et le bruit
+de déchiffrement n'est requise pour le seuil de décodage.
 
 Une décomposition papier plus ciblée utilise l'implication
 déterministe du certificat R1 : l'échec suppose qu'au moins un
@@ -137,10 +165,45 @@ dépend pas du message ni de la matrice. Sous deux avantages encore
 inconnus pour les expansions KG et N, il donnerait pour le terme
 `R1HonestCorr` à G idéal la majoration
 `δ_004+ε_KG+ε_Npair`. Le jeu fixé ajoute un terme pour la queue de G.
-Le transfert aux quatre expériences de correction induites par FO
-exige un lemme de marginale supplémentaire, identifié mais non prouvé.
-Ces expressions sont des conditions de recherche, pas des valeurs
-acquises pour R1.
+Le transfert **déterministe** aux quatre expériences de correction
+induites par FO est désormais prouvé dans EasyCrypt : sous trois
+contrats de terminaison affichés, leur somme pondérée est au plus
+`393226 * Pr[BadAlone.bad_noise]`. Ce jeu tire une clé honnête et des
+coins indépendants. Le résultat ne chiffre pas sa probabilité pour
+SHAKE fixé. Une preuve EasyCrypt distincte établit maintenant l'égalité
+de la marginale de bruit du jeu honnête pré-défi avec `BadAlone`, sous
+`G` idéal. Les avantages KG et N ne possèdent toujours pas de valeur
+acquise pour R1 fixé.
+Une composition EasyCrypt auditée substitue les quatre jeux et le
+terme honnête dans l'inégalité IND-CCA source : le coefficient total
+de `Pr[BadAlone.bad_noise]` devient `393227` sous cette égalité
+honnête affichée en prémisse. Les deux CPA, le rejet, le domaine des
+messages et le dépassement Decaps restent dans le membre droit.
+Le théorème composé le plus récent utilise la preuve de cette égalité
+et ne la demande plus en prémisse. Il remplace la probabilité abstraite
+de mauvais bruit par la queue signée du jeu CBD à 25 blocs, dont la
+borne `tail_bound` reste une prémisse explicite. Le saut des 25 sorties
+est exprimé par `eps_N` avec budgets et admissibilité du test déclarés.
+Ce jeu appelle encore les opérateurs PKE du modèle ; son nom `Fixed25`
+ne certifie pas l'instanciation SHAKE du moteur Rust.
+Le lecteur rationnel vérifie aussi l'arithmétique qui en résulterait
+**dans le modèle idéal**, si le raccord probabiliste complet donne
+`Pr[BadAlone.bad_noise] ≤ δ_004 + 2^-256` :
+`393227·(δ_004+2^-256) < 2^-237`. Ce nombre ne majore ni l'avantage
+IND-CCA total ni le KEM à SHAKE fixé ; les termes CPA, rejet et
+transfert des fonctions restent séparés.
+
+Un théorème EasyCrypt plus récent traite un **couplage de bruit idéal**
+avec la loi réelle, éventuellement corrélée, de `(rho,sigma)=kg_expand(d)`
+laissée arbitraire. Il borne l'événement seedé par le même événement
+sur 25 bruits CBD indépendants plus la collision exacte `2^-256` des
+graines. Il n'exige donc aucune uniformité de `sigma` dans ce modèle.
+Le théorème ne construit pas la table paresseuse de l'oracle N et ne
+borne pas l'écart vers SHAKE fixé ; il ne remplace pas à lui seul les
+avantages de distribution dans la formule pour R1 concret.
+Un énoncé audité supplémentaire place ce passage dans une inégalité
+explicite avec `2^-256 + eps_N`. La valeur de `eps_N` et l'identité de
+la loi du jeu FO avec son jeu intermédiaire ne sont pas établies.
 
 Les deux adversaires CPA et les quatre adversaires de correction du
 théorème composé ont maintenant des vecteurs d'opérations PKE distincts,

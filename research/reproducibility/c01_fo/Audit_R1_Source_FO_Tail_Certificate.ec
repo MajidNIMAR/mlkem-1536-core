@@ -1,0 +1,2 @@
+require import R1_Source_FO_Tail_Certificate.
+print source_fo_tail_certificate.

@@ -92,7 +92,32 @@ includes its source and import audit. This identity does not yet bound
 failure probability or justify the fixed SHA3/SHAKE implementation.
 The same replay also proves that mathematical message recovery succeeds
 when every centered error coefficient lies within `[-1919,1919]`.
-Applying this window to the seeded noise distribution remains open.
+New import-checked lemmas bound the compression residual, express the
+noise of every serialized key pair independently of the message, and
+prove that a mathematical decryption failure implies an out-of-range
+noise coefficient. For honestly generated keys, the noise has the exact
+R1 role and nonce schedule. An ideal-noise coupling now permits an
+arbitrary, potentially correlated KeyGen seed pair while retaining a
+`2^-256` seed-collision term. These are deterministic or explicitly
+ideal-game results; the probability for fixed SHAKE and the complete
+concrete C01 bound remain open.
+An audited signed-convolution theorem also connects the ideal CBD(3)
+byte blocks to the ring-noise expression modulo 7681, coefficient by
+coefficient; the rational-certificate reader pins these proof sources.
+The full five-draw ideal noise game is now proven to have the same bad-event
+probability as the 25 independent CBD byte blocks. A separate exact
+marginal theorem connects the honest FO correction game to this noise
+event under ideal `G`.
+Another audited theorem bounds the four exact FO correctness contributions
+by `393226 * Pr[BadAlone.bad_noise]`, under the displayed termination
+premises of the correction adversaries. This removes message selection
+from those terms; it does not yet bound the fixed-function probability.
+The newest audited full-source composition uses the proven honest marginal
+and a signed-tail premise to give a correction term of
+`393227 * (tail_bound + 2^-256 + eps_N)`. It retains the two CPA terms,
+rejection, query costs and Decaps overflow. `tail_bound` and the
+25-output distinction bound `eps_N` are explicit assumptions; the latter
+uses mathematical sampler interfaces and is not a bound for fixed SHAKE.
 
 The public [matrix-game replay](research/reproducibility/c01_matrix_game/README.md)
 checks a conditional one-key coupling between the source matrix sampler

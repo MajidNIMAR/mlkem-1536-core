@@ -26,7 +26,7 @@ for name in FO_Bounded_Prefix FO_Bounded_Explicit Audit_FO_Bounded_Explicit R1_E
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
-for name in R1_Source_Composition_Partial R1_Source_Composition_Full Audit_R1_Source_Composition_Full; do
+for name in R1_Source_Composition_Partial R1_Source_Composition_Full Audit_R1_Source_Composition_Full R1_Arbitrary_KG_Ideal_Noise Audit_R1_Arbitrary_KG_Ideal_Noise; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
@@ -43,6 +43,10 @@ for name in R1_Sampler_Core R1_Matrix_Cap R1_Noise_Adapter Audit_R1_Sampler R1_P
   cmp "$sampler_here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
 for name in R1_Noise_Only_Deterministic Audit_R1_Noise_Only_Deterministic R1_Decode_Safety Audit_R1_Decode_Safety; do
+  cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
+for name in R1_Signed_Noise_Bridge Audit_R1_Signed_Noise_Bridge R1_Compression_Delta Audit_R1_Compression_Delta R1_Arbitrary_Key_Noise Audit_R1_Arbitrary_Key_Noise R1_Honest_Keypair_Noise Audit_R1_Honest_Keypair_Noise R1_Arbitrary_Noise_Bound Audit_R1_Arbitrary_Noise_Bound R1_Bad_Noise_Exists Audit_R1_Bad_Noise_Exists R1_Convolution_Base R1_Convolution_Noise R1_Convolution_CBD Audit_R1_Convolution R1_Ideal_N_Bad_Law Audit_R1_Ideal_N_Bad_Law R1_Correction_Bad_Marginal R1_Correction_FO_Four R1_FunRO_FirstGet_Marginal Audit_R1_Correction_Bad_Marginal R1_Honest_Bad_Conditional Audit_R1_Honest_Bad_Conditional R1_CBD_Bad_Transfer Audit_R1_CBD_Bad_Transfer R1_CBD_Bad_Probability Audit_R1_CBD_Bad_Probability R1_CBD_Bad_Five_Draw_Law Audit_R1_CBD_Bad_Five_Draw_Law R1_FO_Bad_Ideal_Gap Audit_R1_FO_Bad_Ideal_Gap R1_FO_Actual_Law Audit_R1_FO_Actual_Law R1_Honest_Context_Law R1_Honest_Bad_Exact_Law Audit_R1_Honest_Bad_Exact_Law R1_FO_Actual_Ideal_Gap Audit_R1_FO_Actual_Ideal_Gap R1_N25_PRG_Game Audit_R1_N25_PRG_Game R1_N_Lazy_Eager Audit_R1_N_Lazy_Eager R1_N25_Lazy_Instance Audit_R1_N25_Lazy_Instance R1_Independent_Corr_Bad Audit_R1_Independent_Corr_Bad R1_Source_FO_Bad_Composed Audit_R1_Source_FO_Bad_Composed R1_Source_FO_Ideal_Certificate Audit_R1_Source_FO_Ideal_Certificate R1_Source_FO_Tail_Certificate Audit_R1_Source_FO_Tail_Certificate; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
@@ -570,6 +574,27 @@ if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unexpected .eco cache after seeded-correction replay' >&2; exit 1
 fi
 echo 'PASS ideal seeded-correction comparison and collision probability; concrete C01 remains open'
+for name in R1_Arbitrary_KG_Ideal_Noise Audit_R1_Arbitrary_KG_Ideal_Noise; do
+  log="$workdir/$name-arbitrary-kg-ideal.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+grep -q '^lemma arbitrary_kg_seed_collision_exact:' "$workdir/Audit_R1_Arbitrary_KG_Ideal_Noise-arbitrary-kg-ideal.log"
+grep -q '^lemma arbitrary_kg_seeded_failure_explicit:' "$workdir/Audit_R1_Arbitrary_KG_Ideal_Noise-arbitrary-kg-ideal.log"
+if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/Audit_R1_Arbitrary_KG_Ideal_Noise-arbitrary-kg-ideal.log"; then
+  echo 'unexpected axiom or admission in arbitrary-KG ideal audit' >&2; exit 1
+fi
+echo 'PASS arbitrary-KG ideal correction coupling; concrete C01 remains open'
 python3 -I -S -B "$here/verify_cbd_independent.py" > "$workdir/verify-cbd-independent.log"
 grep -q 'PASS exact run-004 MGF and rational certificate comparison' "$workdir/verify-cbd-independent.log"
 echo 'PASS pinned independent CBD law and rational-certificate comparison; concrete C01 remains open'
@@ -638,3 +663,141 @@ if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unexpected .eco cache after decoder safety replay' >&2; exit 1
 fi
 echo 'PASS deterministic R1 decoder safety radius; no failure-probability or concrete C01 claim'
+
+for name in R1_Signed_Noise_Bridge Audit_R1_Signed_Noise_Bridge R1_Compression_Delta Audit_R1_Compression_Delta R1_Arbitrary_Key_Noise Audit_R1_Arbitrary_Key_Noise R1_Honest_Keypair_Noise Audit_R1_Honest_Keypair_Noise R1_Arbitrary_Noise_Bound Audit_R1_Arbitrary_Noise_Bound R1_Bad_Noise_Exists Audit_R1_Bad_Noise_Exists; do
+  log="$workdir/$name-signed-correction.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+grep -q '^lemma signed_noise_radius:' "$workdir/Audit_R1_Signed_Noise_Bridge-signed-correction.log"
+grep -q '^lemma honest_failure_implies_signed_bad:' "$workdir/Audit_R1_Compression_Delta-signed-correction.log"
+grep -q '^lemma arbitrary_keypair_noise_form:' "$workdir/Audit_R1_Arbitrary_Key_Noise-signed-correction.log"
+grep -q '^lemma keygen_noise:' "$workdir/Audit_R1_Honest_Keypair_Noise-signed-correction.log"
+grep -q '^lemma arbitrary_failure_implies_bad:' "$workdir/Audit_R1_Arbitrary_Noise_Bound-signed-correction.log"
+grep -q '^lemma bad_noise_exists:' "$workdir/Audit_R1_Bad_Noise_Exists-signed-correction.log"
+for name in Audit_R1_Signed_Noise_Bridge Audit_R1_Compression_Delta Audit_R1_Arbitrary_Key_Noise Audit_R1_Honest_Keypair_Noise Audit_R1_Arbitrary_Noise_Bound Audit_R1_Bad_Noise_Exists; do
+  if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-signed-correction.log"; then
+    echo "unexpected axiom or admission in $name audit" >&2; exit 1
+  fi
+done
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after signed-correction replay' >&2; exit 1
+fi
+echo 'PASS signed noise, exact compression, keypair identities and universal correction implication; concrete C01 remains open'
+
+for name in R1_Convolution_Base R1_Convolution_Noise R1_Convolution_CBD Audit_R1_Convolution; do
+  log="$workdir/$name-signed-convolution.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+grep -q '^lemma cbd_bytes_noise_signed_mod:' "$workdir/Audit_R1_Convolution-signed-convolution.log"
+if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/Audit_R1_Convolution-signed-convolution.log"; then
+  echo 'unexpected axiom or admission in signed-convolution audit' >&2; exit 1
+fi
+echo 'PASS signed CBD-to-ring convolution; no probability or fixed-SHAKE claim'
+
+for name in R1_Ideal_N_Bad_Law Audit_R1_Ideal_N_Bad_Law; do
+  log="$workdir/$name-ideal-n-bad.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+grep -q '^lemma ideal_n_bad_bound:' "$workdir/Audit_R1_Ideal_N_Bad_Law-ideal-n-bad.log"
+if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/Audit_R1_Ideal_N_Bad_Law-ideal-n-bad.log"; then
+  echo 'unexpected axiom or admission in ideal-N bad audit' >&2; exit 1
+fi
+echo 'PASS ideal-N noise-only correction bound; concrete C01 remains open'
+
+for name in R1_Correction_Bad_Marginal R1_Correction_FO_Four R1_FunRO_FirstGet_Marginal Audit_R1_Correction_Bad_Marginal R1_Honest_Bad_Conditional Audit_R1_Honest_Bad_Conditional; do
+  log="$workdir/$name-fo-noise-marginal.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+grep -q '^lemma four_fo_correction_terms_le_bad:' "$workdir/Audit_R1_Correction_Bad_Marginal-fo-noise-marginal.log"
+grep -q '^lemma independent_context_coins_marginal:' "$workdir/Audit_R1_Correction_Bad_Marginal-fo-noise-marginal.log"
+grep -q '^lemma honest_bad_exact_failure_le_bad:' "$workdir/Audit_R1_Honest_Bad_Conditional-fo-noise-marginal.log"
+for name in Audit_R1_Correction_Bad_Marginal Audit_R1_Honest_Bad_Conditional; do
+  if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-fo-noise-marginal.log"; then
+    echo "unexpected axiom or admission in $name audit" >&2; exit 1
+  fi
+done
+echo 'PASS exact four-FO correction envelope and conditional honest marginal; concrete C01 remains open'
+
+for name in R1_CBD_Bad_Transfer Audit_R1_CBD_Bad_Transfer R1_CBD_Bad_Probability Audit_R1_CBD_Bad_Probability R1_CBD_Bad_Five_Draw_Law Audit_R1_CBD_Bad_Five_Draw_Law R1_FO_Bad_Ideal_Gap Audit_R1_FO_Bad_Ideal_Gap R1_FO_Actual_Law Audit_R1_FO_Actual_Law R1_Honest_Context_Law R1_Honest_Bad_Exact_Law Audit_R1_Honest_Bad_Exact_Law R1_FO_Actual_Ideal_Gap Audit_R1_FO_Actual_Ideal_Gap R1_N25_PRG_Game Audit_R1_N25_PRG_Game R1_N_Lazy_Eager Audit_R1_N_Lazy_Eager R1_N25_Lazy_Instance Audit_R1_N25_Lazy_Instance R1_Independent_Corr_Bad Audit_R1_Independent_Corr_Bad R1_Source_FO_Bad_Composed Audit_R1_Source_FO_Bad_Composed R1_Source_FO_Ideal_Certificate Audit_R1_Source_FO_Ideal_Certificate R1_Source_FO_Tail_Certificate Audit_R1_Source_FO_Tail_Certificate; do
+  log="$workdir/$name-c01-new-bridges.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+grep -q '^lemma byte_list_bad_implies_signed:' "$workdir/Audit_R1_CBD_Bad_Transfer-c01-new-bridges.log"
+grep -q '^lemma byte_bad_eta_le_signed:' "$workdir/Audit_R1_CBD_Bad_Probability-c01-new-bridges.log"
+grep -q '^lemma badalone_le_certified_tail:' "$workdir/Audit_R1_CBD_Bad_Five_Draw_Law-c01-new-bridges.log"
+grep -q '^lemma fo_bad_ideal_certificate:' "$workdir/Audit_R1_FO_Bad_Ideal_Gap-c01-new-bridges.log"
+grep -q '^lemma fo_actual_direct_prob:' "$workdir/Audit_R1_FO_Actual_Law-c01-new-bridges.log"
+grep -q '^lemma honest_bad_marginal:' "$workdir/Audit_R1_Honest_Bad_Exact_Law-c01-new-bridges.log"
+grep -q '^lemma fo_actual_ideal_certificate:' "$workdir/Audit_R1_FO_Actual_Ideal_Gap-c01-new-bridges.log"
+grep -q '^lemma fo_prg25_bad_bound:' "$workdir/Audit_R1_N25_PRG_Game-c01-new-bridges.log"
+grep -q '^lemma lazy_n_to_eager:' "$workdir/Audit_R1_N_Lazy_Eager-c01-new-bridges.log"
+grep -q '^lemma n25_lazy_eager:' "$workdir/Audit_R1_N25_Lazy_Instance-c01-new-bridges.log"
+test "$(grep -c '<@ G.get(' "$here/R1_N25_Lazy_Instance.ec")" -eq 25
+grep -q '^lemma independent_corr_failure_le_bad_alone:' "$workdir/Audit_R1_Independent_Corr_Bad-c01-new-bridges.log"
+grep -q '^lemma source_fo_bad_bound:' "$workdir/Audit_R1_Source_FO_Bad_Composed-c01-new-bridges.log"
+grep -q '^lemma source_fo_ideal_certificate:' "$workdir/Audit_R1_Source_FO_Ideal_Certificate-c01-new-bridges.log"
+grep -q '^lemma source_fo_tail_certificate:' "$workdir/Audit_R1_Source_FO_Tail_Certificate-c01-new-bridges.log"
+for name in Audit_R1_CBD_Bad_Transfer Audit_R1_CBD_Bad_Probability Audit_R1_CBD_Bad_Five_Draw_Law Audit_R1_FO_Bad_Ideal_Gap Audit_R1_FO_Actual_Law Audit_R1_Honest_Bad_Exact_Law Audit_R1_FO_Actual_Ideal_Gap Audit_R1_N25_PRG_Game Audit_R1_N_Lazy_Eager Audit_R1_N25_Lazy_Instance Audit_R1_Independent_Corr_Bad Audit_R1_Source_FO_Bad_Composed Audit_R1_Source_FO_Ideal_Certificate Audit_R1_Source_FO_Tail_Certificate; do
+  if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-c01-new-bridges.log"; then
+    echo "unexpected axiom or admission in $name audit" >&2; exit 1
+  fi
+done
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after C01 bridge replay' >&2; exit 1
+fi
+echo 'PASS CBD bad transfer, actual FO noise law and conditional C01 composition; concrete C01 remains open'

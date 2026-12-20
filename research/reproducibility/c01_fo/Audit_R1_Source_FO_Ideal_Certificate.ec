@@ -1,0 +1,2 @@
+require import R1_Source_FO_Ideal_Certificate.
+print source_fo_ideal_certificate.

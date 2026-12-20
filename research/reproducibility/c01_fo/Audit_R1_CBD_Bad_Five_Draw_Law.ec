@@ -1,0 +1,9 @@
+require import R1_CBD_Bad_Five_Draw_Law.
+
+print R1_CBD_Bad_Five_Draw_Law.vector_direct_bytes.
+print R1_CBD_Bad_Five_Draw_Law.scalar_direct_bytes.
+print R1_CBD_Bad_Five_Draw_Law.bad_directcalls_bytecalls.
+print R1_CBD_Bad_Five_Draw_Law.badalone_byteeta.
+print R1_CBD_Bad_Five_Draw_Law.badalone_eq_byte.
+print R1_CBD_Bad_Five_Draw_Law.badalone_le_signed.
+print R1_CBD_Bad_Five_Draw_Law.badalone_le_certified_tail.

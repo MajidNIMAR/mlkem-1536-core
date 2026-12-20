@@ -1,0 +1,5 @@
+require import R1_Independent_Corr_Bad.
+print eta_plus_delta_radius.
+print correction_failure_eq_decoded.
+print correction_failure_implies_bad.
+print independent_corr_failure_le_bad_alone.

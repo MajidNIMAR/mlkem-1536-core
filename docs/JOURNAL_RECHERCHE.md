@@ -1,5 +1,90 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — raccord complet de la correction idéale à FO
+
+Une preuve stricte et auditée montre que le mauvais événement du jeu
+FO honnête a exactement la marginale de `BadAlone` sous `G` idéal. Une
+seconde établit l'égalité de probabilité du jeu indépendant entier à
+cinq tirages avec 25 blocs CBD(3), puis son implication vers la queue
+signée. Le théorème `source_fo_tail_certificate` compose ces résultats
+avec le jeu de distinction à 25 sorties dans la borne IND-CCA source.
+Le terme de correction est
+`393227·(tail_bound+2^-256+eps_N)`, sous prémisses explicites de queue,
+distinction, budgets et terminaison. Le lecteur rationnel vérifie
+`δ_004<2^-310` et la conséquence arithmétique `<2^-237` dans le modèle
+idéal ; la preuve EasyCrypt de l'inégalité MGF manque encore.
+
+Le calendrier exact des 25 requêtes à un oracle `N` idéal a aussi été
+rejoué dans ses représentations paresseuse et totale. La projection
+de la table totale vers le jeu de 25 sorties reste en cours. Les
+interfaces PKE déclarées, les fonctions SHA3/SHAKE fixées, les avantages
+natifs et le rattachement au Rust exact ne sont pas clos. **C01 concret
+reste ouvert.**
+Une contre-vérification native distincte a fixé un contrat suffisant
+pour un diagnostic classique idéal sous caps illustratifs ; elle n'a
+établi aucun avantage Module-LWE aux ressources physiques composées.
+
+## 20 décembre 2026 — enveloppe des quatre corrections FO
+
+Un théorème EasyCrypt vérifié et audité relie les quatre jeux de
+correction exacts de la borne FO au même événement de bruit indépendant
+du message, sous les contrats de terminaison affichés. Leur somme
+pondérée est au plus `393226 * Pr[BadAlone.bad_noise]`. Une autre preuve
+place le coût symbolique de passage au jeu N idéal à `2^-256 + eps_N`.
+Le théorème FO source complet a ensuite été recomposé avec ce même
+événement, donnant le coefficient `393227` sous l'égalité honnête
+explicitement requise, sans effacer les autres contributions.
+Ni `eps_N` pour SHAKE fixé ni les avantages natifs ne sont chiffrés.
+**C01 concret reste ouvert.**
+
+## 20 décembre 2026 — loi effective du jeu de bruit FO
+
+Une preuve EasyCrypt avec audit d'import et sceau montre que l'événement
+`BadAlone` du clone FO a exactement la loi du programme qui tire la
+graine `d` réelle et des coins indépendants, puis applique la génération
+et les fonctions de bruit déclarées par R1. Cette égalité n'exige aucune
+uniformité de la sortie `kg_expand(d)` et élimine un raccord de
+distribution. La distance vers le jeu N idéal et la loi de SHAKE fixé
+restent sans borne. **C01 concret reste ouvert.**
+
+## 20 décembre 2026 — convolution CBD signée et bruit R1
+
+Trois sources EasyCrypt et leur audit d'import prouvent la congruence
+modulo 7681 entre le bruit d'anneau avant compression et la convolution
+entière signée des 25 tirages CBD(3), pour chaque coefficient. Le sceau
+de la capsule et son rejeu strict passent ; seuls les quatre fichiers
+de preuve nécessaires rejoignent le lot public. Le lecteur du
+certificat rationnel épingle leurs empreintes. L'identité ne déduit
+pas une loi probabiliste du SHAKE fixé. **C01 concret reste ouvert.**
+
+Un second module audité relie la loi d'un vecteur de six bruits CBD
+idéaux à six blocs uniformes de 192 octets et démontre que l'événement
+de bruit dans cette représentation implique la queue entière signée.
+Le transfert de probabilité du jeu complet à cinq tirages a été établi
+ensuite ; la borne MGF dans EasyCrypt reste à établir.
+
+## 20 décembre 2026 — événement exact de correction du PKE R1
+
+Des sources EasyCrypt avec audits d'import ont relié l'échec du
+déchiffrement mathématique, pour toute paire de clés sérialisée et tout
+message, à un événement de bruit indépendant du message. Le résidu de
+compression est borné déterministiquement à 120 ; hors d'un coefficient
+de bruit de valeur au plus `−1800` ou au moins `1800`, le décodeur
+restitue le message. Une spécialisation à KeyGen honnête retrouve les
+rôles et nonces R1. Les capsules locales et leurs sources publiables
+ont été vérifiées par empreintes. La loi probabiliste du SHAKE fixé
+n'en découle pas. **C01 concret reste ouvert.**
+
+## 20 décembre 2026 — couplage idéal avec sorties KeyGen corrélées
+
+Deux preuves EasyCrypt distinctes ont supprimé l'hypothèse inutile
+d'une graine `sigma` uniforme dans un jeu abstrait de 25 bruits CBD
+idéaux. Elles admettent une loi conjointe arbitraire pour `(rho,sigma)`
+ou directement la sortie déclarée `kg_expand(d)`. Les coins frais sont
+uniformes ; la collision de graines a la probabilité exacte `2^-256`.
+Le lien à une table N paresseuse et aux fonctions SHAKE fixées reste
+à établir. **C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — fenêtre de récupération du message
 
 Un théorème EasyCrypt distinct vérifie que le décodeur mathématique

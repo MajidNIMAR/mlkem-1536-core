@@ -1,0 +1,2 @@
+require import R1_Source_FO_Bad_Composed.
+print source_fo_bad_bound.

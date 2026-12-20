@@ -1,0 +1,8 @@
+require import R1_Honest_Context_Law R1_Honest_Bad_Exact_Law.
+
+print R1_Honest_Context_Law.context_bad_law.
+print R1_Honest_Bad_Exact_Law.honest_seq_prob.
+print R1_Honest_Bad_Exact_Law.honest_seq_one.
+print R1_Honest_Bad_Exact_Law.honest_one_distribution.
+print R1_Honest_Bad_Exact_Law.honest_one_to_bad.
+print R1_Honest_Bad_Exact_Law.honest_bad_marginal.

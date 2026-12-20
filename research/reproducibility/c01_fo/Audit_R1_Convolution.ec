@@ -1,0 +1,8 @@
+require import R1_Convolution_Base R1_Convolution_Noise R1_Convolution_CBD.
+
+print R1_Convolution_Base.of_coefficients_signed_at.
+print R1_Convolution_Base.product_signed_conv_mod.
+print R1_Convolution_Base.dot_arrays_signed_mod.
+print R1_Convolution_Noise.noise_arrays_signed_mod.
+print R1_Convolution_CBD.poly_of_noise_bytes_signed.
+print R1_Convolution_CBD.cbd_bytes_noise_signed_mod.

@@ -3,6 +3,7 @@
 *.png binary
 *.pdf binary
 *.xlsx binary
+/research/reproducibility/c01_fo/*.ec -text whitespace=cr-at-eol,-blank-at-eof
 /vectors/nist-acvp/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
 /references/** -text whitespace=cr-at-eol,-blank-at-eof
 /references/correctness-2026/*.html -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol

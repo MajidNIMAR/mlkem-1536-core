@@ -1,0 +1,2 @@
+require import R1_Bad_Noise_Exists.
+print R1_Bad_Noise_Exists.bad_noise_exists.

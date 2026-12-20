@@ -1,0 +1,6 @@
+require import R1_CBD_Bad_Transfer.
+
+print R1_CBD_Bad_Transfer.byte_noise_signed_congruent.
+print R1_CBD_Bad_Transfer.dnoise_vector_as_six_bytes.
+print R1_CBD_Bad_Transfer.byte_bad_eta_implies_signed_bad.
+print R1_CBD_Bad_Transfer.byte_list_bad_implies_signed.
