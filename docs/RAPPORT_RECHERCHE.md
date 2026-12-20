@@ -13,6 +13,14 @@ physiques complets. Le passage au bruit signé du certificat, aux lois
 seedées, aux avantages natifs et aux fonctions fixées demeure à établir.
 **C01 concret reste ouvert.**
 
+**20 décembre 2026 — fenêtre déterministe du décodeur.** Un second
+théorème EasyCrypt prouve que le message mathématique R1 est récupéré
+si chacun des 256 coefficients d'erreur centrés reste dans
+`[-1919,1919]`. La preuve passe 82/82 obligations et l'audit d'import
+6/6 ; la capsule scellée a été rejouée dans un dossier de travail neuf.
+Cette propriété n'attribue pas une loi aux graines ni une probabilité
+au bruit source. Le raccord au certificat `δ_004` reste ouvert.
+
 **20 décembre 2026 — correction seedée dans un jeu idéal.** Un modèle
 EasyCrypt définit la conversion CBD(3) de 192 octets uniformes par
 polynôme et les 25 rôles de nonce de R1. Trois sources et leurs trois
@@ -22,7 +30,8 @@ des deux graines, une probabilité de collision `2^-256` et la borne
 contre-vérifiée passe ses six rejeux stricts. Le modèle ne démontre ni
 l'égalité avec `R1HonestCorr`, ni l'import formel de `δ_004`, ni une loi
 pour SHAKE fixée. Un contrôle Python public épingle la loi CBD(3) des
-25 tirages indépendants et recalcule la fraction rationnelle `δ_004`,
+25 tirages indépendants, vérifie les 3 072 paires distinctes de chaque
+coefficient négacyclique et recalcule la fraction rationnelle `δ_004`,
 sans combler ces ponts formels. **C01 concret reste ouvert.**
 
 **20 décembre 2026 — voie de correction par le seul bruit.** Une

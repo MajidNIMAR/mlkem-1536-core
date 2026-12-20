@@ -1,5 +1,13 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — fenêtre de récupération du message
+
+Un théorème EasyCrypt distinct vérifie que le décodeur mathématique
+restitue le message lorsque tous les coefficients d'erreur centrés
+restent dans `[-1919,1919]`. Son audit d'import et un rejeu neuf passent.
+Le théorème est déterministe ; sa composition avec le bruit seedé et
+le certificat `δ_004` reste à faire. **C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — identité du bruit et ressources de la borne FO
 
 Le rejeu EasyCrypt a vérifié l'identité déterministe du décodage R1

@@ -42,7 +42,7 @@ for name in R1_Sampler_Core R1_Matrix_Cap R1_Noise_Adapter Audit_R1_Sampler R1_P
   cp "$sampler_here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$sampler_here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
-for name in R1_Noise_Only_Deterministic Audit_R1_Noise_Only_Deterministic; do
+for name in R1_Noise_Only_Deterministic Audit_R1_Noise_Only_Deterministic R1_Decode_Safety Audit_R1_Decode_Safety; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
@@ -605,3 +605,36 @@ if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unexpected .eco cache after deterministic noise replay' >&2; exit 1
 fi
 echo 'PASS deterministic PKE decoding-noise identity; no correction probability or concrete C01 claim'
+
+for name in R1_Decode_Safety Audit_R1_Decode_Safety; do
+  log="$workdir/$name-decode-safety.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  if grep -q 'Dynlink error' "$log"; then
+    echo "WARN Why3 plugin loader diagnostics recorded in $log" >&2
+  fi
+  echo "PASS $name"
+done
+decode_audit="$workdir/Audit_R1_Decode_Safety-decode-safety.log"
+grep -q '^op centered_coeff ' "$decode_audit"
+for name in centered_coeff_mod coefficients_add recover_under_centered_noise; do
+  grep -q "^lemma $name:" "$decode_audit" || {
+    echo "missing decoder safety lemma: $name" >&2; exit 1
+  }
+done
+if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$decode_audit"; then
+  echo 'unexpected axiom or admission in decoder safety audit' >&2; exit 1
+fi
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after decoder safety replay' >&2; exit 1
+fi
+echo 'PASS deterministic R1 decoder safety radius; no failure-probability or concrete C01 claim'

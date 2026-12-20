@@ -23,6 +23,10 @@ PINS = {
         "ed110ea47fa118b0777cf5cc3073cc5bf42cf306761661d6df50c7fc08408918",
     "research/reproducibility/c01_fo/R1_PKE_Algebra.ec":
         "2ee7358f54f46964bb31e0e5ae674c830d9c4244cddedaa6027fd2d555bbb433",
+    "research/reproducibility/c01_fo/R1_Noise_Only_Deterministic.ec":
+        "ad7732457d84bf7f8d46b0e8ac04721d4de425fb57898df6557cfe4375dd06cd",
+    "research/reproducibility/c01_fo/R1_Ring.ec":
+        "81f79789c5cd38a2169553aeffb206c38a4b8cb384c3e7eb77804def5194f847",
     "research/reproducibility/c01_fo/R1_RingCodec.ec":
         "3dc5634c38f63b502ddece0d4a77eeb7f376d7e82c285aeac364cfcc6cd2c543",
     "research/reproducibility/c01_fo/R1_VectorCodec.ec":
@@ -129,6 +133,56 @@ def main() -> None:
     require([counts[i] for i in range(-3, 4)] == [1, 6, 15, 20, 15, 6, 1],
             "CBD(3) distribution changed")
     require(sum(counts.values()) == 64, "CBD(3) mass mismatch")
+    product_counts = Counter(a * b for a in range(-3, 4)
+                             for b in range(-3, 4)
+                             for _ in range(counts[a] * counts[b]))
+    require(all(product_counts[value] == product_counts[-value]
+                for value in product_counts),
+            "CBD product is not sign-symmetric")
+    require(all(counts[value] == counts[-value] for value in counts),
+            "CBD marginal is not sign-symmetric")
+    ring = (ROOT / "research/reproducibility/c01_fo/R1_Ring.ec").read_text(
+        encoding="utf-8"
+    )
+    pke_algebra = (ROOT / "research/reproducibility/c01_fo/"
+                   "R1_PKE_Algebra.ec").read_text(encoding="utf-8")
+    noise_identity = (ROOT / "research/reproducibility/c01_fo/"
+                      "R1_Noise_Only_Deterministic.ec").read_text(
+                          encoding="utf-8"
+                      )
+    require(has(r"op Zp\.p <- 7681,\s*op PolyReduce\.n <- 256", ring),
+            "quotient-ring parameters changed")
+    require(has(r"op dot \(x y : vector\) : poly = M6\.Vector\.dotp x y",
+                pke_algebra), "PKE dot product changed")
+    require(has(r"op encrypt_v .*?\(dot t r\) e2\) m", pke_algebra),
+            "PKE ciphertext expression changed")
+    require(has(r"op noise_eta .*?dot e r\) e2\)\s*"
+                r"\(R1_Ring\.neg \(R1_PKE_Algebra\.dot s e1\)\)",
+                noise_identity), "proved noise identity changed")
+
+    # For each output coefficient j in the negacyclic ring, every one of
+    # the 3,072 product terms has its own pair of independent CBD inputs.
+    # Signs introduced by X^256=-1 and by subtraction preserve the law
+    # because the CBD product distribution is symmetric.
+    for j in range(256):
+        used = set()
+        terms = 0
+        for row in range(6):
+            for k in range(256):
+                partner = (j - k) % 256
+                for left, right in (("e", "r"), ("s", "e1")):
+                    a = (left, row, k)
+                    b = (right, row, partner)
+                    require(a not in used and b not in used,
+                            f"reused CBD input in coefficient {j}")
+                    used.add(a)
+                    used.add(b)
+                    terms += 1
+                require(k + partner in (j, j + 256),
+                        "unexpected negacyclic wrap")
+        require(terms == 3072 and len(used) == 6144,
+                f"wrong product population for coefficient {j}")
+        require(("e2", 0, j) not in used, "scalar noise overlaps product")
     require(all((7681 + cbd3(word)) % 7681 in
                 ({0, 1, 2, 3} | {7681 - i for i in range(1, 4)})
                 for word in range(64)), "canonical CBD support changed")
@@ -146,6 +200,12 @@ def main() -> None:
     mgf_product = sum((ca * cb * z**(a * b)
                        for a, ca in counts.items() for b, cb in counts.items()),
                       Fraction(0)) / 4096
+    mgf_product_negative = sum((ca * cb * z**(-a * b)
+                                for a, ca in counts.items()
+                                for b, cb in counts.items()),
+                               Fraction(0)) / 4096
+    require(mgf_product_negative == mgf_product,
+            "signed negacyclic product changes the MGF")
     for key, actual in (("mgf_e2", mgf_e2), ("mgf_product", mgf_product)):
         recorded = cert[key]
         require(actual == Fraction(int(recorded["numerator_hex"], 16),
@@ -160,6 +220,7 @@ def main() -> None:
 
     print("PASS ideal CBD law: 192 bytes -> 256 disjoint CBD(3) coefficients")
     print("PASS independent R1 noise schedule: 24 vector rows + one e2 polynomial")
+    print("PASS negacyclic pairing: 3,072 disjoint products per output coefficient")
     print("PASS exact run-004 MGF and rational certificate comparison")
 
 

@@ -84,6 +84,16 @@ failure probability exceeds the independent-noise experiment by at most
 `2^-256`. The link to the deterministic samplers in `R1HonestCorr`, the
 rational correction certificate and fixed SHAKE remains open.
 
+A newly checked deterministic EasyCrypt identity expresses mathematical
+R1 PKE decryption, after exact vector serialization and ciphertext
+compression, as the encoded message plus ring noise and the exact
+compression residual. The [public FO replay](research/reproducibility/c01_fo/README.md)
+includes its source and import audit. This identity does not yet bound
+failure probability or justify the fixed SHA3/SHAKE implementation.
+The same replay also proves that mathematical message recovery succeeds
+when every centered error coefficient lies within `[-1919,1919]`.
+Applying this window to the seeded noise distribution remains open.
+
 The public [matrix-game replay](research/reproducibility/c01_matrix_game/README.md)
 checks a conditional one-key coupling between the source matrix sampler
 and its bounded mathematical model, including adaptive Decaps responses.

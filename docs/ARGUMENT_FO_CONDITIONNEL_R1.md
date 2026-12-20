@@ -108,6 +108,28 @@ le terme de correction de l'événement étudié par le certificat, mais
 ne démontre encore ni la loi du bruit signé entier ni sa probabilité
 dans les jeux seedés ou à SHAKE fixé.
 
+Un second lemme EasyCrypt prouve que `recover_message(message_poly(m)+err)`
+rend `m` si les 256 coefficients centrés de `err` restent dans
+`[-1919,1919]`. Son audit séparé a passé 6/6 obligations après 82/82
+pour la source. Il reste à démontrer que l'erreur issue de l'identité
+précédente satisfait cette condition sauf dans l'événement de bruit
+borné par le certificat.
+
+Dans le jeu où les 25 polynômes CBD(3) sont indépendants, chaque
+coefficient du bruit signé est la somme de 3 072 produits de deux
+coefficients CBD(3) et d'un coefficient CBD(3) supplémentaire. Pour un
+coefficient de sortie fixé, chaque entrée apparaît dans une seule de
+ces paires ; les signes de la convolution négacyclique et de la
+soustraction ne changent pas la loi symétrique des produits. Le lecteur
+public `verify_cbd_independent.py` contrôle les indices pour les 256
+coefficients, les MGF rationnelles et la fraction du certificat
+`δ_004`. Avec `z=13/10`, l'inégalité exponentielle et la réunion des
+256 événements donnent le majorant rationnel
+`δ_004 = 2·256·MGF_produit(z)^3072·MGF_CBD(z)/z^1800 < 2^-310`
+**dans ce jeu indépendant**, sous l'implication déterministe entre
+échec et dépassement du seuil. Cela ne remplace pas
+une preuve de cette implication pour le jeu seedé du moteur.
+
 Une décomposition papier plus ciblée utilise l'implication
 déterministe du certificat R1 : l'échec suppose qu'au moins un
 coefficient du bruit dépasse le seuil certifié. Cet événement ne

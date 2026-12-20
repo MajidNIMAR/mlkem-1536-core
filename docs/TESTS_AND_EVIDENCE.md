@@ -1,10 +1,16 @@
 # Selected verification and test record
 
+The deterministic decoder-window capsule passed 82/82 EasyCrypt source
+obligations and 6/6 independent import-audit obligations, then a fresh
+replay with the pinned public R1 imports. Its sealed manifest passed a
+read-only check. It proves message recovery for centered mathematical
+error coefficients in `[-1919,1919]`, without a seeded-failure bound.
+
 The deterministic R1 decoding-noise capsule passed strict EasyCrypt
 source compilation and an independent import audit covering five lemmas.
 Its sealed manifest and pinned imports passed read-only verification and
-counter-review. The public FO replay now includes the two proof sources;
-its complete CI replay is pending for this publication. The theorem is
+counter-review. The public FO replay includes the two proof sources and
+its complete CI replay passed for commit `dbf44d7`. The theorem is
 pointwise in the mathematical PKE and codecs and has no seeded-failure
 probability conclusion. A separate sealed reader recalculated the two
 CPA and four correctness source-operation vectors in the complete FO
@@ -16,8 +22,10 @@ manifest and a read-only counter-review. Its proved comparison is
 `P_seeded_fail <= P_independent_fail + 2^-256`; it does not transfer
 that result to fixed SHAKE or the `R1HonestCorr` game.
 The public `verify_cbd_independent.py` also checks the 192-byte CBD(3)
-bit partition, 25 independent polynomial draws, and the exact rational
-MGF/certificate comparison against pinned public sources. It does not
+bit partition, 25 independent polynomial draws, 3,072 disjoint
+negacyclic product pairings for each of 256 output coefficients, and
+the exact rational MGF/certificate comparison against pinned public
+sources. It does not
 prove the failure-event implication in EasyCrypt.
 
 The sealed full source-to-FO capsule passed 155/155 EasyCrypt source

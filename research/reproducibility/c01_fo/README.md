@@ -60,8 +60,10 @@ suivent R1. Les lemmes donnent
 `R1HonestCorr`, l'import de `δ_004` et SHAKE fixée ne sont pas prouvés.
 Le contrôle Python `verify_cbd_independent.py` épingle les sources
 publiques, vérifie la partition des bits en coefficients CBD(3), les
-25 tirages indépendants et recalcule exactement les MGF et la fraction
-de `δ_004`. Il contrôle la loi d'entrée et l'arithmétique du certificat,
+25 tirages indépendants, les 3 072 paires distinctes de chaque coefficient
+de la convolution négacyclique et la symétrie des signes, puis recalcule
+exactement les MGF et la fraction de `δ_004`. Il contrôle la loi d'entrée,
+le comptage des facteurs et l'arithmétique du certificat,
 sans prouver la majoration de l'échec du jeu EasyCrypt par ce certificat.
 
 `R1_Noise_Only_Deterministic.ec` prouve maintenant une identité
@@ -78,8 +80,18 @@ journaux locaux ont signalé des avertissements de chargement de plugins
 Why3 malgré 100 % d'obligations vérifiées ; le rejeu les signale sans
 les masquer. Cette identité **ne borne pas** une probabilité d'échec :
 le raccord du bruit modulo 7681 au bruit signé entier du certificat
-`δ_004`, le seuil de décodage, les sorties SHA3/SHAKE fixées et le binaire
+`δ_004`, l'application du seuil au bruit source, les sorties SHA3/SHAKE fixées et le binaire
 Rust restent à établir. **C01 concret reste ouvert.**
+
+`R1_Decode_Safety.ec` ajoute une fenêtre de décodage **déterministe** :
+pour tout message de 32 octets et tout polynôme d'erreur, si ses 256
+coefficients centrés sont compris entre `−1919` et `1919`, le décodage
+de `message_poly(m)+err` rend exactement `m`. La preuve EasyCrypt a
+passé 82/82 obligations et son audit d'import séparé 6/6 ; le rejeu
+public recompile les deux sources et conserve les journaux. Ce lemme
+ne démontre pas que le bruit `noise_eta+compression_delta` satisfait
+la fenêtre avec une probabilité donnée. Le pont vers le bruit signé du
+certificat et les distributions de graines reste ouvert.
 
 Ce lot rejoue la preuve générique FO publiée par [Almeida et al.](https://eprint.iacr.org/2024/843), puis vérifie des adaptateurs pour le profil expérimental R1 : tailles et types, algèbre de la PKE, codecs 13/5/1 bits et énumération bornée des messages. Les audits importent les théorèmes depuis un second fichier : cette étape détecte notamment une preuve laissée ouverte à la fin d'un clone. Le modèle de traces à deux phases ancien reste séparé du jeu FO source ; le nouveau raccord du jeu source à une préphase abstraite est décrit ci-dessous.
 

@@ -53,6 +53,12 @@ Its source and independent import audit replay strictly, with a sealed
 local capsule and a public replay module. This is a pointwise identity,
 not a failure-probability bound; the signed integer noise law of the
 `δ_004` certificate and its seeded distribution are separate links.
+A second independently audited theorem proves the exact decoder window:
+if every centered coefficient of a mathematical error polynomial is in
+`[-1919,1919]`, recovering an encoded 32-byte message returns that
+message. It passed 82/82 source and 6/6 import-audit obligations,
+including a fresh replay. The implication from the actual noise plus
+compression residual to this window is not yet established.
 
 The two CPA and four correctness games in the composed FO theorem now
 have separately recalculated source-level PKE operation vectors in a
