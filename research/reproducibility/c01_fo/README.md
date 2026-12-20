@@ -4,9 +4,12 @@
 pour l'étude d'une réduction FO quantique : pour tout adversaire
 terminant qui choisit le message après une clé honnête, la probabilité
 d'échec est au plus `2^-300+aKG+aN12+aN13` sous les trois écarts de jeu
-explicites. Son audit est inclus dans le rejeu strict. La construction
-formelle du sélecteur fini maximisant l'échec par clé, puis le raccord
-des rôles QROM, des ressources et des fonctions fixées, restent ouverts.
+explicites. `R1_Duman_Finite_Selector.ec` construit un sélecteur
+symbolique maximal sur les messages de 32 octets, prouve sa propriété
+pour chaque clé et borne son jeu. Les deux audits sont inclus dans le
+rejeu strict. L'égalité machine distincte du jeu avec `E[max_m]`, puis
+le raccord des rôles QROM, des ressources et des fonctions fixées,
+restent ouverts.
 Ce résultat ne ferme pas C01 concret.
 
 `R1_Source_FO_Dyadic300.ec` instancie maintenant la borne source à trois

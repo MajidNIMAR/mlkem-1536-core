@@ -98,6 +98,10 @@ for name in R1_Duman_Delta_Conditional Audit_R1_Duman_Delta_Conditional; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
+for name in R1_Duman_Finite_Selector Audit_R1_Duman_Finite_Selector; do
+  cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
 
 if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unverified .eco cache present' >&2; exit 1
@@ -1014,6 +1018,21 @@ for name in R1_Duman_Delta_Conditional Audit_R1_Duman_Delta_Conditional; do
   fi
   echo "PASS $name"
 done
+for name in R1_Duman_Finite_Selector Audit_R1_Duman_Finite_Selector; do
+  log="$workdir/$name-c01-duman-selector.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
 require_audit_lemma() {
   lemma=$1
   log=$2
@@ -1099,6 +1118,8 @@ require_audit_lemma source_fo_three_primitive_bound "$workdir/Audit_R1_Source_FO
 require_audit_lemma ideal_bad_dyadic300 "$workdir/Audit_R1_MGF_Ideal_Dyadic300-c01-ideal-dyadic.log"
 require_audit_lemma source_fo_three_primitive_dyadic300 "$workdir/Audit_R1_Source_FO_Dyadic300-c01-source-dyadic.log"
 require_audit_lemma duman_delta1_three_gap "$workdir/Audit_R1_Duman_Delta_Conditional-c01-duman-delta.log"
+require_audit_lemma worst_pke_message_spec "$workdir/Audit_R1_Duman_Finite_Selector-c01-duman-selector.log"
+require_audit_lemma duman_finite_worst_game_bound "$workdir/Audit_R1_Duman_Finite_Selector-c01-duman-selector.log"
 for name in Audit_R1_CBD_Bad_Transfer Audit_R1_CBD_Bad_Probability Audit_R1_CBD_Bad_Five_Draw_Law Audit_R1_FO_Bad_Ideal_Gap Audit_R1_FO_Actual_Law Audit_R1_Honest_Bad_Exact_Law Audit_R1_FO_Actual_Ideal_Gap Audit_R1_N25_PRG_Game Audit_R1_N_Lazy_Eager Audit_R1_N25_Lazy_Instance Audit_R1_Independent_Corr_Bad Audit_R1_Source_FO_Bad_Composed Audit_R1_Source_FO_Ideal_Certificate Audit_R1_Source_FO_Tail_Certificate; do
   if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-c01-new-bridges.log"; then
     echo "unexpected axiom or admission in $name audit" >&2; exit 1
@@ -1149,6 +1170,10 @@ fi
 if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' \
   "$workdir/Audit_R1_Duman_Delta_Conditional-c01-duman-delta.log"; then
   echo 'unexpected axiom or admission in Duman correctness audit' >&2; exit 1
+fi
+if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' \
+  "$workdir/Audit_R1_Duman_Finite_Selector-c01-duman-selector.log"; then
+  echo 'unexpected axiom or admission in Duman selector audit' >&2; exit 1
 fi
 if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unexpected .eco cache after C01 bridge replay' >&2; exit 1

@@ -1,12 +1,40 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — réexamen du dossier QROM/RC1.** Une contre-lecture
+du témoin exécutable et du compte de ressources historiques a trouvé
+un raccord de l'interface publique complète qui n'est pas encore
+établi par les pièces conservées. La préphase quantique du jeu exact
+demande également une composition distincte à vérifier. Le verdict
+antérieur de complétude conditionnelle est suspendu en attendant ces
+preuves. Les certificats classiques et les calculs idéaux restent
+valides dans leurs portées. Aucun défaut du moteur n'est établi.
+**C01 concret reste ouvert.**
+
+**20 décembre 2026 — audit indépendant de l'instanciation fixée.** Neuf
+sources primaires et locales ont été épinglées et relues pour les six
+rôles SHA3/SHAKE conjoints de R1. Les théorèmes examinés ne donnent pas
+une borne chiffrée pour leur instance fixe avec Décaps adaptatif. Le
+dossier distingue le raccord passif de la sortie jointe, des coins et
+du chiffré, puis la simulation adaptative complète, comme les deux
+résultats propres à R1 encore nécessaires. Son vérificateur de sources
+et d'arithmétique passe, sans démontrer ces deux résultats. Il s'agit
+d'une limite de la preuve disponible, pas d'une attaque R1.
+Un contre-modèle à oracles séparé montre que les prémisses marginales
+examinées ne suffisent pas, en général, à déduire le saut passif conjoint.
+Sa combinatoire exacte est vérifiée ; sa borne de requêtes est un argument
+papier. Ce modèle synthétique ne vise ni R1 ni SHA3 fixé.
+**C01 concret reste ouvert.**
+
 **20 décembre 2026 — entrée de correction pour le théorème FO quantique.**
 Un nouveau théorème EasyCrypt audité borne le jeu de correction PKE
 pour tout sélecteur terminant du message après la clé honnête par
 `2^-300+aKG+aN12+aN13`. Le rejeu strict et le vérificateur scellé
-passent. Le passage formel à l'espérance des maxima du théorème publié
-est encore en cours ; les trois écarts de primitives ne sont pas bornés
-pour l'instance fixée. **C01 concret reste ouvert.**
+passent. Un second théorème strict construit un choix symbolique du pire
+message sur les 32 octets et borne son jeu, avec audit et rejeu scellés.
+L'identité machine séparée de la probabilité de ce jeu avec l'espérance
+des maxima du théorème publié est encore en cours ; les trois écarts de
+primitives ne sont pas bornés pour l'instance fixée.
+**C01 concret reste ouvert.**
 
 **20 décembre 2026 — seconde borne FO quantique examinée.** Le
 [corollaire de Ge–Liao–Xue](https://opencryptology.org/2024/777/versions/20260428T172000Z.pdf)

@@ -39,14 +39,27 @@ evidence needed to examine its evolution.
 
 ## Project checkpoint — 20 December 2026
 
+A renewed audit found that the historical QROM/RC1 proof package has
+two composition links still under review. Its previous complete
+conditional characterization is therefore suspended; the verified
+classical source results and ideal calculations retain their stated
+scope. This is a proof-scope correction, not an engine failure.
+
 A strict theorem now bounds the PKE correction game for every
 terminating message choice made after seeing an honest key by
-`2^-300+aKG+aN12+aN13`. The finite-selector link to the QROM theorem's
-expected worst-message quantity is still being formalized. A separate
+`2^-300+aKG+aN12+aN13`. A second strict proof constructs the symbolic
+worst-message selector and bounds its game; an explicit machine identity
+with the QROM theorem's `E[max_m]` expression is still being formalized.
+A separate
 review found a QROM FO bound whose message term avoids an arithmetic
 obstacle in an earlier bound, but its construction and costs are not yet
 instantiated for R1. The fixed SHA3/SHAKE and native PKE assumptions
 remain open. **Concrete C01 is open; R1 is experimental.**
+
+An independent source audit has isolated the two remaining
+construction-specific fixed-function proof steps: preserving the joint
+key, coins and ciphertext in the passive game, and simulating adaptive
+decapsulation with complete costs. Neither is yet bounded for R1.
 
 The checked source IND-CCA certificate now includes the fully proved
 ideal correction value `2^-300` alongside three explicit, unbounded

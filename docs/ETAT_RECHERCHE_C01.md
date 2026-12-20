@@ -1,12 +1,25 @@
 # Current research scope and the conditional C01 argument
 
+A renewed audit of the historical QROM/RC1 composition found that its
+executable witness does not yet cover the full public oracle interface
+claimed by the report. The later resource ledger alone does not close
+that proof step. A separate composition for a quantum prechallenge
+phase is also under review. Until both links are established, the
+earlier "complete conditional QROM" characterization is suspended.
+The classical source certificates and ideal arithmetic keep their
+stated scope. This is a proof-scope finding, not an R1 break.
+**Concrete C01 remains open.**
+
 The strict, import-audited `R1_Duman_Delta_Conditional` proves a
 universal correctness-game bound for every terminating adversarial
 message selector after an honest PKE key: `2^-300+aKG+aN12+aN13`.
-Its sealed verifier passes. A finite-selector formalization is still
-needed before calling this exact theorem the `E[max_m]` quantity in the
-QROM FO theorem. The three primitive gaps have no numeric bound for
-the fixed instance. **Concrete C01 remains open.**
+`R1_Duman_Finite_Selector` now constructs a symbolic maximizer over the
+exact 32-byte message domain, proves its per-key property and applies
+that universal bound to its correctness game. Both sealed verifiers pass.
+The separate machine equality of this game probability to the published
+`E[max_m]` expression is still being formalized, and the selector has no
+resource-bounded implementation. The three primitive gaps have no numeric
+bound for the fixed instance. **Concrete C01 remains open.**
 
 A source-pinned [QROM FO theorem screen](https://opencryptology.org/2021/1351/versions/20240114T061328Z.pdf)
 now includes adaptive classical
@@ -47,6 +60,22 @@ permutation; it supplies no small uniform replacement bound for the
 public fixed Keccak permutation. The audit is a limit of the proof
 method, not a finding of an R1 break. The fixed-function bridge and
 machine-resource qualification remain open.
+
+A separate independent, source-pinned review confirms this fixed-function
+gap. It identifies two construction-specific results still needed for a
+noncircular path: a passive reduction preserving the joint key, coins
+and ciphertext of the same R1 encapsulation, followed by an adaptive
+Decaps simulation with quantum public-function access and full costs.
+The existing local decomposition is classical and has unbounded terms;
+neither result is supplied by the reviewed theorems. **Concrete C01
+remains open.**
+
+A separate oracle-model counterexample shows that the available
+fresh-randomness PKE guarantee and several marginal hash-output games
+do not imply the needed joint passive step in general. Its exact
+finite arithmetic and source pins pass, while its query bound remains
+a paper argument. It concerns a synthetic construction, not R1 or
+fixed SHA3. A proof for the actual joint R1 operations is still needed.
 
 `R1_Source_FO_Three_Primitive` composes the three explicit seeded-noise
 games with the same two-stage source IND-CCA theorem. Its correction

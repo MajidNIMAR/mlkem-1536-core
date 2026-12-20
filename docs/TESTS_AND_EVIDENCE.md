@@ -1,11 +1,31 @@
 # Selected verification and test record
 
+The renewed QROM/RC1 proof audit found that the historical executable
+graph witness and resource ledger do not yet establish the complete
+public-oracle composition, and the quantum prechallenge linkage remains
+under review. This is a scope result from source inspection, not a
+failure of the engine tests or an attack finding. The earlier conditional
+completeness description is suspended pending a verified composition.
+
+An independent fixed-function applicability capsule pins nine primary
+and local sources and passes its verifier. It checks elementary proof
+method limits and identifies the two R1-specific theorems needed for a
+joint-output and adaptive-Decaps bridge. Its PASS is for source pins
+and arithmetic, not an IND-CCA bound or a verdict on Keccak security.
+
+A separate synthetic oracle-model separation passed its source-pin and
+exact-arithmetic verifier. Its public-query reasoning is a paper
+argument, not machine-checked, and it establishes no property of R1.
+
 `R1_Duman_Delta_Conditional` and its import audit passed strict
 EasyCrypt compilation and an independently invoked sealed-capsule
 verifier. The theorem covers every terminating post-key PKE message
-selector and exposes all three unbounded primitive-game gaps. The
-finite selector needed for the published `E[max_m]` expression is not
-yet a machine-checked consequence of this capsule.
+selector and exposes all three unbounded primitive-game gaps.
+`R1_Duman_Finite_Selector` then passed a separate strict EasyCrypt replay,
+import audit and sealed verifier: it selects a maximizing message for
+each key and bounds the resulting correctness game. The explicit
+game-probability equality with the published `E[max_m]` expression is
+not yet a machine-checked lemma; the selector is symbolic and uncosted.
 
 A second source-pinned QROM theorem screen and an independent formula
 review confirm that the alternative message term can pass a stronger

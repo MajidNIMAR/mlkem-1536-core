@@ -1,13 +1,42 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — requalification de la composition QROM historique
+
+Une contre-lecture de la chaîne QROM/RC1 antérieure a identifié un
+raccord non couvert par son témoin exécutable pour l'interface publique
+complète, ainsi qu'une composition à confirmer pour la préphase quantique.
+Le compte de ressources ne prouve pas à lui seul ces raccords. Le verdict
+de complétude conditionnelle est donc suspendu jusqu'à une construction
+vérifiée. Les certificats classiques et les calculs idéaux conservent
+leur portée. Aucun défaut de R1 n'est déduit. **C01 concret reste ouvert.**
+
+## 20 décembre 2026 — audit indépendant des fonctions fixées
+
+Une revue indépendante de neuf sources épinglées a vérifié la portée
+des théorèmes d'éponge et d'instanciation face aux six rôles SHA3/SHAKE
+du programme R1. Aucun ne donne la borne chiffrée commune nécessaire
+pour les fonctions fixées avec Décaps adaptatif. Le contrôle arithmétique
+et les empreintes passent. L'audit isole deux théorèmes propres à R1 à
+construire : un raccord passif de la sortie jointe, des coins et du
+chiffré, puis une simulation adaptative complète. Une décomposition
+classique locale existe mais ses termes ne sont pas bornés.
+Un contre-modèle générique distinct vérifie que les garanties marginales
+examinées ne suffisent pas à déduire le raccord passif conjoint. Son
+arithmétique exacte et ses empreintes passent ; la borne de requêtes
+reste un argument papier, et aucun résultat sur R1 fixé n'en découle.
+**C01 concret reste ouvert ; aucun défaut du moteur n'est établi.**
+
 ## 20 décembre 2026 — entrée de correction et seconde voie QROM
 
 Un théorème EasyCrypt strict borne, pour tout choix terminant du message
 après la clé PKE honnête, l'échec de correction par
 `2^-300+aKG+aN12+aN13`. Son audit et le vérificateur de capsule passent.
-L'égalité formelle avec l'espérance du maximum en message du théorème
-QROM demande encore la construction finie d'un sélecteur. Les trois
-écarts de primitives ne sont pas chiffrés pour R1 fixé.
+Un second certificat construit le sélecteur symbolique maximal sur les
+messages de 32 octets, prouve sa propriété pour chaque clé et borne son
+jeu de correction ; son rejeu strict et son audit passent. L'égalité
+machine séparée de la probabilité de ce jeu avec l'espérance des maxima
+du théorème QROM reste en cours. Les trois écarts de primitives ne sont
+pas chiffrés pour R1 fixé.
 
 Une seconde lecture du théorème FO de Ge–Liao–Xue trouve une borne dont
 le terme de message évite le plancher arithmétique de la première voie
