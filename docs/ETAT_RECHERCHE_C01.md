@@ -31,6 +31,10 @@ explicitly. It keeps both CPA terms, rejection and the other FO costs.
 The resource-indexed PKE and
 rejection advantages, a bound for fixed SHA3/SHAKE and the executed
 Rust engine are not established. **Concrete C01 remains open.**
+A pinned review of a recent tighter QROM FO theorem found a possible
+research route, but its FO variant, reduction resources and correction
+premise have not been instantiated for exact R1. It does not change the
+fixed-function or concrete C01 verdict.
 
 An independently replayed cross-clone CCA equality preserves the same
 mathematical `R1OracleKEM` and adaptive adversary while coupling the two

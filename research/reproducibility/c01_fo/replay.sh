@@ -752,9 +752,15 @@ for name in R1_Correction_Bad_Marginal R1_Correction_FO_Four R1_FunRO_FirstGet_M
   fi
   echo "PASS $name"
 done
-grep -q '^lemma four_fo_correction_terms_le_bad:' "$workdir/Audit_R1_Correction_Bad_Marginal-fo-noise-marginal.log"
-grep -q '^lemma independent_context_coins_marginal:' "$workdir/Audit_R1_Correction_Bad_Marginal-fo-noise-marginal.log"
-grep -q '^lemma honest_bad_exact_failure_le_bad:' "$workdir/Audit_R1_Honest_Bad_Conditional-fo-noise-marginal.log"
+grep -q '^lemma four_fo_correction_terms_le_bad:' "$workdir/Audit_R1_Correction_Bad_Marginal-fo-noise-marginal.log" || {
+  echo 'missing four-FO correction lemma' >&2; exit 1
+}
+grep -Eq '^lemma independent_context_coins_marginal([[:space:]]|:)' "$workdir/Audit_R1_Correction_Bad_Marginal-fo-noise-marginal.log" || {
+  echo 'missing independent-context marginal lemma' >&2; exit 1
+}
+grep -q '^lemma honest_bad_exact_failure_le_bad:' "$workdir/Audit_R1_Honest_Bad_Conditional-fo-noise-marginal.log" || {
+  echo 'missing honest correction lemma' >&2; exit 1
+}
 for name in Audit_R1_Correction_Bad_Marginal Audit_R1_Honest_Bad_Conditional; do
   if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-fo-noise-marginal.log"; then
     echo "unexpected axiom or admission in $name audit" >&2; exit 1
@@ -777,21 +783,29 @@ for name in R1_CBD_Bad_Transfer Audit_R1_CBD_Bad_Transfer R1_CBD_Bad_Probability
   fi
   echo "PASS $name"
 done
-grep -q '^lemma byte_list_bad_implies_signed:' "$workdir/Audit_R1_CBD_Bad_Transfer-c01-new-bridges.log"
-grep -q '^lemma byte_bad_eta_le_signed:' "$workdir/Audit_R1_CBD_Bad_Probability-c01-new-bridges.log"
-grep -q '^lemma badalone_le_certified_tail:' "$workdir/Audit_R1_CBD_Bad_Five_Draw_Law-c01-new-bridges.log"
-grep -q '^lemma fo_bad_ideal_certificate:' "$workdir/Audit_R1_FO_Bad_Ideal_Gap-c01-new-bridges.log"
-grep -q '^lemma fo_actual_direct_prob:' "$workdir/Audit_R1_FO_Actual_Law-c01-new-bridges.log"
-grep -q '^lemma honest_bad_marginal:' "$workdir/Audit_R1_Honest_Bad_Exact_Law-c01-new-bridges.log"
-grep -q '^lemma fo_actual_ideal_certificate:' "$workdir/Audit_R1_FO_Actual_Ideal_Gap-c01-new-bridges.log"
-grep -q '^lemma fo_prg25_bad_bound:' "$workdir/Audit_R1_N25_PRG_Game-c01-new-bridges.log"
-grep -q '^lemma lazy_n_to_eager:' "$workdir/Audit_R1_N_Lazy_Eager-c01-new-bridges.log"
-grep -q '^lemma n25_lazy_eager:' "$workdir/Audit_R1_N25_Lazy_Instance-c01-new-bridges.log"
+require_audit_lemma() {
+  lemma=$1
+  log=$2
+  grep -Eq "^lemma ${lemma}([[:space:]]|:)" "$log" || {
+    echo "missing audit lemma: $lemma in $log" >&2
+    exit 1
+  }
+}
+require_audit_lemma byte_list_bad_implies_signed "$workdir/Audit_R1_CBD_Bad_Transfer-c01-new-bridges.log"
+require_audit_lemma byte_bad_eta_le_signed "$workdir/Audit_R1_CBD_Bad_Probability-c01-new-bridges.log"
+require_audit_lemma badalone_le_certified_tail "$workdir/Audit_R1_CBD_Bad_Five_Draw_Law-c01-new-bridges.log"
+require_audit_lemma fo_bad_ideal_certificate "$workdir/Audit_R1_FO_Bad_Ideal_Gap-c01-new-bridges.log"
+require_audit_lemma fo_actual_direct_prob "$workdir/Audit_R1_FO_Actual_Law-c01-new-bridges.log"
+require_audit_lemma honest_bad_marginal "$workdir/Audit_R1_Honest_Bad_Exact_Law-c01-new-bridges.log"
+require_audit_lemma fo_actual_ideal_certificate "$workdir/Audit_R1_FO_Actual_Ideal_Gap-c01-new-bridges.log"
+require_audit_lemma fo_prg25_bad_bound "$workdir/Audit_R1_N25_PRG_Game-c01-new-bridges.log"
+require_audit_lemma lazy_n_to_eager "$workdir/Audit_R1_N_Lazy_Eager-c01-new-bridges.log"
+require_audit_lemma n25_lazy_eager "$workdir/Audit_R1_N25_Lazy_Instance-c01-new-bridges.log"
 test "$(grep -c '<@ G.get(' "$here/R1_N25_Lazy_Instance.ec")" -eq 25
-grep -q '^lemma independent_corr_failure_le_bad_alone:' "$workdir/Audit_R1_Independent_Corr_Bad-c01-new-bridges.log"
-grep -q '^lemma source_fo_bad_bound:' "$workdir/Audit_R1_Source_FO_Bad_Composed-c01-new-bridges.log"
-grep -q '^lemma source_fo_ideal_certificate:' "$workdir/Audit_R1_Source_FO_Ideal_Certificate-c01-new-bridges.log"
-grep -q '^lemma source_fo_tail_certificate:' "$workdir/Audit_R1_Source_FO_Tail_Certificate-c01-new-bridges.log"
+require_audit_lemma independent_corr_failure_le_bad_alone "$workdir/Audit_R1_Independent_Corr_Bad-c01-new-bridges.log"
+require_audit_lemma source_fo_bad_bound "$workdir/Audit_R1_Source_FO_Bad_Composed-c01-new-bridges.log"
+require_audit_lemma source_fo_ideal_certificate "$workdir/Audit_R1_Source_FO_Ideal_Certificate-c01-new-bridges.log"
+require_audit_lemma source_fo_tail_certificate "$workdir/Audit_R1_Source_FO_Tail_Certificate-c01-new-bridges.log"
 for name in Audit_R1_CBD_Bad_Transfer Audit_R1_CBD_Bad_Probability Audit_R1_CBD_Bad_Five_Draw_Law Audit_R1_FO_Bad_Ideal_Gap Audit_R1_FO_Actual_Law Audit_R1_Honest_Bad_Exact_Law Audit_R1_FO_Actual_Ideal_Gap Audit_R1_N25_PRG_Game Audit_R1_N_Lazy_Eager Audit_R1_N25_Lazy_Instance Audit_R1_Independent_Corr_Bad Audit_R1_Source_FO_Bad_Composed Audit_R1_Source_FO_Ideal_Certificate Audit_R1_Source_FO_Tail_Certificate; do
   if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-c01-new-bridges.log"; then
     echo "unexpected axiom or admission in $name audit" >&2; exit 1

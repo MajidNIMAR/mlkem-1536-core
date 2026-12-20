@@ -11,8 +11,12 @@ and import audit. Its signed-tail numerical bound, 25-output advantage,
 resource premises and fixed-function transfer are explicit obligations.
 The Python reader passes the exact arithmetic check
 `393227*(δ_004+2^-256)<2^-237`; this is a conditional ideal correction
-contribution, not a KEM security level. The combined public replay and
-hosted CI for this new lot remain to be checked after publication.
+contribution, not a KEM security level. The first hosted full replay
+reached the correction audits, then stopped because its audit-name
+check required a colon immediately after a polymorphic lemma name.
+The proof and import audit had compiled; the replay matcher now accepts
+the printed type parameter. The corrected head's hosted replay remains
+to be checked.
 A separate sealed native-contract reader passes its exact conditional
 arithmetic under illustrative caps; it establishes no native advantage
 or physical adversary budget.
@@ -21,6 +25,9 @@ which cover every coefficient for any 192-byte input, and checked the
 25 nonce addresses. The pinned Rust SHAKE vector test passed 1/1 in its
 retained capsule. These checks do not prove the SHAKE output law or
 compiled binary semantics.
+A separate local QROM theorem review passed its pinned-source and
+arithmetic reader. It is an applicability screen, not an R1 security
+bound.
 
 The FO bad-event to actual-seed program law passed strict EasyCrypt proof
 and import audit in a sealed capsule, and its read-only verifier passed

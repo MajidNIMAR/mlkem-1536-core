@@ -40,6 +40,14 @@ est aussi contrôlé. Ce résultat relie une fonction du code source au
 modèle, sans déduire la loi du SHAKE fixé, l'équivalence du binaire ou
 une borne IND-CCA. **C01 concret reste ouvert.**
 
+**20 décembre 2026 — revue d'une réduction QROM récente.** Une lecture
+épinglée du [théorème de Ge, Yang et Yu](https://opencryptology.org/2026/2370)
+identifie une voie possible pour réduire la perte de preuve en modèle
+quantique. Sa variante de transformation FO, la carte des ressources et
+la correction requise ne sont pas encore raccordées à R1. Cette revue
+ne fournit aucun avantage chiffré du moteur ni un passage aux fonctions
+SHA3/SHAKE fixées. Le dossier de vérification est conservé localement.
+
 **20 décembre 2026 — loi exacte du bruit dans le jeu FO.** Une preuve
 EasyCrypt auditée identifie la probabilité de `BadAlone` à celle d'un
 programme qui échantillonne la graine `d` de KeyGen et les coins frais,

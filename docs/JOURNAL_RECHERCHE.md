@@ -27,6 +27,13 @@ Un contrôle universel, publié avec ses sources épinglées, relie la
 conversion CBD(3) du Rust à celle du modèle pour tout bloc de 192
 octets et contrôle les 25 adresses de bruit. La loi de SHAKE et le
 binaire restent hors de ce résultat.
+Une réduction QROM récente a fait l'objet d'une revue épinglée. Son
+application au transformé FO exact de R1, à ses budgets et aux fonctions
+fixées reste ouverte ; aucun niveau de sécurité n'en est déduit.
+Le premier rejeu GitHub du nouveau lot FO a atteint les audits de
+correction, puis s'est arrêté sur une vérification trop stricte de la
+forme imprimée d'un nom de lemme. Le script est corrigé ; le rejeu de
+la tête corrigée doit encore être observé.
 
 ## 20 décembre 2026 — enveloppe des quatre corrections FO
 
