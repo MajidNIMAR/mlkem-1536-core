@@ -31,11 +31,18 @@ encapsulation and decapsulation. A source-pinned local coupling now
 covers the full two-phase ideal CCA game and keeps the rejection and
 prechallenge losses explicit. Its target FO game still has R1's extra
 quantum public oracles; the published theorem has not been extended to
-that interface. Its EAM reduction has expected-time costs. Exact replay
-compares direct truncation and Markov cutoffs and screens one candidate
-full-address circuit, but it gives neither a general circuit lower bound
-nor a complete RC1 resource card. The current conditional QROM result
+that interface. Source-level conditioning on a fixed auxiliary table
+supports the probability-game comparison but does not construct one
+efficient oracle-access reducer. Its EAM reduction has expected-time
+costs. Exact replay compares direct truncation and Markov cutoffs and
+screens one candidate full-address circuit, but it gives neither a
+general circuit lower bound nor a complete RC1 resource card. The
+current conditional QROM result
 remains the reference, and **concrete C01 remains open**.
+
+A separate screen of two recent lattice-hardness papers found no
+independently justified numeric advantage bound for exact R1 at H7′.
+Their different assumptions do not qualify the R1 CBD(3) distribution.
 
 The strict, import-audited `R1_Duman_Delta_Conditional` proves a
 universal correctness-game bound for every terminating adversarial

@@ -58,6 +58,9 @@ checks and an internal counter-review pass in their stated scope.
 Extending the theorem to those auxiliary quantum oracles and
 building a deterministic RC1 resource card remain open. This route does
 not replace the conditional bound above.
+A separate review of two recent lattice-hardness results found no
+applicable numeric bound for the exact R1 distribution at the enlarged
+resource budget.
 
 A strict theorem now bounds the PKE correction game for every
 terminating message choice made after seeing an honest key by

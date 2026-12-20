@@ -50,6 +50,14 @@ espéré, les constantes de circuit et la résistance native au nouveau
 budget restent ouverts. Cette voie ne remplace pas la borne QROM
 conditionnelle publiée et ne ferme pas C01.
 
+Une lecture des preuves intermédiaires indique que fixer les tables
+auxiliaires est compatible avec les lois des jeux, mais produit une
+famille de réducteurs dépendant de ces tables. La construction d'un
+réducteur unique à accès cohérent aux oracles, son chiffrement
+réversible et son compte de ressources ne sont pas acquis. Deux résultats
+récents sur la dureté des réseaux ont aussi été examinés : leurs hypothèses ne donnent
+pas la borne native requise pour la distribution exacte R1 à H7′.
+
 ## 20 décembre 2026 — audit indépendant des fonctions fixées
 
 Une revue indépendante de neuf sources épinglées a vérifié la portée

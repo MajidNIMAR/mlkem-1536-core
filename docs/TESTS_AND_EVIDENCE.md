@@ -31,6 +31,11 @@ and Markov truncations and screens one full-address circuit candidate;
 it is not a complete deterministic resource card or a general circuit
 lower bound. The favorable symbolic coefficients are not used in the
 published C01 bound.
+Two further source-pinned checks examine the auxiliary-oracle scope of
+the newer theorem. They support fixed-table probability-game reasoning,
+while explicitly leaving a uniform oracle reducer and its resource map
+open. A separate recent-literature check replays source pins and the
+H7′ gate but yields no numeric native bound for exact R1.
 
 An independent fixed-function applicability capsule pins nine primary
 and local sources and passes its verifier. It checks elementary proof

@@ -50,6 +50,15 @@ calendrier de stress de l'ancienne carte H7′. Les constantes et la carte
 déterministe complète manquent. Cette voie reste une piste, sans
 transfert aux fonctions fixées ni changement du verdict C01.
 
+Une contre-lecture des preuves intermédiaires soutient la compatibilité
+des jeux de probabilité sous tables auxiliaires idéales fixées. Cette
+opération produit cependant des réducteurs dépendant de la table, sans
+programme unique à accès cohérent aux oracles ni compte de ressources
+déterministe. L'extension nécessaire du théorème reste donc ouverte.
+Deux nouveaux résultats théoriques sur la dureté des réseaux ont été
+criblés ; leurs distributions et hypothèses ne fournissent pas la borne
+native chiffrée exigée pour R1 au budget H7′.
+
 **20 décembre 2026 — audit indépendant de l'instanciation fixée.** Neuf
 sources primaires et locales ont été épinglées et relues pour les six
 rôles SHA3/SHAKE conjoints de R1. Les théorèmes examinés ne donnent pas
