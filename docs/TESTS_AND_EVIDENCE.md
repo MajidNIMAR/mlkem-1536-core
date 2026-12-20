@@ -1,5 +1,15 @@
 # Selected verification and test record
 
+The deterministic R1 decoding-noise capsule passed strict EasyCrypt
+source compilation and an independent import audit covering five lemmas.
+Its sealed manifest and pinned imports passed read-only verification and
+counter-review. The public FO replay now includes the two proof sources;
+its complete CI replay is pending for this publication. The theorem is
+pointwise in the mathematical PKE and codecs and has no seeded-failure
+probability conclusion. A separate sealed reader recalculated the two
+CPA and four correctness source-operation vectors in the complete FO
+bound; it did not establish native-game advantage ceilings.
+
 The ideal seeded-correction capsule has three EasyCrypt sources and
 three separate import audits, each with a strict 100% replay, a sealed
 manifest and a read-only counter-review. Its proved comparison is

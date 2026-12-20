@@ -1,5 +1,18 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — identité déterministe de décodage et coûts FO.**
+Une preuve EasyCrypt avec audit d'import et capsule scellée ramène
+l'échec du décodage PKE mathématique R1 au message encodé, au bruit
+d'anneau et au résidu exact de compression. Elle couvre les aller-retours
+13 bits du vecteur et la compression 5 bits de `v`, sans supposer de
+distribution des graines. Le lot de rejeu public contient cette identité.
+Un rapport local recalcule séparément les coûts source des deux jeux CPA
+et des quatre jeux de correction de la borne FO, sous plafonds illustratifs.
+Ce sont des comptes d'opérations, pas des bornes d'avantage ni des coûts
+physiques complets. Le passage au bruit signé du certificat, aux lois
+seedées, aux avantages natifs et aux fonctions fixées demeure à établir.
+**C01 concret reste ouvert.**
+
 **20 décembre 2026 — correction seedée dans un jeu idéal.** Un modèle
 EasyCrypt définit la conversion CBD(3) de 192 octets uniformes par
 polynôme et les 25 rôles de nonce de R1. Trois sources et leurs trois

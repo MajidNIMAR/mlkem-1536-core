@@ -64,6 +64,23 @@ publiques, vérifie la partition des bits en coefficients CBD(3), les
 de `δ_004`. Il contrôle la loi d'entrée et l'arithmétique du certificat,
 sans prouver la majoration de l'échec du jeu EasyCrypt par ce certificat.
 
+`R1_Noise_Only_Deterministic.ec` prouve maintenant une identité
+**déterministe** du décodage PKE mathématique R1 : après l'aller-retour
+des vecteurs 13 bits et la compression 5 bits de `v`, l'échec de
+`decrypt_total` équivaut à l'échec de `recover_message` sur le message
+encodé additionné du bruit `eᵀr − sᵀe1 + e2` et du résidu exact de
+compression, dans l'anneau modulo 7681. La matrice s'annule par
+l'algèbre du modèle ; l'énoncé est universel pour ses paramètres PKE et
+ne suppose aucune loi de graines. L'audit d'import imprime les cinq
+lemmes, et `replay.sh` les recompile dans un dossier de travail neuf sous
+`C01_WORK_ROOT`, avec journaux conservés hors du dépôt. Certains
+journaux locaux ont signalé des avertissements de chargement de plugins
+Why3 malgré 100 % d'obligations vérifiées ; le rejeu les signale sans
+les masquer. Cette identité **ne borne pas** une probabilité d'échec :
+le raccord du bruit modulo 7681 au bruit signé entier du certificat
+`δ_004`, le seuil de décodage, les sorties SHA3/SHAKE fixées et le binaire
+Rust restent à établir. **C01 concret reste ouvert.**
+
 Ce lot rejoue la preuve générique FO publiée par [Almeida et al.](https://eprint.iacr.org/2024/843), puis vérifie des adaptateurs pour le profil expérimental R1 : tailles et types, algèbre de la PKE, codecs 13/5/1 bits et énumération bornée des messages. Les audits importent les théorèmes depuis un second fichier : cette étape détecte notamment une preuve laissée ouverte à la fin d'un clone. Le modèle de traces à deux phases ancien reste séparé du jeu FO source ; le nouveau raccord du jeu source à une préphase abstraite est décrit ci-dessous.
 
 Le script compile aussi le [contrôle KEM R1](../c01_kem_control/README.md),

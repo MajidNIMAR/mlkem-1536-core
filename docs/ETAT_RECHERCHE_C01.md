@@ -45,6 +45,23 @@ or seeded correction probability is numerically established here.
 The fixed-function and executed-program transfers remain unproved.
 **Concrete C01 remains open.**
 
+A separately checked deterministic EasyCrypt theorem now rewrites exact
+mathematical R1 PKE decryption after the 13-bit vector round trips and
+5-bit ciphertext compression as message embedding plus the ring noise
+and exact compression residual. The matrix cancels in this identity.
+Its source and independent import audit replay strictly, with a sealed
+local capsule and a public replay module. This is a pointwise identity,
+not a failure-probability bound; the signed integer noise law of the
+`δ_004` certificate and its seeded distribution are separate links.
+
+The two CPA and four correctness games in the composed FO theorem now
+have separately recalculated source-level PKE operation vectors in a
+sealed local report. These vectors include the reduction overhead under
+illustrative H and Decaps caps; the fourth correctness game does not
+run the original CCA adversary. They are operation counts, not measured
+physical resources or upper bounds on native Module-LWE advantage.
+The exact fixed-function and native-game bounds remain unestablished.
+
 An independently checked ideal seeded-correction game defines the
 CBD(3) conversion from 192 uniform bytes per polynomial and the exact
 R1 nonce roles. It proves that the seeded game's failure probability

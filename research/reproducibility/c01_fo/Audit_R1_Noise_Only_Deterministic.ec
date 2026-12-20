@@ -1,0 +1,6 @@
+require import R1_Noise_Only_Deterministic.
+print R1_Noise_Only_Deterministic.raw_noise_identity.
+print R1_Noise_Only_Deterministic.compressed_noise_identity.
+print R1_Noise_Only_Deterministic.compressed_noise_direct.
+print R1_Noise_Only_Deterministic.codec_vector_roundtrip.
+print R1_Noise_Only_Deterministic.decoded_failure_noise_form.

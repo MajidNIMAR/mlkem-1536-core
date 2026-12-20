@@ -42,6 +42,10 @@ for name in R1_Sampler_Core R1_Matrix_Cap R1_Noise_Adapter Audit_R1_Sampler R1_P
   cp "$sampler_here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$sampler_here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
+for name in R1_Noise_Only_Deterministic Audit_R1_Noise_Only_Deterministic; do
+  cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
 if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unverified .eco cache present' >&2; exit 1
 fi
@@ -569,3 +573,35 @@ echo 'PASS ideal seeded-correction comparison and collision probability; concret
 python3 -I -S -B "$here/verify_cbd_independent.py" > "$workdir/verify-cbd-independent.log"
 grep -q 'PASS exact run-004 MGF and rational certificate comparison' "$workdir/verify-cbd-independent.log"
 echo 'PASS pinned independent CBD law and rational-certificate comparison; concrete C01 remains open'
+
+for name in R1_Noise_Only_Deterministic Audit_R1_Noise_Only_Deterministic; do
+  log="$workdir/$name-noise-identity.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  if grep -q 'Dynlink error' "$log"; then
+    echo "WARN Why3 plugin loader diagnostics recorded in $log" >&2
+  fi
+  echo "PASS $name"
+done
+noise_audit="$workdir/Audit_R1_Noise_Only_Deterministic-noise-identity.log"
+for name in raw_noise_identity compressed_noise_identity compressed_noise_direct codec_vector_roundtrip decoded_failure_noise_form; do
+  grep -q "^lemma $name:" "$noise_audit" || {
+    echo "missing deterministic noise lemma: $name" >&2; exit 1
+  }
+done
+if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$noise_audit"; then
+  echo 'unexpected axiom or admission in deterministic noise audit' >&2; exit 1
+fi
+if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
+  echo 'unexpected .eco cache after deterministic noise replay' >&2; exit 1
+fi
+echo 'PASS deterministic PKE decoding-noise identity; no correction probability or concrete C01 claim'

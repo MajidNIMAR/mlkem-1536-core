@@ -1,5 +1,16 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — identité du bruit et ressources de la borne FO
+
+Le rejeu EasyCrypt a vérifié l'identité déterministe du décodage R1
+mathématique après codecs et compression, puis un audit séparé a importé
+les cinq lemmes. Une contre-lecture a vérifié la portée exacte avant
+l'intégration au lot public. Un rapport scellé recalcule les vecteurs
+d'opérations des deux CPA et quatre corrections induits par la borne FO.
+Le certificat `δ_004` n'est pas encore relié formellement à ces jeux,
+et les avantages aux budgets composés restent inconnus. **C01 concret
+reste ouvert.**
+
 ## 20 décembre 2026 — correction seedée idéale et collision
 
 Le jeu R1 de correction seedée tire ses bruits depuis 192 octets

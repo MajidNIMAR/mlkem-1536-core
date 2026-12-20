@@ -9,11 +9,13 @@ sécurité acquis pour le moteur Rust ou pour SHA3/SHAKE fixés.
 
 R1 emploie le PKE exact de la [spécification](SPECIFICATION_DEV_Q7681_R1.md) :
 rang 6, degré 256, `q=7681`, bruit CBD(3), `u` exact et `v` comprimé.
-Dans le jeu analysé ici, `KG`, `A`, `N`, `H` et `J` sont les fonctions
-déterministes du programme. **Seule** la dérivation `G(m,H(ek))`, qui
-produit la clé et la graine de chiffrement, est remplacée par une
-fonction aléatoire indépendante. Cette substitution définit un jeu de
-recherche ; elle n'est pas une propriété démontrée de SHA3-512.
+Dans le programme, `KG`, `A`, `N`, `H` et `J` sont des fonctions
+déterministes. Le jeu EasyCrypt les garde comme **opérateurs déclarés** :
+leur égalité avec les fonctions Rust n'est pas prouvée. La dérivation
+`G(m,H(ek))`, qui produit la clé et la graine de chiffrement, est
+modélisée par une fonction aléatoire indépendante. Cette idéalisation
+définit un jeu de recherche ; elle n'est pas une propriété démontrée
+de SHA3-512 fixé.
 
 Le [théorème 4 d'Almeida et al.](https://eprint.iacr.org/2024/843)
 borne la transformation FO pour un PKE correct et IND-CPA et une fonction
@@ -98,6 +100,14 @@ remplace pas le terme `Pr[R1HonestCorr.corr]` du théorème composé : les
 lois de `kg_expand` et `noise_poly` y restent déclarées, et le lien à
 `δ_004` reste à formaliser. Il n'établit rien pour SHAKE fixé.
 
+Une identité déterministe vérifiée dans EasyCrypt ramène le décodage
+mathématique, après les codecs 13 bits et la compression 5 bits, au
+message encodé plus le bruit d'anneau et le résidu exact de compression.
+La matrice se simplifie dans cette équation. Cette identité rapproche
+le terme de correction de l'événement étudié par le certificat, mais
+ne démontre encore ni la loi du bruit signé entier ni sa probabilité
+dans les jeux seedés ou à SHAKE fixé.
+
 Une décomposition papier plus ciblée utilise l'implication
 déterministe du certificat R1 : l'échec suppose qu'au moins un
 coefficient du bruit dépasse le seuil certifié. Cet événement ne
@@ -110,6 +120,13 @@ exige un lemme de marginale supplémentaire, identifié mais non prouvé.
 Ces expressions sont des conditions de recherche, pas des valeurs
 acquises pour R1.
 
+Les deux adversaires CPA et les quatre adversaires de correction du
+théorème composé ont maintenant des vecteurs d'opérations PKE distincts,
+recalculés sous les plafonds illustratifs de requêtes. Le quatrième
+jeu de correction n'exécute pas l'adversaire CCA originel. Ces coûts
+source ne sont ni des coûts physiques complets ni des bornes d'avantage
+sur les jeux Module-LWE induits.
+
 ## Borne de construction
 
 Soit `Δ` l'écart absolu entre les probabilités de sortie dans les deux
@@ -117,7 +134,8 @@ mondes du défi. Le théorème publié utilise le biais de victoire ; la
 conversion vers `Δ` multiplie son membre droit par deux. Posons
 `q_G` le nombre **total** de requêtes directes à la dérivation,
 `q_D,pre` le nombre maximal de requêtes Decaps avant le défi, et
-`Q=6q_G+10`. Pour le jeu à dérivation idéale et le PKE fixé, la
+`Q=6q_G+10`. Pour le jeu à dérivation idéale et la PKE mathématique
+aux interfaces déclarées, la
 composition papier donne, sous les conditions de jeu et de terminaison
 **et sous un contrat séparé bornant la liste pré-défi par `q_D,pre`** :
 
