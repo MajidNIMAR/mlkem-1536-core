@@ -35,18 +35,20 @@ nouvelle ni sécurité des fonctions fixées n'est déduite de l'optimisation.
 **20 décembre 2026 — autre réduction quantique examinée.** Le
 [théorème 17 de Ge–Yang–Yu](https://opencryptology.org/2026/2370.pdf)
 présente une perte algébrique plus favorable dans un modèle FO à rejet
-implicite. Un adaptateur local relie les opérations idéales
-d'encapsulation et de décapsulation R1 à ses rôles, sous couplage du
-rejet ; son contrôle fini et le vérificateur de la table G complète
-passent. La composition de tout le jeu, les oracles auxiliaires et la
-carte de ressources demeurent à établir. La réduction publiée borne
-son temps **en espérance**. Le calendrier direct des appels internes
-après une troncature à perte acceptable dépasse les plafonds d'oracles
-nommés de H7′ ; une compilation en portes pourrait changer leur
-projection, mais elle n'est pas construite. Les termes de coût sans
-constantes empêchent une substitution numérique défendable. Cette voie
-reste une piste, sans transfert aux
-fonctions fixées et sans changement du verdict C01.
+implicite. L'adaptateur local relie les opérations idéales
+d'encapsulation et de décapsulation R1 à ses rôles, avec la table G
+complète. Un couplage supplémentaire traite les deux phases du jeu CCA
+idéal et affiche les pertes distinctes du rejet et de la préphase ; son
+vérificateur épinglé rejoue les certificats locaux. Une contre-lecture
+interne n'a relevé aucune divergence décisive dans ce périmètre. Le jeu
+FO obtenu conserve toutefois les oracles publics quantiques auxiliaires
+de R1 : l'extension du théorème à cette interface reste à établir. La réduction
+publiée borne son temps **en espérance**. Les calculs de troncature et de
+Markov ont été rejoués, ainsi qu'un diagnostic de compilation à adresses
+complètes ; ce dernier exclut seulement un compilateur candidat et un
+calendrier de stress de l'ancienne carte H7′. Les constantes et la carte
+déterministe complète manquent. Cette voie reste une piste, sans
+transfert aux fonctions fixées ni changement du verdict C01.
 
 **20 décembre 2026 — audit indépendant de l'instanciation fixée.** Neuf
 sources primaires et locales ont été épinglées et relues pour les six

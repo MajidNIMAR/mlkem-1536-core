@@ -35,16 +35,20 @@ carte publique conservatrice et l'optimisation comme piste privée.
 
 Le théorème 17 de Ge–Yang–Yu 2026 réduit certaines pertes symboliques
 de la transformation FO. Son application directe à R1 serait incorrecte :
-les rôles de dérivation diffèrent. Un adaptateur local vérifié identifie
-les opérations idéales Encaps/Decaps sous un rejet couplé et une table G
-complète, mais le jeu entier et les oracles auxiliaires ne sont pas encore
-composés. La réduction EAM donne un temps espéré. Une troncature chiffrée
-de sa queue donne un calendrier interne supérieur aux plafonds d'oracles
-nommés de H7′, sans que cela soit une comparaison coordonnée par
-coordonnée avec une compilation en portes encore absente. Les constantes
-nécessaires au compte complet des circuits
-ne sont pas toutes explicitées dans l'énoncé. Nous conservons la voie
-comme recherche, sans remplacer la borne QROM publiée ni fermer C01.
+les rôles de dérivation diffèrent. Un adaptateur vérifié relie les
+opérations idéales Encaps/Decaps à une table G complète. Un nouveau
+couplage local couvre les deux phases du jeu CCA idéal, avec les pertes
+du rejet et de la préphase écrites séparément ; ses certificats épinglés
+se rejouent. Une contre-lecture interne n'a trouvé aucune divergence
+décisive dans cette portée. Le jeu obtenu conserve les oracles
+auxiliaires quantiques de R1, que l'énoncé du théorème ne couvre pas
+explicitement. Les calculs de troncature directe et de Markov passent ;
+un compilateur candidat
+à adresses complètes dépasse H7′ dans un calendrier de stress, sans
+constituer une borne inférieure sur toutes les réalisations. Le temps
+espéré, les constantes de circuit et la résistance native au nouveau
+budget restent ouverts. Cette voie ne remplace pas la borne QROM
+conditionnelle publiée et ne ferme pas C01.
 
 ## 20 décembre 2026 — audit indépendant des fonctions fixées
 

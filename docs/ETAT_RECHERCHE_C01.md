@@ -27,15 +27,15 @@ advantage bound or fixed-function transfer.
 A source-pinned screen of the newer
 [Ge–Yang–Yu QROM theorem](https://opencryptology.org/2026/2370.pdf)
 finds a tighter symbolic reduction. A local adapter matches ideal R1
-encapsulation and decapsulation under a coupled rejection role, but the
-full game and auxiliary oracles are not yet composed. Its EAM reduction
-has expected-time costs; the direct internal-call schedule after a
-sufficiently accurate truncation exceeds the named-oracle query caps of
-H7′. A gate-level compilation could project differently, but it has not
-been constructed. Missing circuit constants prevent a complete
-replacement resource card. The current conditional QROM result remains
-the reference, and
-**concrete C01 remains open**.
+encapsulation and decapsulation. A source-pinned local coupling now
+covers the full two-phase ideal CCA game and keeps the rejection and
+prechallenge losses explicit. Its target FO game still has R1's extra
+quantum public oracles; the published theorem has not been extended to
+that interface. Its EAM reduction has expected-time costs. Exact replay
+compares direct truncation and Markov cutoffs and screens one candidate
+full-address circuit, but it gives neither a general circuit lower bound
+nor a complete RC1 resource card. The current conditional QROM result
+remains the reference, and **concrete C01 remains open**.
 
 The strict, import-audited `R1_Duman_Delta_Conditional` proves a
 universal correctness-game bound for every terminating adversarial

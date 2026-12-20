@@ -51,9 +51,13 @@ not a machine-checked proof of every quantum hybrid or an external audit.
 The old H7 premise does not imply H7′, and no independent bound for H7′
 is established. This is a proof-scope correction, not an engine failure.
 
-A newer QROM theorem has a promising ideal-game adapter, but its
-expected-time reduction has no complete deterministic RC1 resource card.
-It is a separate research route, not a replacement for the bound above.
+A newer QROM theorem now has a scoped bridge from the complete two-phase
+ideal R1 game to its FO game with R1's auxiliary public roles. The
+rejection and prechallenge losses remain explicit, and the local sealed
+checks and an internal counter-review pass in their stated scope.
+Extending the theorem to those auxiliary quantum oracles and
+building a deterministic RC1 resource card remain open. This route does
+not replace the conditional bound above.
 
 A strict theorem now bounds the PKE correction game for every
 terminating message choice made after seeing an honest key by

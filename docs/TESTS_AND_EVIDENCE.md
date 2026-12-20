@@ -19,11 +19,18 @@ on a source-level address-wire separation that has not been certified
 for the complete quantum circuit. It still exceeds old H7, so the
 conservative H7′ card remains the public reference.
 
-A source-pinned screen and a separate ideal-role adapter check examine a
-newer QROM FO theorem. Their exact arithmetic and finite table checks
-pass, but they do not prove the full R1 game mapping or a deterministic
-resource card for its expected-time reduction. The favorable symbolic
-coefficients are not used in the published C01 bound.
+A source-pinned screen, an ideal-role adapter, a rejection bridge and a
+two-phase ideal-game coupling now examine a newer QROM FO theorem.
+Their sealed source, arithmetic and finite-table checks pass. The
+internal counter-review replays five scoped verifiers and found no
+decisive mismatch in the ideal-game coupling. It is not a universal
+machine-checked proof of the quantum hybrids. The coupled FO game
+retains auxiliary quantum public oracles not explicitly
+covered by that theorem. Separate exact arithmetic compares direct
+and Markov truncations and screens one full-address circuit candidate;
+it is not a complete deterministic resource card or a general circuit
+lower bound. The favorable symbolic coefficients are not used in the
+published C01 bound.
 
 An independent fixed-function applicability capsule pins nine primary
 and local sources and passes its verifier. It checks elementary proof
