@@ -51,6 +51,24 @@ NTT du source épinglé dans un modèle transcrit, pour tous les polynômes
 canoniques par linéarité. La transcription et le binaire restent des
 frontières de preuve. Le moteur est inchangé ; **C01 concret reste ouvert.**
 
+**20 décembre 2026 — contrôle PKE/codecs et portée QROM.** Un
+[lot public](../research/reproducibility/c01_rust_codec/README.md)
+épingle les sources Rust et les neuf dépendances EasyCrypt locales.
+Le quotient, les deux quantificateurs et les codecs de bits sont
+vérifiés sur leurs domaines déclarés ; les rejeux Windows/Ubuntu et
+une contre-lecture passent. L'égalité des opérations complètes PKE/KEM
+reste une composition conditionnelle du source transcrit, sans preuve
+machine Rust/EasyCrypt ni borne pour SHA3/SHAKE fixées. Une nouvelle
+revue QROM locale ne fournit pas de raccord quantitatif des six rôles
+multi-débit au moteur fixé. **C01 reste ouvert.**
+
+**20 décembre 2026 — contrôle du budget Decaps formel.** Deux audits
+indépendants confirment que la constante `qD` du théorème FO importé
+ne compte pas les appels à `O.dec`. Les plafonds utilisés par les
+exemples restent des restrictions déterministes externes, dont la
+réalisation et le coût complet doivent être vérifiés. Les conclusions
+symboliques sous ces prémisses demeurent conditionnelles.
+
 **10 décembre 2026 — sémantique bornée de l'échantillonnage.** Le
 [lot de rejeu](../research/reproducibility/c01_sampler/README.md) définit
 la conversion des octets XOF en bruit CBD(3), un préfixe plafonné du rejet

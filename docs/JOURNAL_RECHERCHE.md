@@ -78,6 +78,36 @@ confirme l'extension algébrique à tous les polynômes canoniques du modèle
 transcrit. Ce résultat renforce le lien arithmétique source/modèle, sans
 prouver la sémantique du binaire ou la sécurité du KEM. **C01 reste ouvert.**
 
+Une capsule `c01-r1-codec-pke-refinement-20261220` a ensuite été
+contre-lue, corrigée pour épingler toutes ses dépendances et adaptée
+en [lot public](../research/reproducibility/c01_rust_codec/README.md).
+Le quotient, les quantificateurs et les positions de bits sont contrôlés
+sur leurs domaines complets. La composition des opérations PKE/KEM
+reste un argument conditionnel sur une transcription manuelle du source,
+avec les sorties SHA3/SHAKE posées égales aux interfaces du modèle ;
+aucune équivalence formelle Rust/EasyCrypt ou garantie de sécurité fixe
+n'en découle.
+
+Le contrôle local `c01-qrom-scope-20261220` rejoue le seuil RC1 et
+réexamine les résultats quantiques récents. Il ne trouve aucun théorème
+chiffré applicable aux six rôles multi-débit de R1 avec Keccak-f fixé ;
+le cadre RC1 reste conditionnel. **C01 concret reste ouvert.**
+
+Deux lectures indépendantes de la preuve FO épinglée confirment que la
+constante `qD` déclarée n'est pas un compteur des appels `O.dec`.
+Le plafond Decaps des exemples reste une restriction externe à prouver
+pour les jeux considérés et à intégrer au temps et à la mémoire des
+adversaires induits. Les formules sous ces hypothèses ne sont pas
+invalidées ; aucun budget exécuté n'est certifié par cette constante.
+
+L'audit indépendant `c01-dsetup-ro-bridge-20261220` distingue aussi
+la loi abstraite du setup de celle du jeu FO réel. Il donne un contrat
+suffisant pour un raccord idéal et un couplage mathématique de l'oracle
+total à l'oracle paresseux, mais pas de preuve EasyCrypt du jeu entier.
+Le terme de rencontre du théorème de traces est encore formulé avec
+`pre_fuel` ; passer au nombre de Decaps pré-défi exige une borne de liste
+distincte. **C01 reste ouvert.**
+
 ## 10 décembre 2026 — rejeu EasyCrypt et comptabilité FO
 
 Le théorème FO générique et un adaptateur de types et tailles R1 ont été

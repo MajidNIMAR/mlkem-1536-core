@@ -27,6 +27,8 @@ jobs:
         run: python -I -S -B research/reproducibility/c01_matrix_game/verify.py verify
       - name: Check source-pinned R1 scalar NTT contract
         run: python -I -S -B research/reproducibility/c01_rust_ntt/verify.py
+      - name: Check conditional R1 PKE codec source-model contract
+        run: python -I -S -B research/reproducibility/c01_rust_codec/verify.py
       - name: Bootstrap Windows
         if: runner.os == 'Windows'
         shell: pwsh

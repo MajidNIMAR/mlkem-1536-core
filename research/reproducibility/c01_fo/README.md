@@ -19,7 +19,7 @@ clé publique et du rejet entre les deux modèles sont des prémisses
 explicites. Aucune borne pour les fonctions fixées ou le moteur Rust
 n'en découle.
 
-La preuve concerne un jeu classique à dérivation aléatoire. L'adaptateur PKE prouve l'identité algébrique du bruit de déchiffrement avant décodage ; l'extension codec définit les encodages et prouve un résidu centré maximal de 120 pour la compression 5 bits. Les fonctions SHA3/SHAKE fixées, l'échantillonnage seedé, le rejet et le programme Rust restent des interfaces non démontrées. Pour les plafonds illustratifs choisis, l'énumération des messages, sa condition de cardinalité et un préfixe calculable sont prouvés. Le théorème conserve des prémisses sur les requêtes de l'adversaire, la terminaison, la correction, l'avantage CPA et le rejet. **Ce lot ne ferme pas C01 concret et ne donne aucun niveau de sécurité à R1.**
+La preuve concerne un jeu classique à dérivation aléatoire. L'adaptateur PKE prouve l'identité algébrique du bruit de déchiffrement avant décodage ; l'extension codec définit les encodages et prouve un résidu centré maximal de 120 pour la compression 5 bits. Les fonctions SHA3/SHAKE fixées, l'échantillonnage seedé, le rejet et le programme Rust restent des interfaces non démontrées. Pour les plafonds illustratifs choisis, l'énumération des messages, sa condition de cardinalité et un préfixe calculable sont prouvés. Le théorème conserve un compteur des requêtes directes à H, ainsi que des prémisses de terminaison, correction, avantage CPA et rejet. Il ne certifie pas de plafond Decaps : la constante `qD` déclarée dans sa source n'est pas utilisée par le théorème, et les caps Decaps des lecteurs de ressources sont des conditions externes. **Ce lot ne ferme pas C01 concret et ne donne aucun niveau de sécurité à R1.**
 
 ## Rejeu
 
@@ -99,6 +99,11 @@ Le résultat est valable pour une fonction de défi arbitraire dans cette porté
 
 ## Énumération bornée et modèle à deux phases
 
+Dans la formule de traces ci-dessous, `q_pre` désigne le plafond de pas
+`pre_fuel`, pas le nombre effectif de requêtes Decaps pré-défi. Passer
+à ce dernier exige une borne supplémentaire sur la longueur de la liste
+correspondante ; la constante `qD` du clone ne l'établit pas.
+
 `FO_Bounded_Prefix.ec` et `FO_Bounded_Explicit.ec` prouvent que le premier message libre apparaît dans les `2 * cap_q + 3` premiers éléments de l'énumération explicite sous l'invariant de liste annoncé. `R1_Enum_Index.ec` prouve qu'un calcul en 32 étapes produit exactement l'élément d'indice `i` de cette même énumération pour tout `0 <= i < 2^256`. `prefix_control.py` vérifie les 131 075 indices du préfixe illustratif et cinq cas de sélection. Ces preuves ne donnent pas le temps ou la mémoire de pointe de toutes les réductions sur une architecture cible.
 
 `R1_Two_Stage_Trace.ec` modélise des réponses G et Decaps adaptatives avant et après le défi. Ses jeux « full » et « post » conservent les requêtes Decaps pré-défi ordinaires, sauf que « post » bloque déjà le futur chiffré du défi pendant cette phase. Sous une distribution de setup sans perte de masse, un message de défi uniforme indépendant et une correction conjointe `Corr_joint`, il borne dans les deux sens par `2 * (Corr_joint + q_pre / 2^256)` l'écart entre les **différences signées de succès des deux mondes de clé** dans les jeux « full » et « post ». `Audit_R1_Two_Stage_Trace.ec` importe les deux énoncés ; `R1_FO_Prephase_Envelope.ec` type l'enveloppe de deux phases dans l'interface FO source. `R1_FO_Prephase_Budget.ec` compose, sous contrats de phase, le compteur de requêtes G directes et la terminaison de cette enveloppe. Il ne prouve ni ces contrats, ni les appels G internes ou les budgets complets. Le setup et ses oracles sont des paramètres du modèle, pas la distribution R1 ni la table d'oracle FO démontrées. Le lien entre l'enveloppe, le modèle de traces et le jeu source reste ouvert.
@@ -110,4 +115,4 @@ Le résultat est valable pour une fonction de défi arbitraire dans cette porté
 - EasyCrypt : paquet Formosa `2026.10-1` ; Why3 1.8.1 ; CVC5 1.3.0 ; Z3 4.13.4. Les empreintes des archives sont dans `bootstrap.sh`.
 - Le raccord mathématique et ses limites sont dans [l'argument FO conditionnel](../../../docs/ARGUMENT_FO_CONDITIONNEL_R1.md) et [l'état C01](../../../docs/ETAT_RECHERCHE_C01.md).
 
-L'énumération `alltuples 32 W8.all_words` est explicite en logique et son cardinal vaut 2^256. La vérification ne matérialise pas l'ensemble ; l'indexeur prouve la production de chaque élément en 32 étapes dans son modèle mathématique. La réalisation binaire et les coûts totaux de la réduction restent des obligations distinctes. Les constantes illustratives du clone ne prouvent pas qu'un adversaire concret respecte ces plafonds.
+L'énumération `alltuples 32 W8.all_words` est explicite en logique et son cardinal vaut 2^256. La vérification ne matérialise pas l'ensemble ; l'indexeur prouve la production de chaque élément en 32 étapes dans son modèle mathématique. La réalisation binaire et les coûts totaux de la réduction restent des obligations distinctes. Les constantes illustratives du clone ne prouvent pas qu'un adversaire concret respecte ces plafonds ; en particulier, `qD` ne compte pas les appels `O.dec`.

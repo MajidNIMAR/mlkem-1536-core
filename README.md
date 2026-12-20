@@ -23,6 +23,7 @@ evidence needed to examine its evolution.
 [EasyCrypt FO and R1 replay](research/reproducibility/c01_fo/README.md) ·
 [R1 matrix game coupling and replay](research/reproducibility/c01_matrix_game/README.md) ·
 [R1 scalar NTT contract and replay](research/reproducibility/c01_rust_ntt/README.md) ·
+[R1 PKE codec source-model check](research/reproducibility/c01_rust_codec/README.md) ·
 [R1 KEM control and source check](research/reproducibility/c01_kem_control/README.md) ·
 [R1 sampler model and replay](research/reproducibility/c01_sampler/README.md) ·
 [Verification and test record](docs/TESTS_AND_EVIDENCE.md) ·
@@ -56,6 +57,12 @@ matrices of a transcription of the Rust loops. Its algebraic argument
 extends the result to all canonical polynomial inputs in that model.
 The transcription remains a trust boundary; it is not a proof of the
 compiled binary or of KEM security.
+
+The [PKE codec replay](research/reproducibility/c01_rust_codec/README.md)
+checks the scalar quantizers and bit layouts across their full stated
+domains. A separate conditional composition relates the transcribed
+PKE and KEM control flow to the mathematical models. The complete
+Rust-to-model equivalence remains unproved.
 
 ## Project checkpoint — 10 December 2026
 

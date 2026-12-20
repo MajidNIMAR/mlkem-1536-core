@@ -107,6 +107,34 @@ base ; la linéarité étend le résultat à tous les polynômes canoniques
 transcription manuelle, le reste du programme, la compilation et les
 fonctions fixées ne sont pas prouvés par ce lot.
 
+Un [second lot public](../research/reproducibility/c01_rust_codec/README.md)
+vérifie sur tous leurs domaines déclarés le quotient, les quantificateurs
+5/1 bits et les positions des codecs 13/5/1 bits. Sa composition PKE/KEM
+relie conditionnellement le source transcrit aux modèles mathématiques
+pour les entrées déterministes, en identifiant les sorties des rôles
+SHA3/SHAKE par définition et en supposant la terminaison des flux de
+matrice. Une contre-lecture et les rejeux Windows/Ubuntu passent. Ce
+n'est pas une équivalence machine de Rust et EasyCrypt, ni une borne
+cryptographique des fonctions fixées.
+
+Une revue QROM locale actualisée confirme que le dossier RC1 conserve
+sa portée conditionnelle. Les théorèmes examinés ne fournissent pas
+une borne quantitative pour les six rôles multi-débit de R1 ni pour
+Keccak-f fixé ; ils ne changent donc pas le statut de C01.
+
+Une contre-lecture de la source formelle FO épinglée constate que son
+paramètre `qD` n'impose pas de compteur sur `O.dec`. Les plafonds Decaps
+employés dans les exemples numériques sont des restrictions externes
+des jeux arrêtés ; l'adaptateur EasyCrypt actuel ne les certifie pas.
+Les réductions symboliques restent valables sous leurs prémisses, mais
+un budget physique exige ce contrat de requêtes et les coûts induits.
+Le théorème de traces borne formellement la rencontre avec `pre_fuel` ;
+le remplacement par le seul nombre de Decaps pré-défi demande un
+contrat de longueur de liste encore séparé. Un audit du setup confirme
+également que sa loi abstraite n'est pas identifiée au jeu FO sans
+une instanciation honnête et un couplage des oracles idéal-total et
+paresseux. Aucune égalité de jeux complète n'en est conclue.
+
 Le moteur et les formats sont inchangés. **C01 concret reste ouvert.**
 
 ## FO resource and fixed-primitive follow-up — 10 December

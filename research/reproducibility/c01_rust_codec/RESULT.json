@@ -1,0 +1,32 @@
+{
+  "scope": "conditional deterministic PKE and KEM wrapper source-model composition",
+  "pins": {
+    "crates/kem1536/src/dev_kem.rs": "8c4a307103bb1338344986e2426c1ae5d8b04a5bcd614a2842b99dec495c0a28",
+    "crates/kem1536/src/engine_poly.rs": "3de875c98b9dfd2d511d3774d263da24fdcfe03e917a90bbb6bcadd540a175b0",
+    "research/reproducibility/c01_fo/R1_PKE_Codec_Semantics.ec": "ed110ea47fa118b0777cf5cc3073cc5bf42cf306761661d6df50c7fc08408918",
+    "research/reproducibility/c01_fo/R1_ByteCodec.ec": "35ff9bbf35d11ffc53e7fd6123ed6b39992a7787988d1abd575c7d2c57e54931",
+    "research/reproducibility/c01_fo/R1_Quantize.ec": "529575e9769a3ba2a98520aecc8ffe4000379a448fbe1d89721598743726a652",
+    "research/reproducibility/c01_fo/R1_Ring.ec": "81f79789c5cd38a2169553aeffb206c38a4b8cb384c3e7eb77804def5194f847",
+    "research/reproducibility/c01_fo/R1_PKE_Algebra.ec": "2ee7358f54f46964bb31e0e5ae674c830d9c4244cddedaa6027fd2d555bbb433",
+    "research/reproducibility/c01_fo/R1_RingCodec.ec": "3dc5634c38f63b502ddece0d4a77eeb7f376d7e82c285aeac364cfcc6cd2c543",
+    "research/reproducibility/c01_fo/R1_VectorCodec.ec": "6bed4c647344e9225962e0c85289fd1674d4c6ee7a147bc5bd199f3b10d1d37d",
+    "research/reproducibility/c01_fo/R1_PolyCompression.ec": "27162f4eaeb7766f22c352924fd96f2e9cdf756549d6ca945f08391b0bf82583",
+    "research/reproducibility/c01_fo/R1_MessageCodec.ec": "dec91c15bf993c80f6f88f19529220eb18398e2d8457be56c51949834d4cdac3",
+    "research/reproducibility/c01_rust_ntt/verify.py": "2712366abe2f63ef2546079678bc82517e142f6f30c6ec7843c79afdf9c222df",
+    "research/reproducibility/c01_kem_control/R1_KEM_Control.ec": "ce14cc988818d631de9a683122dd05d37faa5c30a56b0960c5a150448373b4db",
+    "research/reproducibility/c01_kem_control/verify.py": "d8b15faacd1c18469242fe7dc6e53df89b55a1f53bac51e3994497b5a0a80239"
+  },
+  "checks": {
+    "bit_positions": 4864,
+    "scalar_values": 8226,
+    "quantized_coefficients": 15362,
+    "quotient_intervals": 559168
+  },
+  "open": [
+    "manual source transcription",
+    "EasyCrypt and SMT replay not performed by this capsule",
+    "fixed SHA3/SHAKE security assumptions",
+    "full Rust and binary semantics",
+    "IND-CCA resources"
+  ]
+}

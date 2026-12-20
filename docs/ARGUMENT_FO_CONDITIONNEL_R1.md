@@ -32,7 +32,8 @@ conversion vers `Δ` multiplie son membre droit par deux. Posons
 `q_G` le nombre **total** de requêtes directes à la dérivation,
 `q_D,pre` le nombre maximal de requêtes Decaps avant le défi, et
 `Q=6q_G+10`. Pour le jeu à dérivation idéale et le PKE fixé, la
-composition papier donne, sous les conditions de jeu et de terminaison :
+composition papier donne, sous les conditions de jeu et de terminaison
+**et sous un contrat séparé bornant la liste pré-défi par `q_D,pre`** :
 
 ```text
 Δ_deux_étapes ≤ 2 ε_J + 2(Q+1) δ_COR
@@ -51,6 +52,17 @@ de l'adversaire CCA initial. Le coefficient `Q` est une perte de preuve,
 pas un compte d'opérations. Le plafond `q_D` des requêtes Decaps
 **totales** (avant et après le défi) entre dans ces ressources, même
 s'il n'apparaît pas explicitement dans le membre droit de la formule.
+Le théorème EasyCrypt importé ne compte pas les appels à `O.dec` : sa
+constante `qD` déclarée ne certifie pas ce plafond. Ici `q_D` est donc
+une restriction déterministe externe sur les traces adverses, à établir
+et à répercuter dans les budgets des réductions avant tout chiffrage
+concret. Les lemmes symboliques et les calculs **conditionnels** qui
+supposent cette restriction restent dans leur portée annoncée.
+Le théorème de traces EasyCrypt utilise actuellement le nombre maximal
+de pas `pre_fuel` pour son terme de rencontre ; remplacer celui-ci par
+`q_D,pre` dans la composition papier exige en outre une borne sur la
+longueur effective de la liste des Decaps pré-défi. Ce contrat n'est
+pas démontré par la seule enveloppe de phases.
 
 Deux ponts de jeux précisent les hypothèses du PKE :
 

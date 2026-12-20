@@ -36,6 +36,22 @@ condition applies only to a capped classical API game with no direct
 permutation access; the native advantages and fixed functions remain
 open. Detailed source inputs for this calculation remain local.
 
+The public [PKE codec replay](../research/reproducibility/c01_rust_codec/README.md)
+passed locally on Windows and WSL. Its reader checked 4,864 bit
+positions, 8,226 scalar encodings, 15,362 quantizer inputs and 559,168
+quotient intervals, while pinning nine EasyCrypt dependencies and
+rerunning the public NTT check. An independent review confirmed the
+bit convention and conditional source-model scope. The new CI step
+uses only Python's standard library; its hosted result is assessed on
+the publication commit. It does not rerun EasyCrypt or SMT and does not
+prove the complete Rust program or C01 security.
+
+Two independent readings of the pinned generic FO proof confirmed that
+its declared `qD` does not enforce a Decaps call count. The illustrative
+Decaps caps in this dossier are external conditions, not machine-checked
+consequences of that parameter. No full reduction runtime or memory
+budget follows from the present EasyCrypt replay.
+
 Two further local readers passed against the current source: the
 historical multi-rate sponge call accounting was checked across a
 test-only source change, and the ideal CBD(3) correction certificate

@@ -8,6 +8,10 @@ dans une transcription mathématique. La linéarité et la bilinéarité
 Cela renforce le rattachement de l'identité algébrique ci-dessous,
 sans prouver la sémantique générale de Rust, le binaire ou une borne
 de correction pour SHA3/SHAKE fixées.
+Un [contrôle complémentaire des codecs PKE](../research/reproducibility/c01_rust_codec/README.md)
+vérifie les quantificateurs et les positions de bits sur leurs domaines
+déclarés ; la composition des opérations complètes reste conditionnelle
+à une transcription fidèle et aux interfaces de graines explicites.
 
 **Complément du 26 octobre 2026 :** [M05](SECURITE_CONCRETE_R1_M05.md)
 traite maintenant le passage du bruit frais au bruit expansé par graines
