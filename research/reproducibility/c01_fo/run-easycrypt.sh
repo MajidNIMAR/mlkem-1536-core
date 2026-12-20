@@ -3,7 +3,10 @@ set -eu
 task_root=${C01_WORKDIR:?set C01_WORKDIR}
 if [ "${1:-}" = compile ]; then
   shift
-  set -- compile -R "$task_root/formosa-libjade/proofs/mldsa/security/utils" "$@"
+  # Load only the pinned DistrExtras theory. The upstream utils directory
+  # also contains MLWE.eca, which collides with mlkem/security/MLWE.ec on
+  # case-insensitive filesystems and breaks the hashed-PKE import.
+  set -- compile -R "$task_root/easycrypt-imports" "$@"
 fi
 exec "$task_root/proot-x86_64" \
   -b "$task_root/extract/usr/lib/easycrypt:/usr/lib/easycrypt" \

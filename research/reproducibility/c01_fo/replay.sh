@@ -54,11 +54,11 @@ for name in R1_Bad_Union Audit_R1_Bad_Union R1_Byte_Bad_Union Audit_R1_Byte_Bad_
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
-for name in R1_N25_Joint_List Audit_R1_N25_Joint_List R1_N25_Calendar_Law Audit_R1_N25_Calendar_Law R1_N25_Joint_Game Audit_R1_N25_Joint_Game R1_N25_DList_Packing Audit_R1_N25_DList_Packing R1_CBD_IID_BitGroups Audit_R1_CBD_IID_BitGroups R1_CBD_Sampler_Bridge Audit_R1_CBD_Sampler_Bridge R1_Convolution_Pairing Audit_R1_Convolution_Pairing R1_MGF_Markov Audit_R1_MGF_Markov R1_MGF_Sign Audit_R1_MGF_Sign R1_MGF_Factor Audit_R1_MGF_Factor R1_MGF_Recurrence Audit_R1_MGF_Recurrence R1_MGF_Abstract_3072 Audit_R1_MGF_Abstract_3072 R1_MGF_Pairing Audit_R1_MGF_Pairing R1_MGF_Zip Audit_R1_MGF_Zip R1_MGF_Product_Sign Audit_R1_MGF_Product_Sign R1_Hash_PKE_Clone Audit_R1_Hash_PKE_Clone R1_CPA_Cross_Clone Audit_R1_CPA_Cross_Clone R1_CPA_FO_Instantiate Audit_R1_CPA_FO_Instantiate; do
+for name in R1_N25_Joint_List Audit_R1_N25_Joint_List R1_N25_Calendar_Law Audit_R1_N25_Calendar_Law R1_N25_Joint_Game Audit_R1_N25_Joint_Game R1_N25_DList_Packing Audit_R1_N25_DList_Packing R1_N25_Total_Ideal Audit_R1_N25_Total_Ideal R1_CBD_IID_BitGroups Audit_R1_CBD_IID_BitGroups R1_CBD_Sampler_Bridge Audit_R1_CBD_Sampler_Bridge R1_Convolution_Pairing Audit_R1_Convolution_Pairing R1_MGF_Markov Audit_R1_MGF_Markov R1_MGF_Sign Audit_R1_MGF_Sign R1_MGF_Factor Audit_R1_MGF_Factor R1_MGF_Recurrence Audit_R1_MGF_Recurrence R1_MGF_Abstract_3072 Audit_R1_MGF_Abstract_3072 R1_MGF_Pairing Audit_R1_MGF_Pairing R1_MGF_Zip Audit_R1_MGF_Zip R1_MGF_Product_Sign Audit_R1_MGF_Product_Sign R1_Hash_PKE_Clone Audit_R1_Hash_PKE_Clone R1_CPA_Cross_Clone Audit_R1_CPA_Cross_Clone R1_CPA_FO_Instantiate Audit_R1_CPA_FO_Instantiate; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
-for name in R1_MGF_Signed_List Audit_R1_MGF_Signed_List R1_MGF_Signed_Conv Audit_R1_MGF_Signed_Conv R1_MGF_Signed_Pair Audit_R1_MGF_Signed_Pair R1_MGF_Pair_Array Audit_R1_MGF_Pair_Array R1_MGF_Rational_Tail Audit_R1_MGF_Rational_Tail R1_CPA_FO_Coeff_Instantiate Audit_R1_CPA_FO_Coeff_Instantiate; do
+for name in R1_MGF_Signed_List Audit_R1_MGF_Signed_List R1_MGF_Signed_Conv Audit_R1_MGF_Signed_Conv R1_MGF_Signed_Pair Audit_R1_MGF_Signed_Pair R1_MGF_Pair_Array Audit_R1_MGF_Pair_Array R1_MGF_Outer12 Audit_R1_MGF_Outer12 R1_MGF_Byte25 Audit_R1_MGF_Byte25 R1_MGF_Eval12 Audit_R1_MGF_Eval12 R1_MGF_Atomic_CBD Audit_R1_MGF_Atomic_CBD R1_MGF_Atomic_Product Audit_R1_MGF_Atomic_Product R1_MGF_Rational_Tail Audit_R1_MGF_Rational_Tail R1_CPA_FO_Coeff_Instantiate Audit_R1_CPA_FO_Coeff_Instantiate; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
@@ -813,7 +813,7 @@ for name in R1_Bad_Union Audit_R1_Bad_Union R1_Byte_Bad_Union Audit_R1_Byte_Bad_
   fi
   echo "PASS $name"
 done
-for name in R1_N25_Joint_List Audit_R1_N25_Joint_List R1_N25_Calendar_Law Audit_R1_N25_Calendar_Law R1_N25_Joint_Game Audit_R1_N25_Joint_Game R1_N25_DList_Packing Audit_R1_N25_DList_Packing R1_CBD_IID_BitGroups Audit_R1_CBD_IID_BitGroups R1_CBD_Sampler_Bridge Audit_R1_CBD_Sampler_Bridge R1_Convolution_Pairing Audit_R1_Convolution_Pairing R1_MGF_Markov Audit_R1_MGF_Markov R1_MGF_Sign Audit_R1_MGF_Sign R1_MGF_Factor Audit_R1_MGF_Factor R1_MGF_Recurrence Audit_R1_MGF_Recurrence R1_MGF_Abstract_3072 Audit_R1_MGF_Abstract_3072 R1_MGF_Pairing Audit_R1_MGF_Pairing R1_MGF_Zip Audit_R1_MGF_Zip R1_MGF_Product_Sign Audit_R1_MGF_Product_Sign R1_Hash_PKE_Clone Audit_R1_Hash_PKE_Clone R1_CPA_Cross_Clone Audit_R1_CPA_Cross_Clone R1_CPA_FO_Instantiate Audit_R1_CPA_FO_Instantiate; do
+for name in R1_N25_Joint_List Audit_R1_N25_Joint_List R1_N25_Calendar_Law Audit_R1_N25_Calendar_Law R1_N25_Joint_Game Audit_R1_N25_Joint_Game R1_N25_DList_Packing Audit_R1_N25_DList_Packing R1_N25_Total_Ideal Audit_R1_N25_Total_Ideal R1_CBD_IID_BitGroups Audit_R1_CBD_IID_BitGroups R1_CBD_Sampler_Bridge Audit_R1_CBD_Sampler_Bridge R1_Convolution_Pairing Audit_R1_Convolution_Pairing R1_MGF_Markov Audit_R1_MGF_Markov R1_MGF_Sign Audit_R1_MGF_Sign R1_MGF_Factor Audit_R1_MGF_Factor R1_MGF_Recurrence Audit_R1_MGF_Recurrence R1_MGF_Abstract_3072 Audit_R1_MGF_Abstract_3072 R1_MGF_Pairing Audit_R1_MGF_Pairing R1_MGF_Zip Audit_R1_MGF_Zip R1_MGF_Product_Sign Audit_R1_MGF_Product_Sign R1_Hash_PKE_Clone Audit_R1_Hash_PKE_Clone R1_CPA_Cross_Clone Audit_R1_CPA_Cross_Clone R1_CPA_FO_Instantiate Audit_R1_CPA_FO_Instantiate; do
   log="$workdir/$name-c01-joint-cbd.log"
   if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
     echo "unexpected proof bypass declaration: $name" >&2; exit 1
@@ -828,7 +828,7 @@ for name in R1_N25_Joint_List Audit_R1_N25_Joint_List R1_N25_Calendar_Law Audit_
   fi
   echo "PASS $name"
 done
-for name in R1_MGF_Signed_List Audit_R1_MGF_Signed_List R1_MGF_Signed_Conv Audit_R1_MGF_Signed_Conv R1_MGF_Signed_Pair Audit_R1_MGF_Signed_Pair R1_MGF_Pair_Array Audit_R1_MGF_Pair_Array R1_MGF_Rational_Tail Audit_R1_MGF_Rational_Tail R1_CPA_FO_Coeff_Instantiate Audit_R1_CPA_FO_Coeff_Instantiate; do
+for name in R1_MGF_Signed_List Audit_R1_MGF_Signed_List R1_MGF_Signed_Conv Audit_R1_MGF_Signed_Conv R1_MGF_Signed_Pair Audit_R1_MGF_Signed_Pair R1_MGF_Pair_Array Audit_R1_MGF_Pair_Array R1_MGF_Outer12 Audit_R1_MGF_Outer12 R1_MGF_Byte25 Audit_R1_MGF_Byte25 R1_MGF_Eval12 Audit_R1_MGF_Eval12 R1_MGF_Atomic_CBD Audit_R1_MGF_Atomic_CBD R1_MGF_Atomic_Product Audit_R1_MGF_Atomic_Product R1_MGF_Rational_Tail Audit_R1_MGF_Rational_Tail R1_CPA_FO_Coeff_Instantiate Audit_R1_CPA_FO_Coeff_Instantiate; do
   log="$workdir/$name-c01-joint-cbd.log"
   if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
     echo "unexpected proof bypass declaration: $name" >&2; exit 1
@@ -878,6 +878,7 @@ require_audit_lemma table_bad25_distribution "$workdir/Audit_R1_N25_Joint_Game-c
 require_audit_lemma table_bad13_distribution "$workdir/Audit_R1_N25_Joint_Game-c01-joint-cbd.log"
 require_audit_lemma five25_law "$workdir/Audit_R1_N25_DList_Packing-c01-joint-cbd.log"
 require_audit_lemma triple13_law "$workdir/Audit_R1_N25_DList_Packing-c01-joint-cbd.log"
+require_audit_lemma total_list_prob "$workdir/Audit_R1_N25_Total_Ideal-c01-joint-cbd.log"
 require_audit_lemma byte_list_to_cbd_iid "$workdir/Audit_R1_CBD_IID_BitGroups-c01-joint-cbd.log"
 require_audit_lemma byte_bit_at "$workdir/Audit_R1_CBD_IID_BitGroups-c01-joint-cbd.log"
 require_audit_lemma dbytes192_signed_iid "$workdir/Audit_R1_CBD_Sampler_Bridge-c01-joint-cbd.log"
@@ -903,6 +904,11 @@ require_audit_lemma cbd3_negacyclic_signs_iid "$workdir/Audit_R1_MGF_Signed_List
 require_audit_lemma signed_conv_as_sumz "$workdir/Audit_R1_MGF_Signed_Conv-c01-joint-cbd.log"
 require_audit_lemma signed_pair_products_iid "$workdir/Audit_R1_MGF_Signed_Pair-c01-joint-cbd.log"
 require_audit_lemma signed_conv_from_lists "$workdir/Audit_R1_MGF_Pair_Array-c01-joint-cbd.log"
+require_audit_lemma correct12_abstract_law "$workdir/Audit_R1_MGF_Outer12-c01-joint-cbd.log"
+require_audit_lemma byte_noise_coeff_map "$workdir/Audit_R1_MGF_Byte25-c01-joint-cbd.log"
+require_audit_lemma coeff_noise_as_eval12 "$workdir/Audit_R1_MGF_Eval12-c01-joint-cbd.log"
+require_audit_lemma cbd3_moment_explicit "$workdir/Audit_R1_MGF_Atomic_CBD-c01-joint-cbd.log"
+require_audit_lemma cbd3_product_moment_finite "$workdir/Audit_R1_MGF_Atomic_Product-c01-joint-cbd.log"
 require_audit_lemma abstract_tail_from_atom_moments "$workdir/Audit_R1_MGF_Rational_Tail-c01-joint-cbd.log"
 require_audit_lemma source_fo_coeff_hash_certificate "$workdir/Audit_R1_CPA_FO_Coeff_Instantiate-c01-joint-cbd.log"
 for name in Audit_R1_CBD_Bad_Transfer Audit_R1_CBD_Bad_Probability Audit_R1_CBD_Bad_Five_Draw_Law Audit_R1_FO_Bad_Ideal_Gap Audit_R1_FO_Actual_Law Audit_R1_Honest_Bad_Exact_Law Audit_R1_FO_Actual_Ideal_Gap Audit_R1_N25_PRG_Game Audit_R1_N_Lazy_Eager Audit_R1_N25_Lazy_Instance Audit_R1_Independent_Corr_Bad Audit_R1_Source_FO_Bad_Composed Audit_R1_Source_FO_Ideal_Certificate Audit_R1_Source_FO_Tail_Certificate; do
@@ -915,7 +921,7 @@ for name in Audit_R1_Bad_Union Audit_R1_Byte_Bad_Union Audit_R1_N25_Projection A
     echo "unexpected axiom or admission in $name audit" >&2; exit 1
   fi
 done
-for name in Audit_R1_N25_Joint_List Audit_R1_N25_Calendar_Law Audit_R1_N25_Joint_Game Audit_R1_N25_DList_Packing Audit_R1_CBD_IID_BitGroups Audit_R1_CBD_Sampler_Bridge Audit_R1_Convolution_Pairing Audit_R1_MGF_Markov Audit_R1_MGF_Sign Audit_R1_MGF_Factor Audit_R1_MGF_Recurrence Audit_R1_MGF_Abstract_3072 Audit_R1_MGF_Pairing Audit_R1_MGF_Zip Audit_R1_MGF_Product_Sign Audit_R1_MGF_Signed_List Audit_R1_MGF_Signed_Conv Audit_R1_MGF_Signed_Pair Audit_R1_MGF_Pair_Array Audit_R1_MGF_Rational_Tail Audit_R1_Hash_PKE_Clone Audit_R1_CPA_Cross_Clone Audit_R1_CPA_FO_Instantiate Audit_R1_CPA_FO_Coeff_Instantiate; do
+for name in Audit_R1_N25_Joint_List Audit_R1_N25_Calendar_Law Audit_R1_N25_Joint_Game Audit_R1_N25_DList_Packing Audit_R1_N25_Total_Ideal Audit_R1_CBD_IID_BitGroups Audit_R1_CBD_Sampler_Bridge Audit_R1_Convolution_Pairing Audit_R1_MGF_Markov Audit_R1_MGF_Sign Audit_R1_MGF_Factor Audit_R1_MGF_Recurrence Audit_R1_MGF_Abstract_3072 Audit_R1_MGF_Pairing Audit_R1_MGF_Zip Audit_R1_MGF_Product_Sign Audit_R1_MGF_Signed_List Audit_R1_MGF_Signed_Conv Audit_R1_MGF_Signed_Pair Audit_R1_MGF_Pair_Array Audit_R1_MGF_Outer12 Audit_R1_MGF_Byte25 Audit_R1_MGF_Eval12 Audit_R1_MGF_Atomic_CBD Audit_R1_MGF_Atomic_Product Audit_R1_MGF_Rational_Tail Audit_R1_Hash_PKE_Clone Audit_R1_CPA_Cross_Clone Audit_R1_CPA_FO_Instantiate Audit_R1_CPA_FO_Coeff_Instantiate; do
   if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-c01-joint-cbd.log"; then
     echo "unexpected axiom or admission in $name audit" >&2; exit 1
   fi

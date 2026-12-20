@@ -128,9 +128,11 @@ coïncident. `R1_N25_Joint_Game.ec` identifie en plus la loi du test
 sont distinctes, 13 sorties avec les alias exacts si elles coïncident.
 `R1_N25_DList_Packing.ec` prouve maintenant l'empaquetage des 25 tirages
 en quatre vecteurs et un polynôme, ainsi que l'empaquetage des 13
-tirages utiles au cas de collision. La marginalisation des graines et
-le réordonnancement du tirage de table restent nécessaires pour prouver
-l'égalité du jeu entier `N25Total` avec `Ideal25`.
+tirages utiles au cas de collision. `R1_N25_Total_Ideal.ec` achève le
+réordonnancement du tirage de table et la marginalisation des graines :
+`N25Total` et la liste idéale conditionnelle ont exactement la même
+probabilité d'événement. Son audit strict passe. Le dernier empaquetage
+probabiliste de cette liste vers le jeu typé `Ideal25` reste ouvert.
 
 `R1_FO_Phase_Contracts.ec` transporte universellement les certificats
 Hoare et de terminaison des deux phases aux deux prémisses du théorème
@@ -207,24 +209,39 @@ ainsi être traités sans changer cette loi marginale.
 `R1_MGF_Zip.ec` prouve ensuite que les 256 produits non signés d'une
 paire de polynômes CBD(3), pour un coefficient fixé, ont la loi jointe
 de 256 produits indépendants. Le transport des signes, des douze
-paires et de l'événement `ByteBadSigned` reste à faire.
+paires est démontré dans les lemmes suivants ; le jeu `ByteBadSigned`
+reste à raccorder.
 `R1_MGF_Product_Sign.ec` prouve que la loi d'un produit de deux CBD(3)
 est elle-même inchangée par négation. `R1_MGF_Signed_List.ec` prouve que
 le motif exact du coefficient négacyclique, un préfixe conservé suivi
 d'un suffixe nié, conserve la loi jointe des 256 produits indépendants.
 `R1_MGF_Signed_Conv.ec` établit l'identité déterministe de
 `signed_conv` avec la somme de cette liste signée. Le transport de la
-loi jointe jusqu'à cette somme et la composition des douze
-convolutions restent à établir.
+loi jointe jusqu'à cette somme est traité par les lemmes suivants.
 `R1_MGF_Signed_Pair.ec` prouve maintenant que la liste des 256 produits
 signés et réindexés d'une paire CBD(3) a exactement la loi jointe de
 256 produits indépendants pour un coefficient fixé. Le passage des
-listes aux douze paires reste à prouver.
+listes aux tableaux et aux douze paires est traité ci-dessous.
 `R1_MGF_Pair_Array.ec` établit le passage déterministe de cette liste
 au tableau `Array256` de la convolution exacte, pour un coefficient fixé.
 Avec le lemme précédent, la loi d'une seule paire de polynômes CBD idéaux
-est ainsi raccordée à `signed_conv`. La composition des douze paires et
-du terme additif reste ouverte.
+est ainsi raccordée à `signed_conv`.
+`R1_MGF_Outer12.ec` compose maintenant douze paires idéales et le terme
+CBD(3) additif indépendant. Son théorème strict et audité
+`correct12_abstract_law` identifie exactement cette somme à
+`dcorrect_abstract` pour un coefficient fixé. Le jeu `ByteBadSigned`
+doit encore être raccordé en probabilité à cette somme ; la
+borne numérique n'est donc pas encore établie pour ce jeu.
+`R1_MGF_Byte25.ec` prouve que chaque bloc d'octets idéal donne la liste
+de CBD(3) attendue et identifie, point par point, le calcul du bruit
+sur 25 blocs avec celui sur leurs listes de coefficients. La loi jointe
+des cinq tirages et l'égalité de probabilité du jeu `ByteSignedArray`
+avec la loi `dcorrect12` restent à démontrer.
+`R1_MGF_Eval12.ec` établit en outre l'identité déterministe entre le
+coefficient de bruit signé calculé par les tableaux R1 et la somme des
+douze blocs de produits signés avec le terme additif. Son audit et sa
+capsule stricte passent. L'égalité de probabilité du programme complet
+reste une obligation séparée.
 `R1_MGF_Rational_Tail.ec` compose la MGF de la loi abstraite et Markov
 bilatéral : `256 × Pr[|coefficient| > 1799] ≤ bound`, sous quatre égalités
 de moments atomiques et une comparaison rationnelle affichées. Le lecteur
@@ -233,6 +250,12 @@ retrouve le certificat run-004 et vérifie `δ_004 < 2^-310`. La preuve
 EasyCrypt et son audit passent strictement. Le contrôle arithmétique
 Python ne démontre pas les égalités atomiques dans EasyCrypt, et cette
 loi abstraite n'est pas encore rattachée au coefficient complet de R1.
+`R1_MGF_Atomic_CBD.ec` prouve désormais dans EasyCrypt la formule finie
+à sept termes du moment de `dcbd 3` pour tout `z`. L'évaluation numérique
+spécialisée reste contrôlée par le calcul rationnel indépendant.
+`R1_MGF_Atomic_Product.ec` applique Fubini sur les supports finis et
+déplie le moment du produit de deux CBD(3) en une expression finie pour
+tout `z`. Sa valeur spécialisée est vérifiée par le même lecteur exact.
 `R1_Source_FO_Coeff_Certificate.ec` importe cette union dans le certificat
 FO source complet. Son membre droit porte désormais
 `(cap_Q+1) × (256×tail_coeff + 2^-256 + eps_N)` sous une seule prémisse

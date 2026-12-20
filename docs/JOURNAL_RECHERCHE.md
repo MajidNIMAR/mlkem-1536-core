@@ -1,13 +1,66 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — loi du jeu idéal à 25 sorties
+
+Une capsule EasyCrypt stricte et auditée prouve l'égalité exacte entre
+l'événement du jeu total à 25 sorties et celui d'une liste idéale
+conditionnelle. La preuve couvre les deux branches de collision des graines
+sans supposer l'uniformité de leur dérivation. Son lecteur indépendant passe.
+Le raccord de cette liste au jeu typé final et le transfert aux primitives
+fixes restent ouverts. **C01 concret reste ouvert.**
+
+## 20 décembre 2026 — calcul déterministe du coefficient R1
+
+Une capsule EasyCrypt stricte et auditée prouve, sous les tailles exactes
+6 × 256, l'identité entre le coefficient signé calculé par le modèle R1
+et la somme des douze blocs de produits signés avec le terme additif.
+Son lecteur indépendant passe. Le passage de l'identité déterministe à
+la loi du jeu complet, puis aux fonctions fixées, reste ouvert. **C01
+concret reste ouvert.**
+
+## 20 décembre 2026 — second contrôle du rejeu public
+
+Le commit public `d4a0504` valide les quatre jobs source, Rust et Windows,
+mais le rejeu EasyCrypt s'arrête plus loin, lors de l'import de `MLWE` par
+`R1_Hash_PKE_Clone`. Le premier import, `DistrExtras`, est donc confirmé
+corrigé dans la CI. Le diagnostic local attribue le second échec à une
+collision de noms entre deux fichiers de la dépendance sur le système de
+fichiers Windows. Le lanceur charge désormais uniquement une copie vérifiée
+de `DistrExtras`, séparée du reste des utilitaires. Le rejeu strict ciblé de
+`R1_Hash_PKE_Clone` passe ; la CI d'un prochain commit doit encore confirmer
+la chaîne complète. Aucun résultat de
+sécurité R1 ne dépend de la couleur de ce job.
+
+## 20 décembre 2026 — octets du sampler et moments atomiques
+
+Une capsule EasyCrypt stricte et auditée rattache les blocs de 192 octets
+du sampler idéal aux listes CBD(3) et identifie point par point le calcul
+de bruit des 25 blocs après transformation. Une autre capsule prouve la
+formule finie du moment du produit de deux CBD(3), en plus de celle du
+CBD(3) seul. Leurs lecteurs indépendants passent. L'égalité de probabilité
+du jeu complet et l'évaluation rationnelle spécialisée dans EasyCrypt
+restent à établir ; le calcul Python exact vérifie cette dernière.
+**C01 concret reste ouvert.**
+
+## 20 décembre 2026 — loi jointe des douze convolutions idéales
+
+Une capsule EasyCrypt stricte et auditée prouve que les 12 paires de
+polynômes CBD(3) indépendants produisent, pour un coefficient fixé, 3 072
+produits signés de loi indépendante. Avec un terme CBD(3) indépendant,
+la somme a exactement la loi `dcorrect_abstract` utilisée par le certificat
+MGF. Le lecteur de la capsule passe indépendamment. Il reste à relier le
+jeu de 25 blocs d'octets et son calcul effectif à cette loi, puis à traiter
+SHAKE fixé et les avantages CCA. **C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — contrôle du rejeu public du lot composé
 
 Le commit public `461a47b` a terminé avec les contrôles du moteur et la
 reproductibilité Windows verts, mais le rejeu EasyCrypt s'est arrêté sur
 `R1_MGF_Zip` : le lanceur public n'exposait pas `DistrExtras`, présent dans
 la dépendance Formosa et utilisé par la capsule locale. Le chemin d'import
-est ajouté au lanceur ; le rejeu ciblé de `R1_MGF_Zip` passe. Le rejeu complet
-du prochain commit public reste à confirmer. Ce défaut de configuration
+fut ajouté au lanceur et le rejeu ciblé de `R1_MGF_Zip` passa. Le contrôle
+public suivant a atteint ce lemme, puis a révélé la collision de noms
+documentée plus haut. Ce défaut de configuration
 n'est pas un verdict sur la sécurité R1.
 
 ## 20 décembre 2026 — borne rationnelle formelle du bruit idéal
@@ -20,6 +73,11 @@ retrouve le certificat run-004 et vérifie `δ_004 < 2^-310`. La loi abstraite
 n'est pas encore identifiée à celle du coefficient R1 complet ; SHAKE fixé et
 les avantages cryptographiques restent hors de ce résultat. **C01 concret
 reste ouvert.**
+
+Un lemme EasyCrypt audité supplémentaire déplie exactement, pour tout `z`,
+le moment de CBD(3) en sept masses finies. Le moment du produit est
+désormais déplié formellement en une somme finie imbriquée ; leurs valeurs
+rationnelles au paramètre choisi restent vérifiées par le lecteur Python.
 
 Un second théorème strict et audité relie la liste signée des 256 produits
 CBD idéaux à la convolution `Array256` exacte pour une paire et un

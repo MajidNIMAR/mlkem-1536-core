@@ -1,0 +1,8 @@
+require import R1_MGF_Outer12.
+print R1_MGF_Outer12.signed6_iid.
+print R1_MGF_Outer12.signed6_flat_iid.
+print R1_MGF_Outer12.product_block_neg_invariant.
+print R1_MGF_Outer12.product_blocks6_neg_invariant.
+print R1_MGF_Outer12.signed12_iid.
+print R1_MGF_Outer12.signed12_flat_iid.
+print R1_MGF_Outer12.correct12_abstract_law.

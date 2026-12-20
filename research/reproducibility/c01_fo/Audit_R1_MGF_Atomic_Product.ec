@@ -1,0 +1,5 @@
+require import R1_MGF_Atomic_Product.
+print R1_MGF_Atomic_Product.cbd3_expectation_explicit.
+print R1_MGF_Atomic_Product.cbd3_product_nested_expectation.
+print R1_MGF_Atomic_Product.cbd3_product_moment_nested.
+print R1_MGF_Atomic_Product.cbd3_product_moment_finite.

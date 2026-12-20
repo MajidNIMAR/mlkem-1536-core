@@ -1,11 +1,51 @@
 # Selected verification and test record
 
+`R1_N25_Total_Ideal` and its import audit passed strict EasyCrypt replay
+in a sealed capsule, and the independent verifier passed. The theorem
+equates the total-function 25-output bad-noise probability to a conditional
+list law, with both seed-collision branches and no uniformity assumption
+for key expansion. The typed `Ideal25` link and fixed-SHAKE transfer remain
+open.
+
+`R1_MGF_Eval12` and its import audit passed strict EasyCrypt replay in
+a sealed capsule. The independent capsule verifier passed. The theorem
+matches the exact signed R1 coefficient calculation to twelve product
+blocks plus the additive term, under 6 × 256 size premises. It is a
+deterministic identity, not yet a whole-game probability or fixed-SHAKE
+bound.
+
+Public CI run `50660323665` for commit `d4a0504` ended with all four
+non-FO jobs successful. The FO replay passed the previously blocked
+`R1_MGF_Zip` and `R1_MGF_Product_Sign`, then failed when
+`R1_Hash_PKE_Clone` imported `MLWE`. A local file-access trace showed
+that loading the entire pinned `mldsa/security/utils` directory introduced
+`mLWE.eca`, which collides with `mlkem/security/MLWE.ec` on this
+case-insensitive host. The bootstrap now copies only the hash-checked
+`DistrExtras.ec` into an isolated import directory. A minimal `require
+MLWE` check and strict targeted `R1_Hash_PKE_Clone` replay pass with that
+directory; complete hosted replay remains to be checked.
+The failed run is not credited as a passing verification.
+
+`R1_MGF_Byte25` and `R1_MGF_Atomic_Product`, with their import audits,
+passed strict 100% EasyCrypt compilation in separate sealed capsules.
+Both capsule verifiers passed independently. The first is a pointwise
+byte-to-coefficient calculation bridge; the second expands the product
+CBD(3) moment to a finite nested expression. Whole-game probability
+equality and numerical specialization inside EasyCrypt remain open.
+
+`R1_MGF_Outer12` and its import audit passed strict EasyCrypt compilation
+at 100% in a sealed capsule, and the independent capsule verifier passed.
+The theorem identifies the ideal 12-convolution-plus-CBD law with the
+abstract law used by the rational tail. It does not yet prove the law of
+the 25-byte-block R1 game or fixed SHAKE.
+
 Public CI run `50656663884` for commit `461a47b` ended with the Rust/source
 and Windows reproducibility jobs successful and the FO replay failed at
 `R1_MGF_Zip`: the public EasyCrypt launcher omitted Formosa's `DistrExtras`
-import directory. The launcher now exposes that directory, and a targeted
-strict local replay of `R1_MGF_Zip.ec` passes. A new complete hosted replay
-is pending; the prior run is not recorded as green.
+import directory. The first launcher fix and a targeted strict local replay
+of `R1_MGF_Zip.ec` passed, but the complete hosted replay then exposed the
+case-insensitive name collision described above. Neither failed run is
+recorded as green.
 
 The strict `R1_MGF_Rational_Tail` source and independent import audit both
 reached 100% in a sealed capsule. Its separately replayed Python checker
@@ -13,6 +53,11 @@ enumerated the CBD(3) marginal, recomputed product and inverse moments in
 exact fractions, matched the pinned run-004 certificate and verified the
 numeric premise of the formal theorem. This is a result for the abstract
 independent law, not for fixed SHAKE or a concrete R1 security level.
+`R1_MGF_Atomic_CBD` and its import audit also reached 100% strict
+compilation after the replay launcher change. The lemma gives the exact
+seven-mass CBD(3) moment formula for arbitrary `z`; exact rational
+specialization remains in the independent checker, while the product
+moment has its own strict finite-expression theorem.
 The separate `R1_MGF_Pair_Array` source and import audit reached 100% in a
 sealed capsule; its local verifier passed independently. It identifies the
 signed product list with the actual `Array256` convolution for one pair and

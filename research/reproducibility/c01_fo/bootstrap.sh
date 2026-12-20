@@ -65,6 +65,14 @@ fi
 [ "$(git -C "$workdir/jasmin-2026.09" rev-parse HEAD)" = 7b15324a3168af0e26444a55f536c15f4080b3ea ] || { echo 'Jasmin pin mismatch' >&2; exit 1; }
 printf '%s  %s\n' c3fa37f651119db9116028ee3db0c542cb859a2d9e4a4d36fe3adff716d70071 "$workdir/formosa-libjade/proofs/mlkem/security/FO_MLKEM.ec" | sha256sum --check --status || { echo 'FO source hash mismatch' >&2; exit 1; }
 
+# Keep the two upstream theories named MLWE and mLWE out of the same search
+# path on case-insensitive hosts. DistrExtras needs no other file from utils.
+extras="$workdir/formosa-libjade/proofs/mldsa/security/utils/DistrExtras.ec"
+printf '%s  %s\n' d489c3f786f7e9ed85c1303812b8d13098c42318e03862958b1788b2f3fa2cf6 "$extras" | sha256sum --check --status || { echo 'DistrExtras source hash mismatch' >&2; exit 1; }
+mkdir -p "$workdir/easycrypt-imports"
+cp "$extras" "$workdir/easycrypt-imports/DistrExtras.ec"
+cmp "$extras" "$workdir/easycrypt-imports/DistrExtras.ec"
+
 project="$workdir/formosa-libjade/proofs/mlkem/easycrypt.project"
 python3 - "$project" "$workdir/jasmin-2026.09/eclib" <<'PY'
 from pathlib import Path

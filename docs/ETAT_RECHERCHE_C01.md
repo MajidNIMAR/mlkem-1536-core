@@ -1,18 +1,35 @@
 # Current research scope and the conditional C01 argument
 
+An audited source bridge now maps one 192-byte ideal sampler block to
+256 independent CBD(3) coefficients and identifies the full 25-block
+noise calculation with its coefficient-list image, pointwise. The joint
+five-draw law and its probability equality with `ByteSignedArray` remain
+open; this source result alone does not establish a correction bound.
+
+A strict, audited theorem now shows that twelve independent ideal CBD(3)
+polynomial pairs plus the independent additive CBD(3) term have exactly
+the abstract coefficient law used by the rational tail. The remaining
+mathematical link is the whole 25-byte-block game's joint probability law.
+Fixed SHAKE and native cryptographic advantages remain
+separate obligations. **Concrete C01 remains open.**
+
 An audited strict theorem now derives a two-sided tail bound for the
 **abstract** law of 3,072 independent CBD(3) products and one independent
 CBD(3) term. Its four atomic moment equalities and exact rational comparison
 remain visible premises in EasyCrypt. An independent Python checker enumerates
 the 64 six-bit inputs, recomputes the moments as fractions, matches the
 run-004 certificate, and verifies its `delta_004 < 2^-310` diagnostic.
+A further strict lemma proves the seven-mass CBD(3) moment formula for
+arbitrary `z`. Another strict lemma expands the product CBD(3) moment
+to a finite nested expression for arbitrary `z`. Their rational
+specialization is still checked independently in Python.
 The theorem does not yet identify that abstract law with the complete R1
 coefficient distribution, nor transfer it to fixed SHAKE. **C01 concrete
 remains open.**
 Another strict, audited lemma connects the signed list for one ideal CBD(3)
 polynomial pair to the exact `Array256` convolution at a fixed coefficient.
-The twelve-pair sum and additive term are not yet identified with the
-abstract law above.
+The twelve-pair abstract sum is established above; the byte-block game
+connection remains open.
 
 A source-pinned independent review reconfirmed that the current ideal
 FO and random-permutation results do not yield a numerical bound for

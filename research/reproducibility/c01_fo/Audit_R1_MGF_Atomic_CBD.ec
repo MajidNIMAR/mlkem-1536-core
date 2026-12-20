@@ -1,0 +1,2 @@
+require import R1_MGF_Atomic_CBD.
+print R1_MGF_Atomic_CBD.cbd3_moment_explicit.
