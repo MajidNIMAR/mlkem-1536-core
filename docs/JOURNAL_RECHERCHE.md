@@ -119,6 +119,18 @@ ne donnent aucun résultat fini exploitable pour la dimension 256 et sa
 matrice uniforme ne correspond pas sans transfert à la matrice SHAKE
 seedée du programme. Elle ne modifie donc pas le statut concret de C01.
 
+Une capsule EasyCrypt locale rend explicites les deux appels adverses du
+jeu CCA source dans une expansion de programme. La preuve et l'import
+indépendant passent, mais le premier appel reste placé après la création
+du défi. Le couplage vers le vrai jeu pré-défi, son setup et son oracle
+restent à construire ; cette égalité d'expansion ne chiffre pas C01.
+
+Une instrumentation locale distincte compte les appels Decaps dans un
+jeu **arrêté** après le plafond déclaré. Ses invariants Hoare sont vérifiés
+pour les exécutions qui terminent. Elle ne borne ni la fréquence de
+débordement ni le nombre d'appels du jeu CCA original. Le plafond Decaps
+des calculs conditionnels reste donc un contrat externe. **C01 reste ouvert.**
+
 ## 10 décembre 2026 — rejeu EasyCrypt et comptabilité FO
 
 Le théorème FO générique et un adaptateur de types et tailles R1 ont été

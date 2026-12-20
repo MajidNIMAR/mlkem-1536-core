@@ -27,6 +27,12 @@ finite R1 bound at degree 256, and the fixed seeded matrix needs a separate
 transfer. It changes neither the concrete C01 verdict nor R1's experimental
 status; see [the attack watch](VEILLE_ATTAQUES_2026.md).
 
+A local EasyCrypt replay now certifies the post-challenge expansion of the
+source CCA game into explicit adversary calls. A separate stopped-game
+instrumentation checks its Decaps counter invariant on terminating runs.
+Neither result proves the genuine pre-challenge game link or bounds the
+original CCA adversary's Decaps count. These remain concrete C01 gates.
+
 ## Reprise du 20 décembre 2026 — matrice et bornes concrètes
 
 Le rejeu du calcul FO conditionnel et des deux lecteurs de prémisses et de

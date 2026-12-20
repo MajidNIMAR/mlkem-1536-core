@@ -27,8 +27,8 @@ It checked 559,168 quotient intervals covering all `u32` values,
 15,362 reduction inputs, the 256-by-256 forward and inverse basis
 matrices and 65,536 negacyclic basis products. An independent reader
 matched the transcribed loops to the pinned Rust source and confirmed
-the all-input algebraic inference. Hosted CI for this new lot is assessed
-on its publication commit. It does not prove a compiler image or C01.
+the all-input algebraic inference. The [publication CI run](https://github.com/MajidNIMAR/mlkem-1536-core/actions/runs/50573211027)
+passed its Windows and Ubuntu steps. It does not prove a compiler image or C01.
 
 The local scoped ideal-permutation composition and an independent
 counter-reader passed their exact-arithmetic checks. Their numerical
@@ -42,8 +42,9 @@ positions, 8,226 scalar encodings, 15,362 quantizer inputs and 559,168
 quotient intervals, while pinning nine EasyCrypt dependencies and
 rerunning the public NTT check. An independent review confirmed the
 bit convention and conditional source-model scope. The new CI step
-uses only Python's standard library; its hosted result is assessed on
-the publication commit. It does not rerun EasyCrypt or SMT and does not
+uses only Python's standard library and passed on Windows and Ubuntu in
+the [publication run](https://github.com/MajidNIMAR/mlkem-1536-core/actions/runs/50575823473),
+whose five jobs completed successfully. It does not rerun EasyCrypt or SMT and does not
 prove the complete Rust program or C01 security.
 
 Two independent readings of the pinned generic FO proof confirmed that
@@ -51,6 +52,16 @@ its declared `qD` does not enforce a Decaps call count. The illustrative
 Decaps caps in this dossier are external conditions, not machine-checked
 consequences of that parameter. No full reduction runtime or memory
 budget follows from the present EasyCrypt replay.
+
+A local EasyCrypt game expansion passed 59 proof obligations and 4
+independent import obligations using C-only source and solver paths. It
+exposes the adversary's two calls within the source CCA game; its first
+call is still after the challenge. A second local instrumentation passed
+93 proof obligations and 5 import obligations for a Decaps counter in a
+*stopped* game. Its Hoare invariant concerns terminating executions and
+does not bound Decaps in the original CCA game, overflow probability or
+the missing prechallenge coupling. Both detailed capsules remain local;
+concrete C01 remains open.
 
 Two further local readers passed against the current source: the
 historical multi-rate sponge call accounting was checked across a

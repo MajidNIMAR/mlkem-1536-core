@@ -58,6 +58,10 @@ une restriction déterministe externe sur les traces adverses, à établir
 et à répercuter dans les budgets des réductions avant tout chiffrage
 concret. Les lemmes symboliques et les calculs **conditionnels** qui
 supposent cette restriction restent dans leur portée annoncée.
+Une instrumentation EasyCrypt ultérieure compte les appels dans un jeu
+arrêté au plafond et vérifie son invariant de correction partielle. Elle
+ne démontre pas de plafond pour le jeu `CCA.main` original ni ne borne
+la probabilité de franchir le plafond ; la restriction reste externe.
 Le théorème de traces EasyCrypt utilise actuellement le nombre maximal
 de pas `pre_fuel` pour son terme de rencontre ; remplacer celui-ci par
 `q_D,pre` dans la composition papier exige en outre une borne sur la

@@ -69,6 +69,16 @@ exemples restent des restrictions déterministes externes, dont la
 réalisation et le coût complet doivent être vérifiés. Les conclusions
 symboliques sous ces prémisses demeurent conditionnelles.
 
+**20 décembre 2026 — expansion de jeu et compteur arrêté.** Une capsule
+EasyCrypt locale certifie l'expansion du jeu CCA FO en appels adverses
+explicites, avec 59 obligations et 4 obligations d'import vérifiées. Le
+premier appel reste après le défi : le raccord au vrai jeu pré-défi n'est
+pas prouvé. Une seconde capsule vérifie, sur les exécutions terminantes,
+l'invariant d'un compteur Decaps dans un jeu arrêté, avec 93 obligations
+et 5 obligations d'import. Cette propriété ne borne ni les appels ni le
+débordement du jeu CCA original. Les deux résultats gardent leur portée
+locale et **C01 concret reste ouvert**.
+
 **10 décembre 2026 — sémantique bornée de l'échantillonnage.** Le
 [lot de rejeu](../research/reproducibility/c01_sampler/README.md) définit
 la conversion des octets XOF en bruit CBD(3), un préfixe plafonné du rejet
