@@ -181,6 +181,15 @@ dans chaque octet. Son audit est rejoué strictement.
 loi jointe CBD(3) des 256 coefficients signés du modèle. La
 factorisation MGF du coefficient de convolution reste à établir ; la
 borne numérique ne découle pas de ces seuls théorèmes.
+`R1_MGF_Factor.ec` prouve maintenant la règle élémentaire de
+factorisation de l'espérance pour deux tirages indépendants et celle de
+la MGF de leur somme, sous intégrabilité explicite. La récurrence sur
+une liste de `n` tirages indépendants à support fini est également
+prouvée dans `R1_MGF_Recurrence.ec`, avec la finitude de CBD(3).
+`R1_MGF_Abstract_3072.ec` en déduit la MGF exacte de la loi **abstraite**
+de 3 072 produits indépendants de paires CBD(3), plus un tirage CBD(3).
+Le lien entre cette loi et le coefficient réel du jeu R1, ainsi que la
+substitution de la borne rationnelle, restent à établir.
 `R1_Source_FO_Coeff_Certificate.ec` importe cette union dans le certificat
 FO source complet. Son membre droit porte désormais
 `(cap_Q+1) × (256×tail_coeff + 2^-256 + eps_N)` sous une seule prémisse

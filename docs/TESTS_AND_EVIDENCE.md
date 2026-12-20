@@ -61,14 +61,29 @@ on `Array192` now passed a separate strict source and import audit:
 the ideal model, and its sealed verifier was rerun independently.
 The coefficient MGF factorization remains open. The generic IID capsule
 is now in the public replay. The public commit
-`41666cf` contains these two generic theorems; its hosted run was in
-progress at this update.
+`41666cf` contains these two generic theorems; its hosted run
+`50646944228` completed all five jobs successfully. The follow-on
+public commit `5679df4` contains the exact calendar, Array192 law
+and hashed-PKE clone; all five jobs of hosted run `50648298295`
+completed successfully, including the full EasyCrypt replay.
 A separate local R1 hashed-PKE clone passed strict EasyCrypt source
 compilation (122/122) and import audit (11/11). The source pins the
 four CPA distinguishing games, proves pointwise `kg/enc/dec` model
 equalities and preserves all inherited axioms explicitly. Its source
 hash manifest was checked independently. The cross-clone CPA game
 equality and numerical advantage bounds remain open.
+A further strict local capsule proves two-variable expectation and MGF
+factorization with explicit integrability conditions. Its source and
+audit compiled fully and its sealed verifier was rerun independently.
+A second strict capsule proves finite CBD(3) support and the power
+formula for the MGF of `n` independent finite-support integer draws;
+its sealed verifier was rerun independently. The 3,072-product R1
+coefficient law and δ_004 transfer remain open.
+A third sealed strict capsule composes these lemmas to prove the exact
+MGF of an abstract law with 3,072 independent CBD(3)-pair products and
+one CBD(3) draw. Its source, audit and manifest passed independent
+verification. The actual R1 coefficient law is not identified by this
+abstract theorem.
 A source-pinned, counter-read local note factors the 25-output gap
 into three explicit primitive games and passes its arithmetic reader.
 Its game equalities and primitive advantages are not formalized or

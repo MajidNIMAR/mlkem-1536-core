@@ -112,6 +112,11 @@ entire signed coefficient list with 256 independent CBD(3) draws,
 including the actual `Array192`/`cbd3_coeff` model. It does not yet
 factor the moment of the 25-polynomial convolution or transfer the
 law to fixed SHAKE output.
+Separate strict lemmas now prove two-variable MGF factorization and
+the power rule for the sum of any `n` independent finite-support
+integer draws. The exact R1 convolution coefficient must still be
+shown to have the required 3,072-product law, and its moment must be
+evaluated before substituting the rational δ_004 bound.
 An audited source corollary substitutes this exact union into the full
 classical FO inequality, leaving a single per-coefficient tail premise
 and all other FO terms explicit. It assigns no numerical tail value.

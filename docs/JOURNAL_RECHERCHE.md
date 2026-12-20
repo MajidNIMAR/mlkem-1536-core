@@ -67,8 +67,11 @@ tirage `Array192` du modèle à 256 CBD(3) indépendants. Son lecteur a
 passé après contre-vérification. La factorisation du moment de la
 convolution reste à prouver ; `δ_004` reste conditionnel.
 Les deux preuves génériques ont été publiées au commit `41666cf` avec
-leur rejeu ; sa CI était en cours au moment de cette note. Le
-calendrier exact est intégré à la prochaine livraison.
+leur rejeu ; les cinq contrôles de sa CI ont terminé avec succès dans
+la campagne `50646944228`. Le calendrier exact, la loi jointe
+`Array192` et le clone PKE ont été publiés ensuite au commit `5679df4` ;
+les cinq contrôles de sa CI `50648298295` ont terminé avec succès,
+dont le rejeu EasyCrypt complet.
 
 Une capsule privée distincte instancie strictement le théorème CPA
 `MLWE_PKE_Hash` aux paramètres R1 et démontre les égalités point par
@@ -77,6 +80,19 @@ imprime ces lemmes et la réduction en quatre avantages, sans les
 chiffrer. L'égalité de son jeu CPA avec celui utilisé dans la borne
 CCA reste ouverte. La capsule ne qualifie ni SHA3/SHAKE fixées ni le
 binaire Rust.
+Une capsule MGF suivante prouve strictement la factorisation de
+l'espérance d'un produit de deux tirages indépendants et celle de la
+MGF d'une somme, avec les conditions d'intégrabilité explicites.
+Son lecteur a été relancé indépendamment avec succès. La récurrence
+générique sur `n` tirages indépendants à support fini a ensuite été
+scellée et auditée ; son lecteur indépendant passe. L'identification
+des 3 072 produits du coefficient R1 à cette liste et leur loi exacte
+restent à établir avant de chiffrer la queue dans le jeu exact.
+Une troisième capsule scellée et auditée compose ces deux résultats :
+la MGF de la loi abstraite à 3 072 produits CBD(3) indépendants et un
+terme CBD(3) est exprimée exactement. Son lecteur indépendant passe.
+Ce résultat ne prouve pas que le coefficient du jeu R1 possède cette
+loi ; ce raccord reste la prochaine obligation.
 
 Une note privée, contre-lue et munie d'un lecteur de sources et
 d'arithmétique, factorise sur papier le saut de correction vers 25

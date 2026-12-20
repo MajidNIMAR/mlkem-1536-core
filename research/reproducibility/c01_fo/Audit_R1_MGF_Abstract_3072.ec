@@ -1,0 +1,6 @@
+require import R1_MGF_Abstract_3072.
+print R1_MGF_Abstract_3072.finite_dproduct_cbd3.
+print R1_MGF_Abstract_3072.finite_dsum3072.
+print R1_MGF_Abstract_3072.finite_dcorrect_abstract.
+print R1_MGF_Abstract_3072.abstract_3072_mgf.
+print R1_MGF_Abstract_3072.abstract_correct_mgf.
