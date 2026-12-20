@@ -1,5 +1,21 @@
 # Current research scope and the conditional C01 argument
 
+A strict, audited three-game hybrid now expresses the seeded-to-ideal
+correction gap as three distinct primitive advantages: KG expansion,
+the 12-output secret-seed group and the 13-output secret-seed group.
+Its collision alias stays inside the second game advantage; this route
+must not also charge a separate collision term. The capsule supplies
+source operation counts but no machine resource or fixed-primitive
+advantage bounds. It is not yet a numeric C01 certificate.
+
+The strict, import-audited `R1_Source_FO_MGF_Certificate` now composes
+the ideal correction calculation into the genuine source IND-CCA game.
+`R1_CPA_FO_MGF_Instantiate` carries the same correction bound into the
+version with eight explicit PKE differences, simplifying the displayed
+ideal term to `bound` by a proved 256-factor identity. Its sealed replay
+passes independently. All remaining primitive, resource, termination and
+fixed-function premises stay in the theorem. **Concrete C01 remains open.**
+
 An audited source bridge maps one 192-byte ideal sampler block to
 256 independent CBD(3) coefficients. A further strict, audited capsule
 proves that the sequential 25-block ideal byte program has, at each

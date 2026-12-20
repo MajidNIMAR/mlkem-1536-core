@@ -1,5 +1,16 @@
 # Selected verification and test record
 
+`R1_N25_Hybrid_Games` and its import audit passed strict EasyCrypt replay
+and an independently run sealed-capsule verifier. The theorem supplies
+three named, still unbounded primitive game advantages. Its report gives
+source query counts, with machine time and peak memory left unqualified.
+
+`R1_Source_FO_MGF_Certificate`, `R1_CPA_FO_MGF_Instantiate`, the
+256-factor lemma and their import audit passed strict EasyCrypt replay
+in a sealed capsule. Its independent `verify.py` passed. The second
+certificate retains eight PKE differences and the other FO terms; this
+test does not establish a numeric IND-CCA advantage for fixed R1.
+
 Public CI run `50668678239` for commit `7e34f06` completed successfully:
 the conditional FO proof replay, both Rust platform jobs, the R1 source
 contract check and the historical M15 replay all passed. This run covers

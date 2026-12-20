@@ -1,5 +1,24 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — route seedée en trois jeux.** Une capsule EasyCrypt
+stricte et auditée remplace l'écart global de bruit seedé par trois jeux
+de distinction précis, sans perdre la dérivation KG ni le cas d'alias
+des graines. Le résultat est une somme `aKG+aN12+aN13` ajoutée à la
+probabilité idéale ; la collision est portée par `aN12` et ne se rajoute
+pas séparément. La capsule vérifie les équivalences des jeux et consigne
+les appels source, sans chiffrer les avantages aux ressources induites ni
+transférer les jeux aux primitives fixées. **C01 concret reste ouvert.**
+
+**20 décembre 2026 — composition IND-CCA de la correction idéale.** Deux
+nouveaux certificats EasyCrypt stricts, audités à l'import et vérifiés
+indépendamment, remplacent la prémisse de queue isolée dans le théorème
+source par la borne de correction du programme idéal à 25 blocs. Le
+certificat détaillé conserve les huit différences PKE et simplifie le
+facteur de 256 par un lemme arithmétique prouvé. Il ne chiffre ni ces
+avantages, ni le rejet, ni le saut vers SHA3/SHAKE fixés. La comparaison
+rationnelle demeure explicite dans EasyCrypt et contrôlée en fractions
+exactes par le lecteur du certificat. **C01 concret reste ouvert.**
+
 **20 décembre 2026 — chaîne de loi idéale approfondie.** Le rejeu strict
 relie désormais la table idéale à une liste conditionnelle puis aux
 tirages typés puis au programme `Ideal25`, en conservant la branche de

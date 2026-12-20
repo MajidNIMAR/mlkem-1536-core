@@ -70,6 +70,14 @@ for name in R1_MGF_Ideal_Correction Audit_R1_MGF_Ideal_Correction; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
+for name in R1_Real_Factor256 R1_Source_FO_MGF_Certificate R1_CPA_FO_MGF_Instantiate Audit_R1_Source_FO_MGF_Certificate; do
+  cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
+for name in R1_N25_Hybrid_Games Audit_R1_N25_Hybrid_Games; do
+  cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
 
 if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unverified .eco cache present' >&2; exit 1
@@ -881,6 +889,36 @@ for name in R1_MGF_Ideal_Correction Audit_R1_MGF_Ideal_Correction; do
   fi
   echo "PASS $name"
 done
+for name in R1_Real_Factor256 R1_Source_FO_MGF_Certificate R1_CPA_FO_MGF_Instantiate Audit_R1_Source_FO_MGF_Certificate; do
+  log="$workdir/$name-c01-mgf-source.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+for name in R1_N25_Hybrid_Games Audit_R1_N25_Hybrid_Games; do
+  log="$workdir/$name-c01-n25-hybrid.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
 require_audit_lemma() {
   lemma=$1
   log=$2
@@ -957,6 +995,10 @@ require_audit_lemma abstract_tail_from_atom_moments "$workdir/Audit_R1_MGF_Ratio
 require_audit_lemma abstract_tail_from_two_atom_moments "$workdir/Audit_R1_MGF_Symmetric_Moment-c01-joint-cbd.log"
 require_audit_lemma abstract_tail_from_finite_moment_bound "$workdir/Audit_R1_MGF_Symmetric_Moment-c01-joint-cbd.log"
 require_audit_lemma source_fo_coeff_hash_certificate "$workdir/Audit_R1_CPA_FO_Coeff_Instantiate-c01-joint-cbd.log"
+require_audit_lemma factor256 "$workdir/Audit_R1_Source_FO_MGF_Certificate-c01-mgf-source.log"
+require_audit_lemma source_fo_mgf_certificate "$workdir/Audit_R1_Source_FO_MGF_Certificate-c01-mgf-source.log"
+require_audit_lemma source_fo_mgf_eight_term_certificate "$workdir/Audit_R1_Source_FO_MGF_Certificate-c01-mgf-source.log"
+require_audit_lemma fo_three_primitive_bad_bound "$workdir/Audit_R1_N25_Hybrid_Games-c01-n25-hybrid.log"
 for name in Audit_R1_CBD_Bad_Transfer Audit_R1_CBD_Bad_Probability Audit_R1_CBD_Bad_Five_Draw_Law Audit_R1_FO_Bad_Ideal_Gap Audit_R1_FO_Actual_Law Audit_R1_Honest_Bad_Exact_Law Audit_R1_FO_Actual_Ideal_Gap Audit_R1_N25_PRG_Game Audit_R1_N_Lazy_Eager Audit_R1_N25_Lazy_Instance Audit_R1_Independent_Corr_Bad Audit_R1_Source_FO_Bad_Composed Audit_R1_Source_FO_Ideal_Certificate Audit_R1_Source_FO_Tail_Certificate; do
   if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-c01-new-bridges.log"; then
     echo "unexpected axiom or admission in $name audit" >&2; exit 1
@@ -979,6 +1021,14 @@ fi
 if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' \
   "$workdir/Audit_R1_MGF_Ideal_Correction-c01-joint-cbd.log"; then
   echo 'unexpected axiom or admission in ideal correction audit' >&2; exit 1
+fi
+if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' \
+  "$workdir/Audit_R1_Source_FO_MGF_Certificate-c01-mgf-source.log"; then
+  echo 'unexpected axiom or admission in source FO MGF audit' >&2; exit 1
+fi
+if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' \
+  "$workdir/Audit_R1_N25_Hybrid_Games-c01-n25-hybrid.log"; then
+  echo 'unexpected axiom or admission in N25 hybrid-game audit' >&2; exit 1
 fi
 if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unexpected .eco cache after C01 bridge replay' >&2; exit 1

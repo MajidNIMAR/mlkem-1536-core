@@ -1,0 +1,5 @@
+require import R1_Real_Factor256 R1_Source_FO_MGF_Certificate
+  R1_CPA_FO_MGF_Instantiate.
+print R1_Real_Factor256.factor256.
+print R1_Source_FO_MGF_Certificate.source_fo_mgf_certificate.
+print R1_CPA_FO_MGF_Instantiate.source_fo_mgf_eight_term_certificate.

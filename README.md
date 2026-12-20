@@ -39,6 +39,18 @@ evidence needed to examine its evolution.
 
 ## Project checkpoint — 20 December 2026
 
+A separate strict three-game hybrid now isolates the seeded-noise gap
+into three explicit primitive advantages. It preserves the exact KG seed
+derivation and handles seed aliasing within the relevant game. No
+resource-qualified bound for these advantages has yet been established.
+
+The latest strict FO certificates now insert the ideal 25-block
+correction bound into the source IND-CCA inequality, including the
+version with eight separate PKE differences. Their import audit and
+independent replay pass. Primitive advantages, resource costs and the
+transfer to fixed SHA3/SHAKE remain explicit hypotheses; **concrete
+C01 remains open and R1 remains experimental**.
+
 The [FO replay package](research/reproducibility/c01_fo/README.md)
 now checks a source-game theorem for the genuine prechallenge and adaptive
 decapsulation interface under a total ideal `G`. For every integer

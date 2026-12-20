@@ -1,5 +1,25 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — trois jeux de distinction pour le bruit seedé
+
+Une preuve EasyCrypt stricte et auditée relie le mauvais événement de
+correction exact à son jeu indépendant par trois avantages de distinction
+nommés, pour la graine KG puis les groupes de douze et treize bruits.
+L'alias des graines est pris dans le deuxième jeu et n'est pas compté
+une deuxième fois. Le lecteur de la capsule scellée passe. Les appels
+source sont comptés, tandis que les coûts machine et les avantages pour
+SHA3/SHAKE fixés restent à justifier. **C01 concret reste ouvert.**
+
+## 20 décembre 2026 — composition FO de la correction idéale
+
+Deux certificats EasyCrypt stricts, avec audit d'import et lecteur
+indépendant réussi, insèrent la borne de correction du jeu idéal dans
+l'argument IND-CCA source. Le second expose encore séparément les huit
+différences PKE ; le facteur 256 du terme idéal est simplifié par un
+lemme arithmétique prouvé. Les hypothèses sur les primitives fixées, les
+ressources, le rejet et les autres termes restent écrites dans les
+énoncés. **C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — borne de correction du jeu idéal
 
 Une capsule EasyCrypt stricte et auditée relie le programme idéal à

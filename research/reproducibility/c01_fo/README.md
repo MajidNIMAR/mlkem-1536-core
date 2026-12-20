@@ -1,5 +1,31 @@
 # Rejeu EasyCrypt de l'argument FO typé
 
+`R1_N25_Hybrid_Games.ec` donne aussi une route directe de la distribution
+seedée exacte vers le jeu de correction indépendant. Trois jeux de
+distinction couvrent la dérivation de la graine KG, puis les douze et
+treize polynômes de bruit. La borne du mauvais événement devient la borne
+idéale plus `aKG+aN12+aN13`, sous les trois prémisses de jeu affichées.
+Le cas d'égalité des deux graines est inclus dans `aN12`; aucune charge
+de collision supplémentaire ne doit être ajoutée à cette route. Les
+comptes de requêtes source et les limites des coûts machine figurent
+dans la capsule scellée `artifacts/retained/c01-n25-hybrid-games-20261220`.
+Les trois avantages n'ont pas encore de borne numérique pour les
+fonctions fixées. **C01 concret reste ouvert.**
+
+`R1_Source_FO_MGF_Certificate.ec` et
+`R1_CPA_FO_MGF_Instantiate.ec` composent maintenant la borne de
+correction du programme idéal à 25 blocs avec le théorème IND-CCA
+source. Le second certificat garde séparées les huit différences PKE ;
+le terme de correction s'y simplifie exactement en `bound` avant son
+coefficient FO. `R1_Real_Factor256.ec` prouve l'identité arithmétique
+utilisée. Les sources, le rejeu strict, l'audit d'import et le manifeste
+sont conservés dans la capsule privée
+`artifacts/retained/c01-mgf-source-certificate-20261220` ; les quatre
+fichiers EasyCrypt nécessaires au rejeu public sont inclus ici.
+`bound` reste soumis à la comparaison rationnelle explicitée par la
+preuve idéale. Les avantages PKE, le rejet, les ressources et le passage
+aux fonctions fixées restent des obligations. **C01 concret reste ouvert.**
+
 Le rejeu relie maintenant le jeu CCA source à préphase authentique au jeu
 CCA mathématique après défi utilisant `R1OracleKEM`, avec la même fonction
 `G` idéale totale et le même
