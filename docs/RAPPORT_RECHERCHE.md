@@ -31,6 +31,15 @@ induits chacun au plus `2^-162` suffiraient au seul diagnostic classique
 idéal `<2^-128`. Aucun de ces avantages ni le budget physique composé
 n'est établi ; ce seuil n'est pas un niveau attribué à R1.
 
+**20 décembre 2026 — raccord source du bruit Rust.** Un contrôle public
+épinglé vérifie pour tout bloc possible de 192 octets que la conversion
+CBD(3) du code Rust donne les mêmes 256 coefficients canoniques que
+le modèle EasyCrypt. L'argument de localité réduit cette universalité
+à 262 144 cas finis vérifiés ; le calendrier des 25 adresses de bruit
+est aussi contrôlé. Ce résultat relie une fonction du code source au
+modèle, sans déduire la loi du SHAKE fixé, l'équivalence du binaire ou
+une borne IND-CCA. **C01 concret reste ouvert.**
+
 **20 décembre 2026 — loi exacte du bruit dans le jeu FO.** Une preuve
 EasyCrypt auditée identifie la probabilité de `BadAlone` à celle d'un
 programme qui échantillonne la graine `d` de KeyGen et les coins frais,

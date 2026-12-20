@@ -24,6 +24,7 @@ evidence needed to examine its evolution.
 [R1 matrix game coupling and replay](research/reproducibility/c01_matrix_game/README.md) ·
 [R1 scalar NTT contract and replay](research/reproducibility/c01_rust_ntt/README.md) ·
 [R1 PKE codec source-model check](research/reproducibility/c01_rust_codec/README.md) ·
+[R1 Rust noise conversion check](research/reproducibility/c01_rust_noise/README.md) ·
 [R1 KEM control and source check](research/reproducibility/c01_kem_control/README.md) ·
 [R1 sampler model and replay](research/reproducibility/c01_sampler/README.md) ·
 [Verification and test record](docs/TESTS_AND_EVIDENCE.md) ·
@@ -101,6 +102,10 @@ arbitrary, potentially correlated KeyGen seed pair while retaining a
 `2^-256` seed-collision term. These are deterministic or explicitly
 ideal-game results; the probability for fixed SHAKE and the complete
 concrete C01 bound remain open.
+The [source-pinned Rust noise check](research/reproducibility/c01_rust_noise/README.md)
+also verifies the CBD(3) conversion for every possible 192-byte input
+and the 25 role/nonce addresses. It does not assign a distribution to
+SHAKE output or prove binary equivalence.
 An audited signed-convolution theorem also connects the ideal CBD(3)
 byte blocks to the ring-noise expression modulo 7681, coefficient by
 coefficient; the rational-certificate reader pins these proof sources.

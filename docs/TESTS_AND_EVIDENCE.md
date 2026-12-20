@@ -16,6 +16,11 @@ hosted CI for this new lot remain to be checked after publication.
 A separate sealed native-contract reader passes its exact conditional
 arithmetic under illustrative caps; it establishes no native advantage
 or physical adversary budget.
+The source-pinned Rust CBD(3) reader passed all 262,144 local byte cases,
+which cover every coefficient for any 192-byte input, and checked the
+25 nonce addresses. The pinned Rust SHAKE vector test passed 1/1 in its
+retained capsule. These checks do not prove the SHAKE output law or
+compiled binary semantics.
 
 The FO bad-event to actual-seed program law passed strict EasyCrypt proof
 and import audit in a sealed capsule, and its read-only verifier passed

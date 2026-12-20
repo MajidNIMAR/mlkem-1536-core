@@ -90,6 +90,11 @@ audit. Its corollary bounds the ideal bad event by the signed tail event
 over 25 independent byte blocks. The rational MGF reader verifies the
 `δ_004 < 2^-310` arithmetic, while an EasyCrypt proof of that tail
 inequality remains open; no fixed-SHAKE probability follows.
+A new source-pinned finite control checks that the Rust CBD(3)
+converter and the EasyCrypt converter agree for every possible
+192-byte input, using all 262,144 local two-byte views. It also checks
+the 25 R1 nonce addresses. This is a functional source-model link,
+not an output-law or compiled-binary security proof.
 
 An independent-game theorem also bounds decryption failure by the
 noise-only bad event for 25 independent CBD draws. This removes the

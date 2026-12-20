@@ -23,6 +23,10 @@ reste ouvert.**
 Une contre-vérification native distincte a fixé un contrat suffisant
 pour un diagnostic classique idéal sous caps illustratifs ; elle n'a
 établi aucun avantage Module-LWE aux ressources physiques composées.
+Un contrôle universel, publié avec ses sources épinglées, relie la
+conversion CBD(3) du Rust à celle du modèle pour tout bloc de 192
+octets et contrôle les 25 adresses de bruit. La loi de SHAKE et le
+binaire restent hors de ce résultat.
 
 ## 20 décembre 2026 — enveloppe des quatre corrections FO
 
