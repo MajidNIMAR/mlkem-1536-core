@@ -1,5 +1,29 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — reprise de C01.** Le rejeu des bornes FO
+conditionnelles confirme leurs calculs, sans fournir les avantages
+cryptographiques indépendants requis aux ressources composées. Une nouvelle
+capsule locale démontre un couplage conditionnel du générateur de matrice
+au modèle plafonné pour toutes les réponses fonctionnelles du challenger
+classique à une clé honnête. L'écart entre les deux avantages est au plus
+`2 epsilon_A,fixed`, sans facteur par requête Decaps. Le lecteur épingle
+source et dépendances, puis rejoue 1 000 graines synthétiques et 36 000
+flux ; une contre-lecture indépendante confirme cette portée. La valeur de
+`epsilon_A,fixed` pour SHA3/SHAKE fixées, les avantages natifs et le
+transfert de `G` idéal à SHA3-512 fixé restent sans bornes utilisables.
+Le moteur et les formats sont inchangés. **C01 concret reste ouvert.**
+
+**20 décembre 2026 — raccord FO/KEM R1 vérifié dans sa portée.** Un
+second lot local EasyCrypt établit l'équivalence fonctionnelle de
+KeyGen, Encaps et Decaps entre la construction FO générique aux types
+R1 et le KEM mathématique R1 sous oracle partagé. La compilation passe
+84 obligations et un import indépendant en passe 9, avec codes de
+sortie nuls. Les identités de hachage et de rejet des deux modèles sont
+des prémisses ; le jeu `CCA.main` entier n'est pas prouvé. La tentative
+inachevée est conservée à part et exclue du rejeu. Ce résultat ne
+transfère aucune borne à SHA3/SHAKE fixées ni au binaire Rust.
+**C01 concret reste ouvert.**
+
 **10 décembre 2026 — sémantique bornée de l'échantillonnage.** Le
 [lot de rejeu](../research/reproducibility/c01_sampler/README.md) définit
 la conversion des octets XOF en bruit CBD(3), un préfixe plafonné du rejet

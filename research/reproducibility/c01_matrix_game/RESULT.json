@@ -1,0 +1,20 @@
+{
+  "archived_rust_a00_matches": 1000,
+  "cap_failures_in_fixed_fixture_keys": 0,
+  "cap_failures_in_fixed_fixture_streams": 0,
+  "cargo_lock_sha256": "ad9f28bdd7332407c054eed738e782a81e60f0c5180022e8b173fb2987f70cb3",
+  "crate_manifest_sha256": "201a6e832bbc6cec754a6de609f0b503cc1c98c7458f676ad2077a2a73823e47",
+  "fixed_sha3_shake_population_probability_claim": false,
+  "ideal_independent_stream_union_bound": "2^-540 < union_bound < 2^-539 (ideal independent streams only)",
+  "matrix_streams_checked": 36000,
+  "max_candidates_in_successful_fixture_streams": 294,
+  "polynomial_source_sha256": "3de875c98b9dfd2d511d3774d263da24fdcfe03e917a90bbb6bcadd540a175b0",
+  "rho_kg_and_ek_matches": 1000,
+  "schema": "c01-matrix-game-coupling-v1",
+  "source_sha256": "8c4a307103bb1338344986e2426c1ae5d8b04a5bcd614a2842b99dec495c0a28",
+  "spec_sha256": "f9174d6daa5fc8e06513579c366279970c775d79cf85d9d8ed2e6b16cb89d47a",
+  "timing_or_resource_transcript_equality_claim": false,
+  "universal_rust_equivalence_claim": false,
+  "vectors_checked": 1000,
+  "vectors_sha256": "134b11b059cf124998d2b288d35b86234def684980f95198baa66b7d7e0ee5ec"
+}

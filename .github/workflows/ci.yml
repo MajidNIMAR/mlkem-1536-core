@@ -23,6 +23,8 @@ jobs:
           python-version: '3.13'
       - name: Check conditional FO arithmetic
         run: python -I -S -B research/check_fo_conditional.py
+      - name: Check scoped R1 matrix game coupling
+        run: python -I -S -B research/reproducibility/c01_matrix_game/verify.py verify
       - name: Bootstrap Windows
         if: runner.os == 'Windows'
         shell: pwsh

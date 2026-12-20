@@ -21,6 +21,7 @@ evidence needed to examine its evolution.
 [Current status — C01 construction gates](docs/ETAT_RECHERCHE_C01.md) ·
 [Conditional classical FO argument](docs/ARGUMENT_FO_CONDITIONNEL_R1.md) ·
 [EasyCrypt FO and R1 replay](research/reproducibility/c01_fo/README.md) ·
+[R1 matrix game coupling and replay](research/reproducibility/c01_matrix_game/README.md) ·
 [R1 KEM control and source check](research/reproducibility/c01_kem_control/README.md) ·
 [R1 sampler model and replay](research/reproducibility/c01_sampler/README.md) ·
 [Verification and test record](docs/TESTS_AND_EVIDENCE.md) ·
@@ -32,6 +33,20 @@ evidence needed to examine its evolution.
 [M07 memory and delivery study](docs/M07_MEMOIRE_ET_VALIDATION.md)
 
 [![Main-branch checks](https://github.com/MajidNIMAR/mlkem-1536-core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MajidNIMAR/mlkem-1536-core/actions/workflows/ci.yml)
+
+## Project checkpoint — 20 December 2026
+
+The public [matrix-game replay](research/reproducibility/c01_matrix_game/README.md)
+checks a conditional one-key coupling between the source matrix sampler
+and its bounded mathematical model, including adaptive Decaps responses.
+Its 1,000 archived seeds are a finite control, not a population bound for
+fixed SHA3/SHAKE. The [FO replay](research/reproducibility/c01_fo/README.md)
+now also checks the separate KeyGen, Encaps and Decaps operation
+equivalences between the generic FO construction and mathematical R1 KEM
+under shared-oracle and explicit hash/rejection premises. The complete
+adaptive CCA game and the executed fixed-function engine are not proved
+equivalent by these checks. **Concrete C01 remains open; R1 is experimental.**
+The Rust engine, parameters and formats are unchanged.
 
 ## Project checkpoint — 10 December 2026
 

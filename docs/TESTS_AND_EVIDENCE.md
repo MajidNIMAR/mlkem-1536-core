@@ -1,9 +1,21 @@
 # Selected verification and test record
 
-Documentation updated 10 December 2026 for `KEM1536-DEV-Q7681-R1`.
+Documentation updated 20 December 2026 for `KEM1536-DEV-Q7681-R1`.
 The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how
 the evidence can be examined; it does not assign a security level.
+
+The public [matrix-game replay](../research/reproducibility/c01_matrix_game/README.md)
+passed its source-pinned local check: 1,000 archived synthetic seeds,
+36,000 matrix streams and three cap-boundary cases. Its one-key,
+API-output coupling is conditional; the fixed-function population tail
+has not been bounded. A separate local EasyCrypt replay passed 84
+obligations for the scoped FO/R1 KeyGen, Encaps and Decaps operation
+equivalences and 9 obligations in an independent import audit. The
+[public FO replay](../research/reproducibility/c01_fo/README.md) now
+contains those sources and checks. Its extended full replay awaits the
+public CI result. The complete adaptive CCA-game lift and fixed-function
+security claim remain open.
 
 The public [R1 KEM control lot](../research/reproducibility/c01_kem_control/README.md)
 passed 69/69 EasyCrypt obligations and a separate 17/17 import audit in a

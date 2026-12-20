@@ -1,6 +1,6 @@
 # Current research scope and the conditional C01 argument
 
-Scope statement updated 10 December 2026. **MLKEM-1536 Core** develops the
+Scope statement updated 20 December 2026. **MLKEM-1536 Core** develops the
 working experimental profile `KEM1536-DEV-Q7681-R1`, with six polynomials
 of 256 coefficients. The number 1536 counts coefficients; it is not a
 security-bit rating or a standardized ML-KEM parameter set.
@@ -20,6 +20,49 @@ engine reference. M15 is the frozen public replay lot, not the project's current
 milestone. These numbers label work packages rather than engine versions or
 security levels.
 The M16 note below is historical.
+
+## Reprise du 20 décembre 2026 — matrice et bornes concrètes
+
+Le rejeu du calcul FO conditionnel et des deux lecteurs de prémisses et de
+ressources passe à nouveau. Pour les plafonds illustratifs déjà annoncés,
+les seuils requis sur le rejet, la correction semée et les jeux CPA restent
+des **conditions suffisantes**, sans bornes indépendantes établies aux
+ressources composées. Le passage de l'oracle `G` idéal à SHA3-512 fixé
+ne dispose toujours pas d'une borne admissible.
+
+Une nouvelle capsule locale, `c01-matrix-game-coupling-20261220`, relie
+conditionnellement le générateur de matrice du source R1 au modèle
+mathématique plafonné dans le jeu classique à une clé honnête. Si chacun
+des 36 flux de cette clé fournit 256 coefficients dans les 512 premiers
+candidats, toutes les réponses fonctionnelles du challenger concordent,
+y compris pour ses appels adaptatifs. L'écart entre les deux avantages
+IND-CCA est alors au plus `2 epsilon_A,fixed`, où `epsilon_A,fixed` est
+la fraction exacte mais inconnue des graines de génération qui ne
+satisfont pas cette condition. La vérification épingle les fichiers
+source et les dépendances concernés ; 1 000 graines synthétiques et
+36 000 flux sont rejoués, puis contre-lus indépendamment. Ce corpus
+ne borne pas `epsilon_A,fixed` pour SHA3/SHAKE fixées. Le raisonnement
+ne prouve pas l'égalité des traces de temps ou de ressources, ni
+l'équivalence universelle du binaire.
+
+Le lot local `c01-cca-game-lift-20261220` vérifie dans EasyCrypt les trois
+équivalences fonctionnelles KeyGen, Encaps et Decaps entre la construction
+FO générique instanciée aux types R1 et le KEM mathématique R1 avec le
+même oracle. Les compilations du source et de son import indépendant
+passent avec 84 et 9 obligations. L'égalité des opérateurs de hachage
+de clé publique et de rejet des deux modèles est une prémisse explicite.
+Le fichier du jeu `CCA.main` reste une tentative non certifiée et exclue
+du rejeu. Ces équivalences d'opérations ne prouvent donc ni l'égalité
+des jeux complets, ni la sécurité du moteur à fonctions fixées.
+
+La lecture de [Luck, Mao et O'Neill (2026)](https://opencryptology.org/2026/2365)
+signale une limite générale d'instanciation pour une variante FO à rejet
+implicite ; elle ne conclut rien sur la sécurité de R1. La construction
+de [Xu, Mandal et Gong (2026)](https://opencryptology.org/2026/2442)
+modifie le KEM et conserve un oracle aléatoire. Aucune de ces deux
+sources ne fournit une borne IND-CCA pour le R1 fixé.
+
+Le moteur et les formats sont inchangés. **C01 concret reste ouvert.**
 
 ## FO resource and fixed-primitive follow-up — 10 December
 

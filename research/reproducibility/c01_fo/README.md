@@ -10,17 +10,26 @@ Il compile enfin une [variante d'échantillonnage](../c01_sampler/README.md)
 où la conversion des octets de bruit est définie, tandis que leurs sources
 SHAKE et la matrice restent déclarées.
 
+Le rejeu inclut aussi `R1_FO_KEM_Operations.ec` et son audit d'import.
+Ils vérifient séparément les équivalences fonctionnelles de KeyGen,
+Encaps et Decaps entre la construction FO générique instanciée aux types
+R1 et un KEM sur la PKE mathématique R1 avec le même oracle. Les identités
+du hachage de clé publique et du rejet entre les deux modèles sont des
+prémisses explicites. Le jeu `CCA.main` entier n'est pas prouvé par ces
+trois lemmes ; aucune borne de sécurité pour les fonctions fixées ou le
+moteur Rust n'en découle.
+
 La preuve concerne un jeu classique à dérivation aléatoire. L'adaptateur PKE prouve l'identité algébrique du bruit de déchiffrement avant décodage ; l'extension codec définit les encodages et prouve un résidu centré maximal de 120 pour la compression 5 bits. Les fonctions SHA3/SHAKE fixées, l'échantillonnage seedé, le rejet et le programme Rust restent des interfaces non démontrées. Pour les plafonds illustratifs choisis, l'énumération des messages, sa condition de cardinalité et un préfixe calculable sont prouvés. Le théorème conserve des prémisses sur les requêtes de l'adversaire, la terminaison, la correction, l'avantage CPA et le rejet. **Ce lot ne ferme pas C01 concret et ne donne aucun niveau de sécurité à R1.**
 
 ## Rejeu
 
 Prévoir WSL Ubuntu 22.04 (ou un environnement Linux compatible), `git`, `curl`, `dpkg-deb`, `python3`, `sha256sum` et PRoot exécutable. Les archives de l'outillage sont téléchargées sous une racine temporaire explicite, puis vérifiées par SHA-256. Aucune installation globale n'est effectuée.
 
-Sur le PC du projet, depuis WSL :
+Depuis la racine du dépôt sous WSL ; adapter `C01_WORK_ROOT` au besoin :
 
 ```sh
-package=/mnt/c/Users/majax/Documents/Codex/NIST/research/reproducibility/c01_fo
-export C01_WORK_ROOT=/mnt/d/CodexData/scratch
+package="$PWD/research/reproducibility/c01_fo"
+export C01_WORK_ROOT="$(dirname "$PWD")/.codex-data/scratch"
 work=$C01_WORK_ROOT/c01-fo-public-replay
 sh "$package/replay.sh" "$work"
 ```
@@ -34,6 +43,23 @@ Une contre-lecture a observé un échec au premier passage sur une obligation de
 L'extension algébrique a rencontré le même arrêt intermittent dans la preuve amont avant d'atteindre ses nouveaux fichiers. Le bootstrap porte le délai local du solveur de 5 à 30 secondes par obligation, sans modifier les sources du théorème ; l'essai interrompu est conservé séparément. Ce réglage sert à stabiliser le rejeu sous charge, pas à renforcer l'énoncé cryptographique.
 
 Le rejeu compile les sources génériques épinglées, les lemmes de finitude, d'énumération explicite et de cardinalité des 32 octets, puis les adaptateurs et leurs audits d'import. Il vérifie ensuite le préfixe borné, son indexeur, les codecs, le lemme de rencontre pré-défi et le modèle de traces à deux phases. Il exige l'absence de cache `.eco` avant et après compilation et vérifie que les neuf obligations techniques du premier clone, `conclusion_fo_mlkem` et le lemme cardinal sont présentés comme **lemmes**. L'audit PKE vérifie les définitions de `kg_total`, `enc_total` et `decrypt_total` ; celui des codecs vérifie leurs définitions et les bornes de compression. Les autres prémisses ne deviennent pas des conclusions numériques par cette opération.
+
+## Raccord des opérations FO/KEM R1
+
+`R1_FO_KEM_Operations.ec` définit `R1OracleKEM` sur la PKE et les codecs
+mathématiques R1. Il couple le même état d'oracle dans la construction
+FO générique et ce KEM, puis prouve `fo_r1_kg`, `fo_r1_enc` et
+`fo_r1_dec`. `Audit_R1_FO_KEM_Operations.ec` importe les trois énoncés
+dans un fichier indépendant et affiche leurs prémisses. Le script exige
+la présence des trois lemmes, l'absence d'axiome imprimé par cet audit,
+l'absence de diagnostic critique et l'absence de cache `.eco`.
+
+L'égalité des deux opérateurs de hash de clé publique et celle des deux
+opérateurs de rejet ne sont pas déduites de leurs définitions : ces
+opérateurs sont déclarés dans deux modèles distincts. Aucune preuve du
+jeu IND-CCA adaptatif complet, de SHA3/SHAKE fixées, de la loi des graines
+ou de l'équivalence au source et au binaire Rust n'est ajoutée ici.
+**C01 concret reste ouvert.**
 
 ## Pont PKE algébrique
 

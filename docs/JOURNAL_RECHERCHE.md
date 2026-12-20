@@ -1,5 +1,39 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — reprise de C01, couplage de la matrice
+
+Le calcul conditionnel FO et ses lecteurs de ressources ont été rejoués.
+Leurs seuils numériques sont cohérents dans le jeu déclaré, mais les
+avantages du PKE R1, de la correction avec graines et du rejet ne disposent
+toujours pas de bornes indépendantes aux ressources composées. Aucun niveau
+de sécurité concret n'en est déduit.
+
+Une capsule locale nouvelle relie le générateur de matrice sans plafond du
+moteur au modèle mathématique plafonné, pour les réponses fonctionnelles
+d'un jeu classique à une seule clé honnête. Lorsque les 36 préfixes de cette
+clé suffisent, le même événement couvre tous les appels adaptatifs du
+challenger ; la perte entre les deux mondes de défi est au plus deux fois
+la probabilité de son complément. Le lecteur épingle les sources et les
+dépendances concernées. Son rejeu et une contre-lecture indépendante passent
+sur 1 000 graines synthétiques archivées et 36 000 flux de matrice.
+Ce corpus ne borne pas la probabilité pour SHA3/SHAKE fixées, et le lemme
+ne porte ni sur les traces temporelles ni sur l'équivalence du binaire.
+
+Un second lot local EasyCrypt vérifie les équivalences fonctionnelles
+KeyGen, Encaps et Decaps entre la construction FO générique instanciée
+aux types R1 et le KEM mathématique R1 sous oracle partagé. La compilation
+et l'import indépendant passent, avec 84 puis 9 obligations. Les identités
+des fonctions de hachage et de rejet des deux modèles restent des
+prémisses explicites. Une tentative de relèvement au jeu `CCA.main` est
+conservée séparément comme inachevée et exclue du rejeu ; **aucune égalité
+du jeu CCA entier n'est revendiquée**. Le lecteur de la capsule passe.
+
+Une lecture actualisée des voies de preuve à fonctions fixées n'a pas
+identifié de théorème indépendant applicable au R1 inchangé parmi les
+sources examinées. Cette conclusion ne préjuge pas de sa résistance
+effective. Le moteur, ses paramètres et ses formats sont inchangés.
+**C01 concret reste ouvert.**
+
 ## 10 décembre 2026 — rejeu EasyCrypt et comptabilité FO
 
 Le théorème FO générique et un adaptateur de types et tailles R1 ont été
