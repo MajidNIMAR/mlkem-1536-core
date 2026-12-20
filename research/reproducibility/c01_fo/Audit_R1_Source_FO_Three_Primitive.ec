@@ -1,0 +1,6 @@
+require import R1_Source_FO_Three_Primitive.
+print R1_Source_FO_Bad_Composed.source_fo_bad_bound.
+print R1_Honest_Bad_Exact_Law.honest_bad_marginal.
+print R1_N25_Hybrid_Games.fo_three_primitive_bad_bound.
+print R1_CBD_Bad_Five_Draw_Law.badalone_le_certified_tail.
+print source_fo_three_primitive_bound.

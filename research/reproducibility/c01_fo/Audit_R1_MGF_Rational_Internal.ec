@@ -1,0 +1,13 @@
+require import R1_MGF_Rational_Internal.
+print R1_MGF_Rational_Internal.cbd3_numeric.
+print R1_MGF_Rational_Internal.product_numeric.
+print R1_MGF_Rational_Internal.product_upper_bound.
+print R1_MGF_Rational_Internal.cbd_upper_bound.
+print R1_MGF_Rational_Internal.block_ratio_bound.
+print R1_MGF_Rational_Internal.shrink_fifth_bound.
+print R1_MGF_Rational_Internal.end_block_bound.
+print R1_MGF_Rational_Internal.product_power_bound.
+print R1_MGF_Rational_Internal.shrink_power_bound.
+print R1_MGF_Rational_Internal.numeric_dyadic300.
+print R1_MGF_Rational_Internal.dyadic300_as_pow2.
+print R1_MGF_Rational_Internal.abstract_tail_dyadic300.

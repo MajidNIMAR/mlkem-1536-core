@@ -1,5 +1,40 @@
 # Rejeu EasyCrypt de l'argument FO typé
 
+`R1_Source_FO_Dyadic300.ec` instancie maintenant la borne source à trois
+jeux par le corollaire idéal entièrement numérique. Le terme de
+correction y est exactement
+`(cap_Q+1) × (2^-300+aKG+aN12+aN13)` ; les autres termes FO,
+restrictions, ressources et hypothèses de terminaison restent visibles.
+La preuve stricte, l'audit d'import et le vérificateur de capsule passent.
+Les trois avantages des fonctions fixées ne sont pas bornés ; **C01
+concret reste ouvert.**
+
+`R1_MGF_Ideal_Dyadic300.ec` compose la comparaison rationnelle interne
+avec la loi exacte d'un coefficient et l'union des 256 événements. Le
+théorème strict `ideal_bad_dyadic300` prouve `Pr[BadAlone] ≤ 2^-300`
+dans le jeu indépendant idéal, sans prémisse numérique. L'audit d'import
+et le lecteur indépendant passent. Le passage au programme seedé avec
+fonctions fixées reste distinct.
+
+`R1_Source_FO_Three_Primitive.ec` compose la route à trois jeux avec la
+borne IND-CCA source du même adversaire à deux phases. Le terme de
+correction y vaut exactement
+`(cap_Q+1) × (tail_bound+aKG+aN12+aN13)` sous ses prémisses écrites,
+sans ajouter la collision une deuxième fois. Le rejet, les deux termes
+CPA, les autres coûts FO, l'admissibilité et les contrats de terminaison
+restent visibles. La source et l'audit sont rejoués strictement dans une
+capsule scellée et inclus ici pour le rejeu public. Les trois avantages
+ne sont pas numériquement justifiés pour SHA3/SHAKE fixés ; **C01 concret
+reste ouvert.**
+
+`R1_MGF_Rational_Internal.ec` prouve maintenant **dans EasyCrypt** une
+borne `2^-300` pour l'union des 256 événements de la loi abstraite
+indépendante. Les moments à `13/10`, les comparaisons rationnelles et la
+composition des puissances sont tous dans la preuve et son audit. Cette
+borne est moins serrée que le témoin `run-004` (`<2^-310`) vérifié hors
+EasyCrypt. Son raccord au jeu `BadAlone` est désormais prouvé par
+`R1_MGF_Ideal_Dyadic300.ec`. Aucune borne SHA3/SHAKE fixée n'en découle.
+
 `R1_N25_Hybrid_Games.ec` donne aussi une route directe de la distribution
 seedée exacte vers le jeu de correction indépendant. Trois jeux de
 distinction couvrent la dérivation de la graine KG, puis les douze et
@@ -221,8 +256,8 @@ dans chaque octet. Son audit est rejoué strictement.
 `R1_CBD_Sampler_Bridge.ec` relie ensuite cette liste au tableau
 `Array192` utilisé par `R1_Seeded_Correction.dbytes192` et prouve la
 loi jointe CBD(3) des 256 coefficients signés du modèle. La
-factorisation MGF du coefficient de convolution reste à établir ; la
-borne numérique ne découle pas de ces seuls théorèmes.
+factorisation MGF du coefficient de convolution est établie par les
+certificats ultérieurs ; elle ne découle pas de ces deux théorèmes seuls.
 `R1_MGF_Factor.ec` prouve maintenant la règle élémentaire de
 factorisation de l'espérance pour deux tirages indépendants et celle de
 la MGF de leur somme, sous intégrabilité explicite. La récurrence sur
@@ -230,7 +265,8 @@ une liste de `n` tirages indépendants à support fini est également
 prouvée dans `R1_MGF_Recurrence.ec`, avec la finitude de CBD(3).
 `R1_MGF_Abstract_3072.ec` en déduit la MGF exacte de la loi **abstraite**
 de 3 072 produits indépendants de paires CBD(3), plus un tirage CBD(3).
-Le lien entre cette loi et le coefficient réel du jeu R1 reste à établir.
+Le lien avec le coefficient du jeu idéal R1 est ensuite prouvé dans
+`R1_MGF_Five_Law.ec` et `R1_MGF_Ideal_Correction.ec`.
 `R1_Convolution_Pairing.ec` prouve l'appariement déterministe des indices
 de la convolution négacyclique. `R1_MGF_Pairing.ec` démontre que cette
 permutation conserve la loi jointe des 256 coefficients CBD(3) du second

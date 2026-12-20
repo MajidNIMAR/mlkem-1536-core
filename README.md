@@ -39,6 +39,26 @@ evidence needed to examine its evolution.
 
 ## Project checkpoint — 20 December 2026
 
+The checked source IND-CCA certificate now includes the fully proved
+ideal correction value `2^-300` alongside three explicit, unbounded
+primitive advantages. Other FO and native terms remain open, so this
+does not establish a concrete security level for R1.
+
+The ideal correction proof now reaches the complete `BadAlone` event:
+strict EasyCrypt establishes `Pr[BadAlone] <= 2^-300` under independent
+ideal draws, with no numerical premise left in that ideal calculation.
+The seeded fixed-function transfer and remaining IND-CCA terms are open.
+
+The three seeded-noise games are now composed into the source IND-CCA
+theorem with their distinct advantages and without double-counting the
+seed alias. This is a checked conditional result; **concrete C01 is open**.
+
+A strict, audited EasyCrypt proof now establishes a `2^-300` tail bound
+for the abstract independent 256-coefficient correction law, including
+the required rational arithmetic inside the proof system. The older
+external exact-fraction check is tighter; the fixed-function and native
+security gaps remain open.
+
 A separate strict three-game hybrid now isolates the seeded-noise gap
 into three explicit primitive advantages. It preserves the exact KG seed
 derivation and handles seed aliasing within the relevant game. No

@@ -1,5 +1,49 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — correction idéale chiffrée dans IND-CCA.** Un
+certificat EasyCrypt strict, audité et rejoué indépendamment, instancie
+l'inégalité source à trois jeux par la borne idéale entière `2^-300`.
+La contribution de correction vaut
+`(cap_Q+1)·(2^-300+aKG+aN12+aN13)`, sans doublon de collision ; les
+autres termes FO et leurs coûts restent dans l'énoncé. Ce résultat
+chiffre un composant du modèle idéal, pas l'avantage du KEM exécuté.
+**C01 concret reste ouvert.**
+
+**20 décembre 2026 — correction idéale entière chiffrée.** Un
+corollaire EasyCrypt strict, audité et contre-vérifié, compose les
+moments rationnels internes, la loi exacte du coefficient dans le
+programme idéal et l'union sur 256 coefficients. Il établit
+`Pr[BadAlone] ≤ 2^-300` dans le jeu idéal indépendant sans prémisse
+numérique. L'instanciation seedée de SHA3/SHAKE et les autres avantages
+IND-CCA ne sont pas bornés par ce résultat. **C01 concret reste ouvert.**
+
+**20 décembre 2026 — périmètre des fonctions fixées.** Une capsule
+privée vérifiée épingle les appels des six rôles SHA3/SHAKE dans KeyGen,
+le défi et Décaps adaptatif, avec une condition explicite sur le nombre
+de candidats de la matrice. Elle distingue une borne de modèle à
+permutation aléatoire du programme Keccak fixé : aucune substitution
+uniforme quantitative n'est déduite pour ce dernier. Cela limite la
+preuve, sans établir de faiblesse du KEM. Les ressources et les
+avantages indépendants restent à justifier. **C01 concret reste ouvert.**
+
+**20 décembre 2026 — composition source de la route seedée.** Un
+certificat EasyCrypt strict, audité et contre-vérifié, transporte les
+trois jeux de distinction jusqu'à l'inégalité IND-CCA source du même
+adversaire à deux phases. La contribution de correction devient
+`(cap_Q+1)·(tail_bound+aKG+aN12+aN13)` sans doublon de collision ;
+les deux termes CPA, le rejet, les coûts FO, les contrats et la préphase
+restent dans l'énoncé. Les trois avantages ne sont pas bornés pour les
+fonctions fixées aux ressources induites. **C01 concret reste ouvert.**
+
+**20 décembre 2026 — comparaison rationnelle interne.** Une capsule
+EasyCrypt stricte et auditée démontre les moments finis à `13/10`, les
+comparaisons rationnelles et leur composition, puis borne par `2^-300`
+la réunion des 256 événements de la loi abstraite indépendante. Cette
+borne formelle est plus faible que `δ_004<2^-310` du lecteur externe,
+mais elle retire la prémisse numérique de cette route abstraite. Le
+raccord au mauvais événement du programme idéal, puis aux fonctions
+fixées, demeure distinct. **C01 concret reste ouvert.**
+
 **20 décembre 2026 — route seedée en trois jeux.** Une capsule EasyCrypt
 stricte et auditée remplace l'écart global de bruit seedé par trois jeux
 de distinction précis, sans perdre la dérivation KG ni le cas d'alias
@@ -63,7 +107,8 @@ Une preuve séparée instancie le calendrier exact des 25 requêtes à un
 oracle `N` idéal indexé par graine et nonce, et égale ses représentations
 paresseuse et totale. Sa projection vers la liste conditionnelle et les
 tirages typés est maintenant prouvée ; le raccord séquentiel au jeu
-`Ideal25` est encore étudié. Les opérateurs `kg_expand` et `noise_poly`
+`Ideal25` a ensuite été prouvé dans le lot décrit en tête de rapport.
+Les opérateurs `kg_expand` et `noise_poly`
 du théorème composé restent des interfaces mathématiques ; le nom
 `Fixed25` ne constitue pas une preuve pour SHAKE fixé. Une revue privée
 des voies à fonctions fixées confirme que la borne idéale ne fournit

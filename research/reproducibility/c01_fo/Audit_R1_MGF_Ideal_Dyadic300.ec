@@ -1,0 +1,3 @@
+require import R1_MGF_Ideal_Dyadic300.
+print R1_MGF_Ideal_Dyadic300.byte_signed_dyadic300.
+print R1_MGF_Ideal_Dyadic300.ideal_bad_dyadic300.

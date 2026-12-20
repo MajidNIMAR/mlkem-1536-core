@@ -78,6 +78,22 @@ for name in R1_N25_Hybrid_Games Audit_R1_N25_Hybrid_Games; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
+for name in R1_MGF_Rational_Internal Audit_R1_MGF_Rational_Internal; do
+  cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
+for name in R1_Source_FO_Three_Primitive Audit_R1_Source_FO_Three_Primitive; do
+  cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
+for name in R1_MGF_Ideal_Dyadic300 Audit_R1_MGF_Ideal_Dyadic300; do
+  cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
+for name in R1_Source_FO_Dyadic300 Audit_R1_Source_FO_Dyadic300; do
+  cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
 
 if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unverified .eco cache present' >&2; exit 1
@@ -919,6 +935,66 @@ for name in R1_N25_Hybrid_Games Audit_R1_N25_Hybrid_Games; do
   fi
   echo "PASS $name"
 done
+for name in R1_MGF_Rational_Internal Audit_R1_MGF_Rational_Internal; do
+  log="$workdir/$name-c01-rational-internal.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+for name in R1_Source_FO_Three_Primitive Audit_R1_Source_FO_Three_Primitive; do
+  log="$workdir/$name-c01-source-three.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+for name in R1_MGF_Ideal_Dyadic300 Audit_R1_MGF_Ideal_Dyadic300; do
+  log="$workdir/$name-c01-ideal-dyadic.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
+for name in R1_Source_FO_Dyadic300 Audit_R1_Source_FO_Dyadic300; do
+  log="$workdir/$name-c01-source-dyadic.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
 require_audit_lemma() {
   lemma=$1
   log=$2
@@ -999,6 +1075,10 @@ require_audit_lemma factor256 "$workdir/Audit_R1_Source_FO_MGF_Certificate-c01-m
 require_audit_lemma source_fo_mgf_certificate "$workdir/Audit_R1_Source_FO_MGF_Certificate-c01-mgf-source.log"
 require_audit_lemma source_fo_mgf_eight_term_certificate "$workdir/Audit_R1_Source_FO_MGF_Certificate-c01-mgf-source.log"
 require_audit_lemma fo_three_primitive_bad_bound "$workdir/Audit_R1_N25_Hybrid_Games-c01-n25-hybrid.log"
+require_audit_lemma abstract_tail_dyadic300 "$workdir/Audit_R1_MGF_Rational_Internal-c01-rational-internal.log"
+require_audit_lemma source_fo_three_primitive_bound "$workdir/Audit_R1_Source_FO_Three_Primitive-c01-source-three.log"
+require_audit_lemma ideal_bad_dyadic300 "$workdir/Audit_R1_MGF_Ideal_Dyadic300-c01-ideal-dyadic.log"
+require_audit_lemma source_fo_three_primitive_dyadic300 "$workdir/Audit_R1_Source_FO_Dyadic300-c01-source-dyadic.log"
 for name in Audit_R1_CBD_Bad_Transfer Audit_R1_CBD_Bad_Probability Audit_R1_CBD_Bad_Five_Draw_Law Audit_R1_FO_Bad_Ideal_Gap Audit_R1_FO_Actual_Law Audit_R1_Honest_Bad_Exact_Law Audit_R1_FO_Actual_Ideal_Gap Audit_R1_N25_PRG_Game Audit_R1_N_Lazy_Eager Audit_R1_N25_Lazy_Instance Audit_R1_Independent_Corr_Bad Audit_R1_Source_FO_Bad_Composed Audit_R1_Source_FO_Ideal_Certificate Audit_R1_Source_FO_Tail_Certificate; do
   if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-c01-new-bridges.log"; then
     echo "unexpected axiom or admission in $name audit" >&2; exit 1
@@ -1029,6 +1109,22 @@ fi
 if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' \
   "$workdir/Audit_R1_N25_Hybrid_Games-c01-n25-hybrid.log"; then
   echo 'unexpected axiom or admission in N25 hybrid-game audit' >&2; exit 1
+fi
+if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' \
+  "$workdir/Audit_R1_MGF_Rational_Internal-c01-rational-internal.log"; then
+  echo 'unexpected axiom or admission in rational internal audit' >&2; exit 1
+fi
+if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' \
+  "$workdir/Audit_R1_Source_FO_Three_Primitive-c01-source-three.log"; then
+  echo 'unexpected axiom or admission in source three-primitive audit' >&2; exit 1
+fi
+if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' \
+  "$workdir/Audit_R1_MGF_Ideal_Dyadic300-c01-ideal-dyadic.log"; then
+  echo 'unexpected axiom or admission in ideal dyadic audit' >&2; exit 1
+fi
+if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' \
+  "$workdir/Audit_R1_Source_FO_Dyadic300-c01-source-dyadic.log"; then
+  echo 'unexpected axiom or admission in source FO dyadic audit' >&2; exit 1
 fi
 if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unexpected .eco cache after C01 bridge replay' >&2; exit 1

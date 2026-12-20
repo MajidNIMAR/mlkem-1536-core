@@ -1,5 +1,39 @@
 # Current research scope and the conditional C01 argument
 
+The strict, import-audited `R1_Source_FO_Dyadic300` now substitutes the
+fully proved ideal `2^-300` correction bound into the two-stage source
+IND-CCA theorem. Its correction term is
+`(cap_Q+1)*(2^-300+aKG+aN12+aN13)`; the other FO terms and resource
+premises remain unchanged. The sealed verifier passes. This proves one
+ideal numerical component, not a numeric bound for the fixed R1 KEM.
+**Concrete C01 remains open.**
+
+A source-pinned audit of all six SHA3/SHAKE roles now counts the
+KeyGen, challenge and adaptive-Decaps work under an explicit matrix
+candidate cap. The available sponge theorem applies to an ideal random
+permutation; it supplies no small uniform replacement bound for the
+public fixed Keccak permutation. The audit is a limit of the proof
+method, not a finding of an R1 break. The fixed-function bridge and
+machine-resource qualification remain open.
+
+`R1_Source_FO_Three_Primitive` composes the three explicit seeded-noise
+games with the same two-stage source IND-CCA theorem. Its correction
+contribution is `(cap_Q+1)*(tail_bound+aKG+aN12+aN13)`, with no separate
+collision charge; all other FO terms and premises remain displayed.
+The strict capsule and independent verifier pass. The three game
+advantages and other native/fixed-function terms have no justified
+numeric upper bounds. **Concrete C01 remains open.**
+
+`R1_MGF_Rational_Internal` now proves, inside strict EasyCrypt with an
+import audit, that the abstract independent 256-coefficient failure
+event is at most `2^-300`. It proves its finite moments and rational
+inequalities internally. This is a looser but fully formal alternative
+to the external exact-fraction check of `delta_004 < 2^-310`.
+`R1_MGF_Ideal_Dyadic300` composes that result with the exact ideal
+coefficient law and the 256-event union, proving
+`Pr[BadAlone] <= 2^-300` without a numeric premise. Both strict capsules
+and independent verifiers pass. Neither bounds fixed SHA3/SHAKE.
+
 A strict, audited three-game hybrid now expresses the seeded-to-ideal
 correction gap as three distinct primitive advantages: KG expansion,
 the 12-output secret-seed group and the 13-output secret-seed group.
@@ -55,8 +89,10 @@ as exact fractions, matches the run-004 certificate, and verifies
 the rational comparison as an explicit premise; the reader checks it
 outside EasyCrypt.
 The ideal R1 coefficient and whole-game bad-event laws are now connected
-by `R1_MGF_Ideal_Correction`. The rational premise is checked by exact
-Python arithmetic outside EasyCrypt; fixed SHAKE remains unbounded.
+by `R1_MGF_Ideal_Correction`. Its original rational premise is checked by
+exact Python arithmetic outside EasyCrypt. The newer internal `2^-300`
+route is proved through the whole ideal `BadAlone` event by
+`R1_MGF_Ideal_Dyadic300`. Fixed SHAKE remains unbounded.
 **C01 concrete remains open.**
 Another strict, audited lemma connects the signed list for one ideal CBD(3)
 polynomial pair to the exact `Array256` convolution at a fixed coefficient.

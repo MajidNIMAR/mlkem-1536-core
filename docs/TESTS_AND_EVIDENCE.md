@@ -1,5 +1,26 @@
 # Selected verification and test record
 
+`R1_Source_FO_Dyadic300` passed strict EasyCrypt replay (151/151), its
+import audit and an independently run sealed-capsule verifier. The
+theorem inserts the proved ideal `2^-300` correction value into the
+source FO bound while leaving primitive advantages symbolic.
+
+`R1_MGF_Ideal_Dyadic300` and its import audit passed strict EasyCrypt
+replay and an independently run sealed-capsule verifier. The corollary
+proves `Pr[BadAlone] <= 2^-300` for the whole independent ideal
+correction game, without a residual numerical premise. It does not
+establish the same bound for fixed SHA3/SHAKE.
+
+`R1_Source_FO_Three_Primitive` passed strict EasyCrypt replay (156/156),
+its import audit and an independently run sealed-capsule verifier. The
+theorem composes three explicit seeded-noise game advantages into the
+source FO bound, without assigning values to them.
+
+`R1_MGF_Rational_Internal` and its import audit passed strict EasyCrypt
+replay and an independently run sealed-capsule verifier. The theorem
+proves an internal `2^-300` bound for the abstract independent 256-event
+tail. It does not by itself bound seeded or fixed-function R1.
+
 `R1_N25_Hybrid_Games` and its import audit passed strict EasyCrypt replay
 and an independently run sealed-capsule verifier. The theorem supplies
 three named, still unbounded primitive game advantages. Its report gives
@@ -14,8 +35,8 @@ test does not establish a numeric IND-CCA advantage for fixed R1.
 Public CI run `50668678239` for commit `7e34f06` completed successfully:
 the conditional FO proof replay, both Rust platform jobs, the R1 source
 contract check and the historical M15 replay all passed. This run covers
-the prior ideal coefficient event publication; the newly sealed whole-game
-proofs below are queued for the next export.
+the prior ideal coefficient event publication. The later whole-game
+proofs were exported in subsequent commits; their CI is tracked separately.
 
 `R1_MGF_Ideal_Correction` and its import audit passed strict EasyCrypt
 replay in a sealed capsule, and its independent verifier passed. The

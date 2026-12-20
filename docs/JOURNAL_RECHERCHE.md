@@ -1,5 +1,53 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — valeur idéale dans la borne IND-CCA source
+
+Le dernier certificat EasyCrypt strict, audité et contre-vérifié,
+instancie la borne source à trois jeux avec la valeur idéale prouvée
+`2^-300`. Le terme de correction devient
+`(cap_Q+1) × (2^-300+aKG+aN12+aN13)` ; le rejet, les termes CPA,
+les coûts et les contrats de terminaison restent distincts. Aucune
+borne sur les trois avantages pour les fonctions fixées n'en découle.
+**C01 concret reste ouvert.**
+
+## 20 décembre 2026 — borne du mauvais événement idéal entier
+
+Un second corollaire EasyCrypt, strict et audité, compose la comparaison
+rationnelle interne avec la loi du coefficient exact et l'union des 256
+coefficients. Il prouve `Pr[BadAlone] ≤ 2^-300` pour le jeu indépendant
+idéal, sans prémisse numérique résiduelle. Son lecteur indépendant passe.
+Le transfert au jeu seedé fixé et les autres termes IND-CCA restent
+ouverts ; **C01 concret reste ouvert.**
+
+## 20 décembre 2026 — audit du passage aux fonctions fixées
+
+Une capsule privée épingle les six rôles SHA3/SHAKE de R1 et compte le
+travail source de KeyGen, du défi et de Décaps adaptatif sous une limite
+explicite du tirage matriciel. Les résultats d'éponge examinés couvrent
+une permutation aléatoire ; ils ne prouvent pas le saut vers Keccak fixé.
+Il s'agit d'une limite de la méthode de preuve, sans constat de faille
+dans R1. Le vérificateur de la capsule passe. **C01 concret reste ouvert.**
+
+## 20 décembre 2026 — composition des trois jeux avec IND-CCA
+
+Un théorème EasyCrypt strict et audité transporte les trois avantages
+de distinction du bruit seedé dans la borne IND-CCA source. Sa contribution
+de correction est `(cap_Q+1) × (tail_bound+aKG+aN12+aN13)` et les autres
+termes FO restent affichés. L'alias des graines est pris dans `aN12` ;
+il n'est pas ajouté une deuxième fois. Le rejeu indépendant passe.
+Les avantages des primitives fixées ne sont pas chiffrés. **C01 concret
+reste ouvert.**
+
+## 20 décembre 2026 — borne rationnelle prouvée dans EasyCrypt
+
+Une nouvelle capsule stricte et auditée prouve dans EasyCrypt, sans
+prémisse numérique laissée au lecteur, la borne `2^-300` de la réunion
+des 256 événements de la loi abstraite CBD(3) indépendante. Les moments
+et les inégalités rationnelles intermédiaires sont formalisés. Le
+certificat externe `run-004` reste plus serré (`<2^-310`) ; le raccord
+du nouveau corollaire au jeu complet et aux primitives fixées reste
+séparé. **C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — trois jeux de distinction pour le bruit seedé
 
 Une preuve EasyCrypt stricte et auditée relie le mauvais événement de
@@ -46,8 +94,9 @@ Une capsule EasyCrypt stricte et auditée prouve, pour chaque coefficient,
 que le calcul des cinq tirages CBD(3) indépendants de R1 a exactement la
 loi de la somme abstraite à douze blocs utilisée par la borne rationnelle.
 Le vérificateur de capsule passe. Le théorème est limité au jeu idéal ;
-le corollaire sur l'événement entier est en préparation et les fonctions
-fixées restent ouvertes. **C01 concret reste ouvert.**
+le corollaire sur l'événement entier a ensuite été prouvé dans le lot
+décrit plus haut. Les fonctions fixées restent ouvertes. **C01 concret
+reste ouvert.**
 
 ## 20 décembre 2026 — événement sur un coefficient idéal et rejeu public
 
