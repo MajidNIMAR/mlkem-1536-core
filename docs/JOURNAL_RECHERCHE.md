@@ -1,5 +1,42 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — entrée de correction et seconde voie QROM
+
+Un théorème EasyCrypt strict borne, pour tout choix terminant du message
+après la clé PKE honnête, l'échec de correction par
+`2^-300+aKG+aN12+aN13`. Son audit et le vérificateur de capsule passent.
+L'égalité formelle avec l'espérance du maximum en message du théorème
+QROM demande encore la construction finie d'un sélecteur. Les trois
+écarts de primitives ne sont pas chiffrés pour R1 fixé.
+
+Une seconde lecture du théorème FO de Ge–Liao–Xue trouve une borne dont
+le terme de message évite le plancher arithmétique de la première voie
+pour le stress test `2^-128`. Ses rôles de dérivation de clé diffèrent
+de R1, et les ressources PKE et les fonctions fixées restent à raccorder.
+Ce test est distinct de la cible conditionnelle RC1 `2^-32`.
+**C01 concret reste ouvert.**
+
+## 20 décembre 2026 — contrôle d'une voie FO quantique
+
+Une capsule privée épingle un théorème FO en QROM avec Décaps classique
+adaptatif et vérifie son comptage de requêtes et ses diagnostics
+conditionnels. Elle ne trouve pas encore le raccord exact des oracles,
+de la correction PKE et des ressources du programme R1. L'inégalité
+examinée a en outre un plancher qui empêche d'attester un biais
+`2^-128` pour 256 bits de message, sans constituer une attaque du KEM.
+La seconde voie QROM est décrite ci-dessus. **C01 concret reste ouvert.**
+
+## 20 décembre 2026 — audit contradictoire de la chaîne C01
+
+Une revue indépendante a relu les cinq certificats récents, vérifié
+leurs empreintes et rejoué leurs lecteurs, puis recalculé la comparaison
+rationnelle en fractions exactes. Aucun saut de jeu omis ni doublon de
+collision n'a été identifié dans cette portée. Les opérateurs du
+sampler, les avantages cryptographiques et les ressources restent des
+prémisses. Une revue distincte de la cryptanalyse récente n'a fourni
+aucun majorant pour les huit avantages PKE au budget composé.
+**C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — valeur idéale dans la borne IND-CCA source
 
 Le dernier certificat EasyCrypt strict, audité et contre-vérifié,

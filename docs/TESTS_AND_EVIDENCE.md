@@ -1,5 +1,40 @@
 # Selected verification and test record
 
+`R1_Duman_Delta_Conditional` and its import audit passed strict
+EasyCrypt compilation and an independently invoked sealed-capsule
+verifier. The theorem covers every terminating post-key PKE message
+selector and exposes all three unbounded primitive-game gaps. The
+finite selector needed for the published `E[max_m]` expression is not
+yet a machine-checked consequence of this capsule.
+
+A second source-pinned QROM theorem screen and an independent formula
+review confirm that the alternative message term can pass a stronger
+`2^-128` arithmetic stress test. The construction differs from R1 and
+the required PKE/resource/fixed-function premises remain open. The
+screen's private verifier checked source pins and exact arithmetic;
+it is not a proof of R1 security.
+
+A private, source-pinned QROM FO applicability capsule passed its
+independent verifier. It checks the theorem's combined query count,
+the exact R1 source roles and conditional arithmetic. It does not
+instantiate the theorem for R1 or certify fixed SHA3/SHAKE security.
+
+An independent sealed-chain audit replayed the five capsule verifiers,
+checked strict proof logs and public source copies, and recomputed the
+ideal rational bound with exact fractions. Its verifier passed. The
+audit found no game-gap within the examined conditional chain; it does
+not establish the fixed-function or native advantage premises.
+
+A separate source-pinned cryptanalysis applicability capsule passed its
+independent verifier. Its conclusion is limited to the scope of the
+methods reviewed; none yields an upper bound for all eight native PKE
+advantages at the full FO resource vector.
+
+Public CI run `50671878345` for commit `55d93e6` completed successfully:
+the conditional FO proof replay, both Rust platform jobs, the R1 source
+contract check and the historical M15 replay passed. The later
+certificates on `main` are covered by newer CI runs still in progress.
+
 `R1_Source_FO_Dyadic300` passed strict EasyCrypt replay (151/151), its
 import audit and an independently run sealed-capsule verifier. The
 theorem inserts the proved ideal `2^-300` correction value into the

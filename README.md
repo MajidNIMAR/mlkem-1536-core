@@ -39,6 +39,15 @@ evidence needed to examine its evolution.
 
 ## Project checkpoint — 20 December 2026
 
+A strict theorem now bounds the PKE correction game for every
+terminating message choice made after seeing an honest key by
+`2^-300+aKG+aN12+aN13`. The finite-selector link to the QROM theorem's
+expected worst-message quantity is still being formalized. A separate
+review found a QROM FO bound whose message term avoids an arithmetic
+obstacle in an earlier bound, but its construction and costs are not yet
+instantiated for R1. The fixed SHA3/SHAKE and native PKE assumptions
+remain open. **Concrete C01 is open; R1 is experimental.**
+
 The checked source IND-CCA certificate now includes the fully proved
 ideal correction value `2^-300` alongside three explicit, unbounded
 primitive advantages. Other FO and native terms remain open, so this

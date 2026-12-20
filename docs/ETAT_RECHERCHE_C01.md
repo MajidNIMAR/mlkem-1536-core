@@ -1,5 +1,37 @@
 # Current research scope and the conditional C01 argument
 
+The strict, import-audited `R1_Duman_Delta_Conditional` proves a
+universal correctness-game bound for every terminating adversarial
+message selector after an honest PKE key: `2^-300+aKG+aN12+aN13`.
+Its sealed verifier passes. A finite-selector formalization is still
+needed before calling this exact theorem the `E[max_m]` quantity in the
+QROM FO theorem. The three primitive gaps have no numeric bound for
+the fixed instance. **Concrete C01 remains open.**
+
+A source-pinned [QROM FO theorem screen](https://opencryptology.org/2021/1351/versions/20240114T061328Z.pdf)
+now includes adaptive classical
+Decaps in its exact query count and provides a conditional numerical
+diagnostic in the ideal-oracle model. Its oracle-role mapping, PKE
+correctness quantity, induced CPA resource vector and fixed-function
+transfer have not been established for exact R1. One published
+inequality also cannot certify a bias below `2^-128` with this 256-bit
+message space, even with zero CPA and correction terms; that is a
+limitation of that bound, not an R1 attack. A second source-pinned
+[FO theorem](https://opencryptology.org/2024/777/versions/20260428T172000Z.pdf)
+avoids that arithmetic floor, but uses different key-derivation roles
+and leaves its PKE advantage, resource map and fixed-function transfer
+unestablished for R1. Its `2^-128` illustration is a stress test, not
+the existing RC1 `2^-32` target. **Concrete C01 remains open.**
+
+An independent read-only audit replayed the five sealed certificates,
+checked their public copies and recomputed the rational gate. It found
+no omitted game step or double-counted seed collision within this
+scoped chain. The audit explicitly leaves the abstract sampler
+operators, three seeded-noise advantages, other FO terms and resource
+contracts uninstantiated. A separate recent-cryptanalysis review found
+no upper bound for the eight PKE advantages at the full induced budget.
+**Concrete C01 remains open.**
+
 The strict, import-audited `R1_Source_FO_Dyadic300` now substitutes the
 fully proved ideal `2^-300` correction bound into the two-stage source
 IND-CCA theorem. Its correction term is

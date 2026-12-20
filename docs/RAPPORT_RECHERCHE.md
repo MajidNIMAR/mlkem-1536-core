@@ -1,5 +1,40 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — entrée de correction pour le théorème FO quantique.**
+Un nouveau théorème EasyCrypt audité borne le jeu de correction PKE
+pour tout sélecteur terminant du message après la clé honnête par
+`2^-300+aKG+aN12+aN13`. Le rejeu strict et le vérificateur scellé
+passent. Le passage formel à l'espérance des maxima du théorème publié
+est encore en cours ; les trois écarts de primitives ne sont pas bornés
+pour l'instance fixée. **C01 concret reste ouvert.**
+
+**20 décembre 2026 — seconde borne FO quantique examinée.** Le
+[corollaire de Ge–Liao–Xue](https://opencryptology.org/2024/777/versions/20260428T172000Z.pdf)
+évite le plancher du terme de message rencontré dans la première voie
+pour un stress test `2^-128`. Ses rôles, la carte de ressources et
+l'hypothèse PKE ne sont pas instanciés pour R1. Le repère RC1
+conditionnel `2^-32` reste distinct, et aucun transfert aux SHA3/SHAKE
+fixés n'est acquis. **C01 concret reste ouvert.**
+
+**20 décembre 2026 — écran FO quantique.** Une capsule privée vérifiée
+épingle un théorème QROM qui intègre Décaps adaptatif et recalcule son
+diagnostic conditionnel au budget déclaré. Le lien aux rôles exacts de
+R1, à la correction PKE et au coût complet de la réduction n'est pas
+prouvé. L'inégalité ne peut pas, dans sa forme actuelle, attester un
+biais `2^-128` avec 256 bits de message ; cela borne la méthode de
+preuve, sans impliquer une faiblesse de R1. Une autre voie QROM est
+résumée ci-dessus. **C01 concret reste ouvert.**
+
+**20 décembre 2026 — contre-vérification de la portée.** Un audit
+indépendant des cinq capsules récentes, de leurs copies publiées et de
+leurs calculs rationnels n'a repéré ni saut de jeu manquant ni collision
+comptée deux fois dans la chaîne conditionnelle. Il souligne que les
+opérateurs de bruit et de graine demeurent abstraits et que les
+avantages, les contrats et les budgets ne sont pas bornés par cette
+preuve. Une revue séparée des résultats de cryptanalyse récents ne
+produit pas de majorant des huit avantages PKE à leurs ressources FO
+complètes. **C01 concret reste ouvert.**
+
 **20 décembre 2026 — correction idéale chiffrée dans IND-CCA.** Un
 certificat EasyCrypt strict, audité et rejoué indépendamment, instancie
 l'inégalité source à trois jeux par la borne idéale entière `2^-300`.

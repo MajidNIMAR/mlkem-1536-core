@@ -1,0 +1,6 @@
+require import R1_Duman_Delta_Conditional.
+
+print R1_Correction_Bad_Marginal.fo_correctness_exact_le_bad.
+print R1_N25_Hybrid_Games.fo_three_primitive_bad_bound.
+print R1_MGF_Ideal_Dyadic300.ideal_bad_dyadic300.
+print R1_Duman_Delta_Conditional.duman_delta1_three_gap.

@@ -1,5 +1,14 @@
 # Rejeu EasyCrypt de l'argument FO typé
 
+`R1_Duman_Delta_Conditional.ec` fournit une entrée de correction PKE
+pour l'étude d'une réduction FO quantique : pour tout adversaire
+terminant qui choisit le message après une clé honnête, la probabilité
+d'échec est au plus `2^-300+aKG+aN12+aN13` sous les trois écarts de jeu
+explicites. Son audit est inclus dans le rejeu strict. La construction
+formelle du sélecteur fini maximisant l'échec par clé, puis le raccord
+des rôles QROM, des ressources et des fonctions fixées, restent ouverts.
+Ce résultat ne ferme pas C01 concret.
+
 `R1_Source_FO_Dyadic300.ec` instancie maintenant la borne source à trois
 jeux par le corollaire idéal entièrement numérique. Le terme de
 correction y est exactement
