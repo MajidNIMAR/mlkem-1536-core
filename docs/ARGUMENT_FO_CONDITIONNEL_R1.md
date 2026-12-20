@@ -149,6 +149,17 @@ codec CBD. L'inégalité MGF pour la queue signée n'est pas encore
 formalisée dans EasyCrypt ; le lecteur Python vérifie son calcul
 rationnel exact et la justification mathématique repose sur les
 indépendances de coefficients contrôlées séparément.
+Un théorème EasyCrypt audité rattache désormais le jeu `ByteBadSigned`
+à une borne d'union exacte : si chaque coefficient dépasse le seuil
+avec probabilité au plus `tail`, l'événement global est au plus
+`256 × tail`, sans indépendance entre les 256 événements. La borne MGF
+par coefficient, qui permettrait de substituer la valeur rationnelle
+de `δ_004`, reste à prouver dans ce jeu.
+Un corollaire EasyCrypt audité compose cette union avec la borne
+IND-CCA source entière. Le terme de correction devient
+`393227 × (256×tail_coeff + 2^-256 + eps_N)` sous la prémisse
+par coefficient ; les autres termes et hypothèses de FO restent visibles.
+La valeur de `tail_coeff` n'est pas attribuée par ce corollaire.
 
 La [preuve de Stehlé (2026)](https://opencryptology.org/2026/3104/text)
 établit des bornes de correction sans heuristique d'arrondi indépendant
@@ -204,6 +215,11 @@ avantages de distribution dans la formule pour R1 concret.
 Un énoncé audité supplémentaire place ce passage dans une inégalité
 explicite avec `2^-256 + eps_N`. La valeur de `eps_N` et l'identité de
 la loi du jeu FO avec son jeu intermédiaire ne sont pas établies.
+Une preuve auditée supplémentaire formalise les 25 adresses distinctes
+ou réutilisées du rôle `N` et égalise le jeu à oracle idéal paresseux
+avec sa représentation par fonction totale. La loi conjointe de cette
+fonction totale sur le calendrier R1 vers le jeu `Ideal25` demeure
+ouverte, tout comme une borne calculatoire pour SHAKE fixé.
 
 Les deux adversaires CPA et les quatre adversaires de correction du
 théorème composé ont maintenant des vecteurs d'opérations PKE distincts,

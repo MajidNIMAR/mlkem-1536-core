@@ -113,6 +113,11 @@ réemploi des adresses identiques. Le théorème égalise les représentations
 paresseuse et totale de cet oracle idéal pour le test de bruit. La loi de
 projection de la table totale vers `Ideal25` et l'avantage du SHAKE fixé
 restent à établir séparément.
+`R1_N25_Projection.ec` prouve en outre l'injectivité des nonces, la règle
+exacte de réutilisation lorsque les graines coïncident et l'égalité de
+probabilité entre les 25 appels à l'oracle paresseux et le jeu à fonction
+idéale totale `N25Total`. Son audit est rejoué strictement. La projection
+**conjointe** de `N25Total` vers les cinq tirages de `Ideal25` reste ouverte.
 
 `R1_FO_Phase_Contracts.ec` transporte universellement les certificats
 Hoare et de terminaison des deux phases aux deux prémisses du théorème
@@ -153,6 +158,17 @@ Il compose cette égalité avec la queue signée et expose une prémisse
 numérique `Pr[ByteBadSigned] ≤ delta` sans lui attribuer une valeur.
 Le contrôle Python rationnel vérifie séparément le calcul de `δ_004` ;
 une preuve EasyCrypt de l'inégalité MGF reste ouverte.
+`R1_Bad_Union.ec` et `R1_Byte_Bad_Union.ec` prouvent maintenant que la
+probabilité de cette queue signée est au plus 256 fois un majorant
+valable pour chaque coefficient, sans supposer que les 256 événements
+sont indépendants. L'audit strict relie bien cette inégalité au jeu
+`ByteBadSigned`. La borne MGF d'un coefficient précis reste une prémisse ;
+le calcul rationnel ne la remplace pas dans EasyCrypt.
+`R1_Source_FO_Coeff_Certificate.ec` importe cette union dans le certificat
+FO source complet. Son membre droit porte désormais
+`(cap_Q+1) × (256×tail_coeff + 2^-256 + eps_N)` sous une seule prémisse
+de queue par coefficient ; les autres termes et contrats FO sont conservés.
+Son audit strict ne prouve toujours pas la valeur de `tail_coeff`.
 `R1_Independent_Corr_Bad.ec` et son audit prouvent dans le jeu à
 25 tirages CBD indépendants que l'échec de correction est majoré par
 le seul événement de bruit. La loi de cet événement reste à raccorder

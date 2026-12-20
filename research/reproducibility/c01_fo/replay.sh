@@ -50,6 +50,10 @@ for name in R1_Signed_Noise_Bridge Audit_R1_Signed_Noise_Bridge R1_Compression_D
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
+for name in R1_Bad_Union Audit_R1_Bad_Union R1_Byte_Bad_Union Audit_R1_Byte_Bad_Union R1_N25_Projection Audit_R1_N25_Projection R1_Source_FO_Coeff_Certificate Audit_R1_Source_FO_Coeff_Certificate; do
+  cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+  cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
+done
 if find "$workdir/formosa-libjade/proofs" -name '*.eco' -print | grep -q .; then
   echo 'unverified .eco cache present' >&2; exit 1
 fi
@@ -783,6 +787,21 @@ for name in R1_CBD_Bad_Transfer Audit_R1_CBD_Bad_Transfer R1_CBD_Bad_Probability
   fi
   echo "PASS $name"
 done
+for name in R1_Bad_Union Audit_R1_Bad_Union R1_Byte_Bad_Union Audit_R1_Byte_Bad_Union R1_N25_Projection Audit_R1_N25_Projection R1_Source_FO_Coeff_Certificate Audit_R1_Source_FO_Coeff_Certificate; do
+  log="$workdir/$name-c01-union-projection.log"
+  if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
+    echo "unexpected proof bypass declaration: $name" >&2; exit 1
+  fi
+  sh "$here/run-easycrypt.sh" compile -why3 "$workdir/why3.conf" -no-eco "security/$name.ec" > "$log" 2>&1 || {
+    tail -n 25 "$log" >&2
+    exit 1
+  }
+  grep -q '100.0%' "$log" || { echo "incomplete proof: $name" >&2; exit 1; }
+  if grep -Eiq '\[critical\]|no object' "$log"; then
+    echo "proof or audit diagnostic: $name" >&2; exit 1
+  fi
+  echo "PASS $name"
+done
 require_audit_lemma() {
   lemma=$1
   log=$2
@@ -806,8 +825,17 @@ require_audit_lemma independent_corr_failure_le_bad_alone "$workdir/Audit_R1_Ind
 require_audit_lemma source_fo_bad_bound "$workdir/Audit_R1_Source_FO_Bad_Composed-c01-new-bridges.log"
 require_audit_lemma source_fo_ideal_certificate "$workdir/Audit_R1_Source_FO_Ideal_Certificate-c01-new-bridges.log"
 require_audit_lemma source_fo_tail_certificate "$workdir/Audit_R1_Source_FO_Tail_Certificate-c01-new-bridges.log"
+require_audit_lemma generic_union "$workdir/Audit_R1_Bad_Union-c01-union-projection.log"
+require_audit_lemma byte_bad_signed_union "$workdir/Audit_R1_Byte_Bad_Union-c01-union-projection.log"
+require_audit_lemma n25_lazy_total_prob "$workdir/Audit_R1_N25_Projection-c01-union-projection.log"
+require_audit_lemma source_fo_coeff_certificate "$workdir/Audit_R1_Source_FO_Coeff_Certificate-c01-union-projection.log"
 for name in Audit_R1_CBD_Bad_Transfer Audit_R1_CBD_Bad_Probability Audit_R1_CBD_Bad_Five_Draw_Law Audit_R1_FO_Bad_Ideal_Gap Audit_R1_FO_Actual_Law Audit_R1_Honest_Bad_Exact_Law Audit_R1_FO_Actual_Ideal_Gap Audit_R1_N25_PRG_Game Audit_R1_N_Lazy_Eager Audit_R1_N25_Lazy_Instance Audit_R1_Independent_Corr_Bad Audit_R1_Source_FO_Bad_Composed Audit_R1_Source_FO_Ideal_Certificate Audit_R1_Source_FO_Tail_Certificate; do
   if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-c01-new-bridges.log"; then
+    echo "unexpected axiom or admission in $name audit" >&2; exit 1
+  fi
+done
+for name in Audit_R1_Bad_Union Audit_R1_Byte_Bad_Union Audit_R1_N25_Projection Audit_R1_Source_FO_Coeff_Certificate; do
+  if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-c01-union-projection.log"; then
     echo "unexpected axiom or admission in $name audit" >&2; exit 1
   fi
 done

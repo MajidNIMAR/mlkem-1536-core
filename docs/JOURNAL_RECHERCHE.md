@@ -33,7 +33,16 @@ fixées reste ouverte ; aucun niveau de sécurité n'en est déduit.
 Le premier rejeu GitHub du nouveau lot FO a atteint les audits de
 correction, puis s'est arrêté sur une vérification trop stricte de la
 forme imprimée d'un nom de lemme. Le script est corrigé ; le rejeu de
-la tête corrigée doit encore être observé.
+la tête corrigée a ensuite terminé avec ses cinq jobs verts sur le
+commit public `5507eea`.
+Deux capsules EasyCrypt supplémentaires, vérifiées et auditées,
+établissent la borne d'union exacte sur les 256 coefficients et le
+passage des 25 requêtes à l'oracle `N` idéal vers sa table totale.
+La MGF par coefficient, la projection de la table et SHAKE fixé
+restent des obligations distinctes.
+Un troisième corollaire EasyCrypt, strict et audité, transporte la
+prémisse par coefficient dans l'inégalité IND-CCA source complète ;
+aucune valeur de probabilité ni avantage fixé n'en est déduit.
 
 ## 20 décembre 2026 — enveloppe des quatre corrections FO
 

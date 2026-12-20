@@ -1,0 +1,4 @@
+require import R1_Byte_Bad_Union.
+print R1_Byte_Bad_Union.signed_bad_has.
+print R1_Byte_Bad_Union.signed_array_projection.
+print R1_Byte_Bad_Union.byte_bad_signed_union.

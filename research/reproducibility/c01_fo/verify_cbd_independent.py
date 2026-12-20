@@ -49,6 +49,18 @@ PINS = {
         "4884320023e47c909ece15b3a4d83704a2a19bfd1565efe1c3b2b6d894ef3a01",
     "research/reproducibility/c01_fo/Audit_R1_CBD_Bad_Five_Draw_Law.ec":
         "95a9846342cb417058476a890b2e3ca2eb01c61b5b0bcfaa40b786f574e2e5a0",
+    "research/reproducibility/c01_fo/R1_Bad_Union.ec":
+        "50fffb2cba7f56f762dc2ce8328aad5bbfe137b5ffb888e857b5bb4661763134",
+    "research/reproducibility/c01_fo/Audit_R1_Bad_Union.ec":
+        "6e846720547fad2c21a38760ce03355ded08c825f87b72f65d282e8173f28482",
+    "research/reproducibility/c01_fo/R1_Byte_Bad_Union.ec":
+        "12cf1d8f1f71bea32f811acaa4654246e7707602d16a5071215184b5d38e8818",
+    "research/reproducibility/c01_fo/Audit_R1_Byte_Bad_Union.ec":
+        "30b725c42b0557a14de3111d5a7409b85141338cfc1ed7d8f83276ad13ab8608",
+    "research/reproducibility/c01_fo/R1_Source_FO_Coeff_Certificate.ec":
+        "dd3cfbeae989239cfd4707376ab85f6a8ffd641a0870bdeb886a2da22baac08e",
+    "research/reproducibility/c01_fo/Audit_R1_Source_FO_Coeff_Certificate.ec":
+        "9bade0685a49ed8115d42ad6751b84953de96e76379ead36aa0a904b3a51b44b",
     "research/reproducibility/c01_fo/R1_Ring.ec":
         "81f79789c5cd38a2169553aeffb206c38a4b8cb384c3e7eb77804def5194f847",
     "research/reproducibility/c01_fo/R1_RingCodec.ec":

@@ -94,6 +94,14 @@ audit. Its corollary bounds the ideal bad event by the signed tail event
 over 25 independent byte blocks. The rational MGF reader verifies the
 `δ_004 < 2^-310` arithmetic, while an EasyCrypt proof of that tail
 inequality remains open; no fixed-SHAKE probability follows.
+An audited union theorem now links the exact `ByteBadSigned` game to
+256 coefficient events. It proves `Pr[ByteBadSigned] <= 256 * tail`
+when each coefficient event is bounded by `tail`, with no independence
+assumption across coefficients. The per-coefficient MGF/Markov bound
+is still the open probabilistic step.
+An audited source corollary substitutes this exact union into the full
+classical FO inequality, leaving a single per-coefficient tail premise
+and all other FO terms explicit. It assigns no numerical tail value.
 A new source-pinned finite control checks that the Rust CBD(3)
 converter and the EasyCrypt converter agree for every possible
 192-byte input, using all 262,144 local two-byte views. It also checks
@@ -138,6 +146,11 @@ SHAKE. A separate audited 25-output distinction game expresses `eps_N` through a
 explicitly budgeted universal test assumption under the actual sigma
 law. The admissibility of the bad-noise test, the budgets and the
 advantage value remain premises, not established properties of SHAKE.
+A strict, audited theorem now shows that the 25 scheduled calls to an
+ideal lazy `N` oracle have the same probability as their evaluations
+in a total ideal-function table. It proves nonce injectivity and the
+exact repeated-address rule. The joint projection of that table to
+`Ideal25` remains open; this theorem assigns no value to `eps_N`.
 A separate
 source-pinned paper analysis identifies a narrower
 correction route through a deterministic noise event and contextual

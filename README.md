@@ -123,6 +123,13 @@ and a signed-tail premise to give a correction term of
 rejection, query costs and Decaps overflow. `tail_bound` and the
 25-output distinction bound `eps_N` are explicit assumptions; the latter
 uses mathematical sampler interfaces and is not a bound for fixed SHAKE.
+Separate strict EasyCrypt capsules also prove the exact 256-coefficient
+union bound for the signed ideal-noise event and connect the 25 scheduled
+ideal-`N` calls to a total ideal-function table. The per-coefficient MGF
+and the table's joint projection to `Ideal25` are still open.
+A further audited corollary substitutes the coefficient-tail premise
+directly into the full classical FO source inequality; its value is
+still unproved for the executed SHAKE functions.
 
 The public [matrix-game replay](research/reproducibility/c01_matrix_game/README.md)
 checks a conditional one-key coupling between the source matrix sampler

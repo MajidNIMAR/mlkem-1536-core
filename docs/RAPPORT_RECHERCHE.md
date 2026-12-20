@@ -48,6 +48,20 @@ la correction requise ne sont pas encore raccordées à R1. Cette revue
 ne fournit aucun avantage chiffré du moteur ni un passage aux fonctions
 SHA3/SHAKE fixées. Le dossier de vérification est conservé localement.
 
+**20 décembre 2026 — deux raccords idéaux vérifiés.** Un théorème
+EasyCrypt audité applique une borne d'union au jeu de bruit signé exact :
+si chaque coefficient a une queue au plus `tail`, l'événement global
+vaut au plus `256 × tail`, sans indépendance entre coefficients. Une
+seconde preuve audite les 25 appels à l'oracle `N` idéal et leur
+équivalence avec une table de fonction idéale totale, en conservant la
+réutilisation des adresses identiques. La borne MGF par coefficient et
+la projection conjointe de cette table vers `Ideal25` restent ouvertes.
+Ces résultats ne concernent pas SHAKE fixé. **C01 concret reste ouvert.**
+Un corollaire EasyCrypt audité compose ensuite la borne d'union avec
+l'inégalité FO source entière. Il remplace sa prémisse de queue globale
+par une prémisse commune aux 256 coefficients, sans chiffrer cette
+prémisse ni supprimer les autres coûts de la réduction.
+
 **20 décembre 2026 — loi exacte du bruit dans le jeu FO.** Une preuve
 EasyCrypt auditée identifie la probabilité de `BadAlone` à celle d'un
 programme qui échantillonne la graine `d` de KeyGen et les coins frais,

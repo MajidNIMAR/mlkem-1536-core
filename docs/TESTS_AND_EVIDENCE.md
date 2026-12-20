@@ -15,8 +15,10 @@ contribution, not a KEM security level. The first hosted full replay
 reached the correction audits, then stopped because its audit-name
 check required a colon immediately after a polymorphic lemma name.
 The proof and import audit had compiled; the replay matcher now accepts
-the printed type parameter. The corrected head's hosted replay remains
-to be checked.
+the printed type parameter. The corrected public commit `5507eea`
+completed all five hosted jobs successfully, including full EasyCrypt
+replay. The newer union and N-table modules have passed their sealed
+strict replays; their combined hosted replay awaits publication.
 A separate sealed native-contract reader passes its exact conditional
 arithmetic under illustrative caps; it establishes no native advantage
 or physical adversary budget.
@@ -28,6 +30,14 @@ compiled binary semantics.
 A separate local QROM theorem review passed its pinned-source and
 arithmetic reader. It is an applicability screen, not an R1 security
 bound.
+The exact 256-coefficient union theorem and the scheduled ideal-`N`
+lazy-to-total-table theorem passed their separate strict EasyCrypt
+source and audit replays. Their sealed readers were rerun locally.
+The per-coefficient MGF and the table-to-`Ideal25` joint law are not
+proved by these sources.
+The source FO coefficient-tail corollary also passed strict EasyCrypt
+compilation and independent statement audit; its sealed reader passed.
+It retains the per-coefficient probability as an explicit premise.
 
 The FO bad-event to actual-seed program law passed strict EasyCrypt proof
 and import audit in a sealed capsule, and its read-only verifier passed
