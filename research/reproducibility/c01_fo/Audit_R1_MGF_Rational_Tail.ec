@@ -1,0 +1,2 @@
+require import R1_MGF_Rational_Tail.
+print R1_MGF_Rational_Tail.abstract_tail_from_atom_moments.

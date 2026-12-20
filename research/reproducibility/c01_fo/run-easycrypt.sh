@@ -1,6 +1,10 @@
 #!/bin/sh
 set -eu
 task_root=${C01_WORKDIR:?set C01_WORKDIR}
+if [ "${1:-}" = compile ]; then
+  shift
+  set -- compile -R "$task_root/formosa-libjade/proofs/mldsa/security/utils" "$@"
+fi
 exec "$task_root/proot-x86_64" \
   -b "$task_root/extract/usr/lib/easycrypt:/usr/lib/easycrypt" \
   -b "$task_root/why3-extract/usr/share/why3:/usr/share/why3" \

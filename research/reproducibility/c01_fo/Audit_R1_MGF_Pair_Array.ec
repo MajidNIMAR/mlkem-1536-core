@@ -1,0 +1,4 @@
+require import R1_MGF_Pair_Array.
+print R1_MGF_Pair_Array.unsigned_pair_products_mkseq.
+print R1_MGF_Pair_Array.signed_pair_products_mkseq.
+print R1_MGF_Pair_Array.signed_conv_from_lists.

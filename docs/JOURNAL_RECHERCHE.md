@@ -1,5 +1,31 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — contrôle du rejeu public du lot composé
+
+Le commit public `461a47b` a terminé avec les contrôles du moteur et la
+reproductibilité Windows verts, mais le rejeu EasyCrypt s'est arrêté sur
+`R1_MGF_Zip` : le lanceur public n'exposait pas `DistrExtras`, présent dans
+la dépendance Formosa et utilisé par la capsule locale. Le chemin d'import
+est ajouté au lanceur ; le rejeu ciblé de `R1_MGF_Zip` passe. Le rejeu complet
+du prochain commit public reste à confirmer. Ce défaut de configuration
+n'est pas un verdict sur la sécurité R1.
+
+## 20 décembre 2026 — borne rationnelle formelle du bruit idéal
+
+Un théorème EasyCrypt strict, suivi d'un audit d'import, compose la MGF de la
+loi abstraite à 3 072 produits CBD(3) et un terme CBD(3) avec Markov bilatéral.
+Ses quatre égalités de moments et sa comparaison rationnelle sont explicites.
+Un lecteur Python indépendant recalcule ces valeurs en fractions exactes,
+retrouve le certificat run-004 et vérifie `δ_004 < 2^-310`. La loi abstraite
+n'est pas encore identifiée à celle du coefficient R1 complet ; SHAKE fixé et
+les avantages cryptographiques restent hors de ce résultat. **C01 concret
+reste ouvert.**
+
+Un second théorème strict et audité relie la liste signée des 256 produits
+CBD idéaux à la convolution `Array256` exacte pour une paire et un
+coefficient. Les douze paires et le terme additif ne sont pas encore
+composés dans ce lemme ; sa portée reste celle du modèle idéal.
+
 ## 20 décembre 2026 — contrôle du passage aux fonctions fixées
 
 Une revue indépendante, avec sources épinglées et lecteur vérifié,

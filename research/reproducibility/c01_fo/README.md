@@ -193,8 +193,7 @@ une liste de `n` tirages indépendants à support fini est également
 prouvée dans `R1_MGF_Recurrence.ec`, avec la finitude de CBD(3).
 `R1_MGF_Abstract_3072.ec` en déduit la MGF exacte de la loi **abstraite**
 de 3 072 produits indépendants de paires CBD(3), plus un tirage CBD(3).
-Le lien entre cette loi et le coefficient réel du jeu R1, ainsi que la
-substitution de la borne rationnelle, restent à établir.
+Le lien entre cette loi et le coefficient réel du jeu R1 reste à établir.
 `R1_Convolution_Pairing.ec` prouve l'appariement déterministe des indices
 de la convolution négacyclique. `R1_MGF_Pairing.ec` démontre que cette
 permutation conserve la loi jointe des 256 coefficients CBD(3) du second
@@ -220,8 +219,20 @@ convolutions restent à établir.
 `R1_MGF_Signed_Pair.ec` prouve maintenant que la liste des 256 produits
 signés et réindexés d'une paire CBD(3) a exactement la loi jointe de
 256 produits indépendants pour un coefficient fixé. Le passage des
-listes aux tableaux de `signed_conv`, puis aux douze paires, reste
-à prouver.
+listes aux douze paires reste à prouver.
+`R1_MGF_Pair_Array.ec` établit le passage déterministe de cette liste
+au tableau `Array256` de la convolution exacte, pour un coefficient fixé.
+Avec le lemme précédent, la loi d'une seule paire de polynômes CBD idéaux
+est ainsi raccordée à `signed_conv`. La composition des douze paires et
+du terme additif reste ouverte.
+`R1_MGF_Rational_Tail.ec` compose la MGF de la loi abstraite et Markov
+bilatéral : `256 × Pr[|coefficient| > 1799] ≤ bound`, sous quatre égalités
+de moments atomiques et une comparaison rationnelle affichées. Le lecteur
+`check_rational_tail.py` recalcule ces prémisses en fractions exactes,
+retrouve le certificat run-004 et vérifie `δ_004 < 2^-310`. La preuve
+EasyCrypt et son audit passent strictement. Le contrôle arithmétique
+Python ne démontre pas les égalités atomiques dans EasyCrypt, et cette
+loi abstraite n'est pas encore rattachée au coefficient complet de R1.
 `R1_Source_FO_Coeff_Certificate.ec` importe cette union dans le certificat
 FO source complet. Son membre droit porte désormais
 `(cap_Q+1) × (256×tail_coeff + 2^-256 + eps_N)` sous une seule prémisse

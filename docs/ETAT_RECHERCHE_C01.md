@@ -1,5 +1,19 @@
 # Current research scope and the conditional C01 argument
 
+An audited strict theorem now derives a two-sided tail bound for the
+**abstract** law of 3,072 independent CBD(3) products and one independent
+CBD(3) term. Its four atomic moment equalities and exact rational comparison
+remain visible premises in EasyCrypt. An independent Python checker enumerates
+the 64 six-bit inputs, recomputes the moments as fractions, matches the
+run-004 certificate, and verifies its `delta_004 < 2^-310` diagnostic.
+The theorem does not yet identify that abstract law with the complete R1
+coefficient distribution, nor transfer it to fixed SHAKE. **C01 concrete
+remains open.**
+Another strict, audited lemma connects the signed list for one ideal CBD(3)
+polynomial pair to the exact `Array256` convolution at a fixed coefficient.
+The twelve-pair sum and additive term are not yet identified with the
+abstract law above.
+
 A source-pinned independent review reconfirmed that the current ideal
 FO and random-permutation results do not yield a numerical bound for
 the fixed SHA3/SHAKE functions with adaptive decapsulation in exact

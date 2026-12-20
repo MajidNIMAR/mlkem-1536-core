@@ -1,5 +1,23 @@
 # Selected verification and test record
 
+Public CI run `50656663884` for commit `461a47b` ended with the Rust/source
+and Windows reproducibility jobs successful and the FO replay failed at
+`R1_MGF_Zip`: the public EasyCrypt launcher omitted Formosa's `DistrExtras`
+import directory. The launcher now exposes that directory, and a targeted
+strict local replay of `R1_MGF_Zip.ec` passes. A new complete hosted replay
+is pending; the prior run is not recorded as green.
+
+The strict `R1_MGF_Rational_Tail` source and independent import audit both
+reached 100% in a sealed capsule. Its separately replayed Python checker
+enumerated the CBD(3) marginal, recomputed product and inverse moments in
+exact fractions, matched the pinned run-004 certificate and verified the
+numeric premise of the formal theorem. This is a result for the abstract
+independent law, not for fixed SHAKE or a concrete R1 security level.
+The separate `R1_MGF_Pair_Array` source and import audit reached 100% in a
+sealed capsule; its local verifier passed independently. It identifies the
+signed product list with the actual `Array256` convolution for one pair and
+one output coefficient, without establishing the 12-pair law.
+
 A source-pinned local review of the fixed SHA3-512 and adaptive-Decaps
 transfer passed its read-only scope and arithmetic verifier. It found
 no independently justified numerical bound for exact R1 from the

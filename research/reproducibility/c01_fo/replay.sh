@@ -58,7 +58,7 @@ for name in R1_N25_Joint_List Audit_R1_N25_Joint_List R1_N25_Calendar_Law Audit_
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
-for name in R1_MGF_Signed_List Audit_R1_MGF_Signed_List R1_MGF_Signed_Conv Audit_R1_MGF_Signed_Conv R1_MGF_Signed_Pair Audit_R1_MGF_Signed_Pair R1_CPA_FO_Coeff_Instantiate Audit_R1_CPA_FO_Coeff_Instantiate; do
+for name in R1_MGF_Signed_List Audit_R1_MGF_Signed_List R1_MGF_Signed_Conv Audit_R1_MGF_Signed_Conv R1_MGF_Signed_Pair Audit_R1_MGF_Signed_Pair R1_MGF_Pair_Array Audit_R1_MGF_Pair_Array R1_MGF_Rational_Tail Audit_R1_MGF_Rational_Tail R1_CPA_FO_Coeff_Instantiate Audit_R1_CPA_FO_Coeff_Instantiate; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
@@ -610,6 +610,8 @@ fi
 echo 'PASS arbitrary-KG ideal correction coupling; concrete C01 remains open'
 python3 -I -S -B "$here/verify_cbd_independent.py" > "$workdir/verify-cbd-independent.log"
 grep -q 'PASS exact run-004 MGF and rational certificate comparison' "$workdir/verify-cbd-independent.log"
+python3 -I -S -B "$here/check_rational_tail.py" > "$workdir/check-rational-tail.log"
+grep -q 'PASS numeric premise of formal abstract-tail theorem' "$workdir/check-rational-tail.log"
 echo 'PASS pinned independent CBD law and rational-certificate comparison; concrete C01 remains open'
 
 for name in R1_Noise_Only_Deterministic Audit_R1_Noise_Only_Deterministic; do
@@ -826,7 +828,7 @@ for name in R1_N25_Joint_List Audit_R1_N25_Joint_List R1_N25_Calendar_Law Audit_
   fi
   echo "PASS $name"
 done
-for name in R1_MGF_Signed_List Audit_R1_MGF_Signed_List R1_MGF_Signed_Conv Audit_R1_MGF_Signed_Conv R1_MGF_Signed_Pair Audit_R1_MGF_Signed_Pair R1_CPA_FO_Coeff_Instantiate Audit_R1_CPA_FO_Coeff_Instantiate; do
+for name in R1_MGF_Signed_List Audit_R1_MGF_Signed_List R1_MGF_Signed_Conv Audit_R1_MGF_Signed_Conv R1_MGF_Signed_Pair Audit_R1_MGF_Signed_Pair R1_MGF_Pair_Array Audit_R1_MGF_Pair_Array R1_MGF_Rational_Tail Audit_R1_MGF_Rational_Tail R1_CPA_FO_Coeff_Instantiate Audit_R1_CPA_FO_Coeff_Instantiate; do
   log="$workdir/$name-c01-joint-cbd.log"
   if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
     echo "unexpected proof bypass declaration: $name" >&2; exit 1
@@ -900,6 +902,8 @@ require_audit_lemma source_fo_full_hash_bound "$workdir/Audit_R1_CPA_FO_Instanti
 require_audit_lemma cbd3_negacyclic_signs_iid "$workdir/Audit_R1_MGF_Signed_List-c01-joint-cbd.log"
 require_audit_lemma signed_conv_as_sumz "$workdir/Audit_R1_MGF_Signed_Conv-c01-joint-cbd.log"
 require_audit_lemma signed_pair_products_iid "$workdir/Audit_R1_MGF_Signed_Pair-c01-joint-cbd.log"
+require_audit_lemma signed_conv_from_lists "$workdir/Audit_R1_MGF_Pair_Array-c01-joint-cbd.log"
+require_audit_lemma abstract_tail_from_atom_moments "$workdir/Audit_R1_MGF_Rational_Tail-c01-joint-cbd.log"
 require_audit_lemma source_fo_coeff_hash_certificate "$workdir/Audit_R1_CPA_FO_Coeff_Instantiate-c01-joint-cbd.log"
 for name in Audit_R1_CBD_Bad_Transfer Audit_R1_CBD_Bad_Probability Audit_R1_CBD_Bad_Five_Draw_Law Audit_R1_FO_Bad_Ideal_Gap Audit_R1_FO_Actual_Law Audit_R1_Honest_Bad_Exact_Law Audit_R1_FO_Actual_Ideal_Gap Audit_R1_N25_PRG_Game Audit_R1_N_Lazy_Eager Audit_R1_N25_Lazy_Instance Audit_R1_Independent_Corr_Bad Audit_R1_Source_FO_Bad_Composed Audit_R1_Source_FO_Ideal_Certificate Audit_R1_Source_FO_Tail_Certificate; do
   if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-c01-new-bridges.log"; then
@@ -911,7 +915,7 @@ for name in Audit_R1_Bad_Union Audit_R1_Byte_Bad_Union Audit_R1_N25_Projection A
     echo "unexpected axiom or admission in $name audit" >&2; exit 1
   fi
 done
-for name in Audit_R1_N25_Joint_List Audit_R1_N25_Calendar_Law Audit_R1_N25_Joint_Game Audit_R1_N25_DList_Packing Audit_R1_CBD_IID_BitGroups Audit_R1_CBD_Sampler_Bridge Audit_R1_Convolution_Pairing Audit_R1_MGF_Markov Audit_R1_MGF_Sign Audit_R1_MGF_Factor Audit_R1_MGF_Recurrence Audit_R1_MGF_Abstract_3072 Audit_R1_MGF_Pairing Audit_R1_MGF_Zip Audit_R1_MGF_Product_Sign Audit_R1_MGF_Signed_List Audit_R1_MGF_Signed_Conv Audit_R1_MGF_Signed_Pair Audit_R1_Hash_PKE_Clone Audit_R1_CPA_Cross_Clone Audit_R1_CPA_FO_Instantiate Audit_R1_CPA_FO_Coeff_Instantiate; do
+for name in Audit_R1_N25_Joint_List Audit_R1_N25_Calendar_Law Audit_R1_N25_Joint_Game Audit_R1_N25_DList_Packing Audit_R1_CBD_IID_BitGroups Audit_R1_CBD_Sampler_Bridge Audit_R1_Convolution_Pairing Audit_R1_MGF_Markov Audit_R1_MGF_Sign Audit_R1_MGF_Factor Audit_R1_MGF_Recurrence Audit_R1_MGF_Abstract_3072 Audit_R1_MGF_Pairing Audit_R1_MGF_Zip Audit_R1_MGF_Product_Sign Audit_R1_MGF_Signed_List Audit_R1_MGF_Signed_Conv Audit_R1_MGF_Signed_Pair Audit_R1_MGF_Pair_Array Audit_R1_MGF_Rational_Tail Audit_R1_Hash_PKE_Clone Audit_R1_CPA_Cross_Clone Audit_R1_CPA_FO_Instantiate Audit_R1_CPA_FO_Coeff_Instantiate; do
   if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-c01-joint-cbd.log"; then
     echo "unexpected axiom or admission in $name audit" >&2; exit 1
   fi
