@@ -31,6 +31,14 @@ explicitly. It keeps both CPA terms, rejection and the other FO costs.
 The resource-indexed PKE and
 rejection advantages, a bound for fixed SHA3/SHAKE and the executed
 Rust engine are not established. **Concrete C01 remains open.**
+A strict, audited R1 clone of the hashed-matrix PKE CPA theorem now
+uses the rank-six R1 algebra, ideal CBD(3) distribution and R1 codecs.
+It proves pointwise equality of the model's `kg`, `enc` and `dec`
+operators and retains two matrix-hardness and two seed-expansion
+advantages as explicit terms. The equality between this clone's CPA
+experiment and the two CPA experiments inside the FO certificate is
+not yet proved; none of those four advantages is numerically bounded
+for the fixed engine.
 A pinned review of a recent tighter QROM FO theorem found a possible
 research route, but its FO variant, reduction resources and correction
 premise have not been instantiated for exact R1. It does not change the
@@ -99,6 +107,11 @@ An audited union theorem now links the exact `ByteBadSigned` game to
 when each coefficient event is bounded by `tail`, with no independence
 assumption across coefficients. The per-coefficient MGF/Markov bound
 is still the open probabilistic step.
+An audited source lemma now identifies the 192-byte ideal sampler's
+entire signed coefficient list with 256 independent CBD(3) draws,
+including the actual `Array192`/`cbd3_coeff` model. It does not yet
+factor the moment of the 25-polynomial convolution or transfer the
+law to fixed SHAKE output.
 An audited source corollary substitutes this exact union into the full
 classical FO inequality, leaving a single per-coefficient tail premise
 and all other FO terms explicit. It assigns no numerical tail value.
@@ -149,8 +162,13 @@ advantage value remain premises, not established properties of SHAKE.
 A strict, audited theorem now shows that the 25 scheduled calls to an
 ideal lazy `N` oracle have the same probability as their evaluations
 in a total ideal-function table. It proves nonce injectivity and the
-exact repeated-address rule. The joint projection of that table to
-`Ideal25` remains open; this theorem assigns no value to `eps_N`.
+exact repeated-address rule. A separate strict theorem projects that
+table onto any distinct address list with independent output draws;
+its R1 calendar instance covers the 12+13 addresses when the seeds
+are distinct and the 13 unique addresses when they coincide. The
+complete game equality to `Ideal25`, including output packing and the
+collision branch, remains open. These theorems assign no value to
+`eps_N`.
 A separate
 source-pinned paper analysis identifies a narrower
 correction route through a deterministic noise event and contextual

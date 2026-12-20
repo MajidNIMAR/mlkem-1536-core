@@ -47,13 +47,28 @@ index pairing; its read-only verifier passed. Another local strict
 capsule proves the joint projection of an ideal function on a
 duplicate-free address list; its verifier also passed. Neither
 capsule has yet been composed into the complete R1 coefficient law or
-the 25-address `Ideal25` game, and neither is in the hosted replay.
+the 25-address `Ideal25` game. The generic list theorem is now in the
+public replay. A further strict source and import audit proved its
+12+13 R1 calendar instance for distinct seeds and the 13-address
+collision branch; the capsule verifier passed independently. The
+complete `N25Total=Ideal25` game equality remains open.
 A further local capsule passed strict source compilation and import
 audit for `192` uniform bytes to `256` IID CBD(3) coefficients through
 the exact little-endian bit order. Its sealed verifier was rerun
 independently. The final identification with `R1_Sampler_Core.cbd3_coeff`
-on `Array192`, and the coefficient MGF factorization, remain open;
-the capsule is not yet in the hosted replay.
+on `Array192` now passed a separate strict source and import audit:
+`dbytes192_signed_iid` gives the joint 256-coefficient CBD(3) law for
+the ideal model, and its sealed verifier was rerun independently.
+The coefficient MGF factorization remains open. The generic IID capsule
+is now in the public replay. The public commit
+`41666cf` contains these two generic theorems; its hosted run was in
+progress at this update.
+A separate local R1 hashed-PKE clone passed strict EasyCrypt source
+compilation (122/122) and import audit (11/11). The source pins the
+four CPA distinguishing games, proves pointwise `kg/enc/dec` model
+equalities and preserves all inherited axioms explicitly. Its source
+hash manifest was checked independently. The cross-clone CPA game
+equality and numerical advantage bounds remain open.
 A source-pinned, counter-read local note factors the 25-output gap
 into three explicit primitive games and passes its arithmetic reader.
 Its game equalities and primitive advantages are not formalized or

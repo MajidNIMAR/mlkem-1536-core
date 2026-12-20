@@ -1,0 +1,10 @@
+require import R1_CBD_Sampler_Bridge.
+print R1_CBD_Sampler_Bridge.bits_prefix_size.
+print R1_CBD_Sampler_Bridge.flat_byte_bit.
+print R1_CBD_Sampler_Bridge.sampler_bit_at_list.
+print R1_CBD_Sampler_Bridge.group6_nth_six.
+print R1_CBD_Sampler_Bridge.cbd3_six_nth.
+print R1_CBD_Sampler_Bridge.sampler_coeff_group6.
+print R1_CBD_Sampler_Bridge.byte_list_sampler_coeffs.
+print R1_CBD_Sampler_Bridge.sampler_coeff_list_iid.
+print R1_CBD_Sampler_Bridge.dbytes192_signed_iid.

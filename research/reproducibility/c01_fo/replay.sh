@@ -54,7 +54,7 @@ for name in R1_Bad_Union Audit_R1_Bad_Union R1_Byte_Bad_Union Audit_R1_Byte_Bad_
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
-for name in R1_N25_Joint_List Audit_R1_N25_Joint_List R1_CBD_IID_BitGroups Audit_R1_CBD_IID_BitGroups; do
+for name in R1_N25_Joint_List Audit_R1_N25_Joint_List R1_N25_Calendar_Law Audit_R1_N25_Calendar_Law R1_CBD_IID_BitGroups Audit_R1_CBD_IID_BitGroups R1_CBD_Sampler_Bridge Audit_R1_CBD_Sampler_Bridge R1_Hash_PKE_Clone Audit_R1_Hash_PKE_Clone; do
   cp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
   cmp "$here/$name.ec" "$workdir/formosa-libjade/proofs/mlkem/security/$name.ec"
 done
@@ -806,7 +806,7 @@ for name in R1_Bad_Union Audit_R1_Bad_Union R1_Byte_Bad_Union Audit_R1_Byte_Bad_
   fi
   echo "PASS $name"
 done
-for name in R1_N25_Joint_List Audit_R1_N25_Joint_List R1_CBD_IID_BitGroups Audit_R1_CBD_IID_BitGroups; do
+for name in R1_N25_Joint_List Audit_R1_N25_Joint_List R1_N25_Calendar_Law Audit_R1_N25_Calendar_Law R1_CBD_IID_BitGroups Audit_R1_CBD_IID_BitGroups R1_CBD_Sampler_Bridge Audit_R1_CBD_Sampler_Bridge R1_Hash_PKE_Clone Audit_R1_Hash_PKE_Clone; do
   log="$workdir/$name-c01-joint-cbd.log"
   if grep -Eq '^[[:space:]]*(axiom|admit|abort)[[:space:]]' "$here/$name.ec"; then
     echo "unexpected proof bypass declaration: $name" >&2; exit 1
@@ -849,8 +849,16 @@ require_audit_lemma byte_bad_signed_union "$workdir/Audit_R1_Byte_Bad_Union-c01-
 require_audit_lemma n25_lazy_total_prob "$workdir/Audit_R1_N25_Projection-c01-union-projection.log"
 require_audit_lemma source_fo_coeff_certificate "$workdir/Audit_R1_Source_FO_Coeff_Certificate-c01-union-projection.log"
 require_audit_lemma dfun_proj_list "$workdir/Audit_R1_N25_Joint_List-c01-joint-cbd.log"
+require_audit_lemma addresses25_unique "$workdir/Audit_R1_N25_Calendar_Law-c01-joint-cbd.log"
+require_audit_lemma total_table_25_distinct "$workdir/Audit_R1_N25_Calendar_Law-c01-joint-cbd.log"
+require_audit_lemma total_table_13_collision "$workdir/Audit_R1_N25_Calendar_Law-c01-joint-cbd.log"
 require_audit_lemma byte_list_to_cbd_iid "$workdir/Audit_R1_CBD_IID_BitGroups-c01-joint-cbd.log"
 require_audit_lemma byte_bit_at "$workdir/Audit_R1_CBD_IID_BitGroups-c01-joint-cbd.log"
+require_audit_lemma dbytes192_signed_iid "$workdir/Audit_R1_CBD_Sampler_Bridge-c01-joint-cbd.log"
+require_audit_lemma r1_kg_eq "$workdir/Audit_R1_Hash_PKE_Clone-c01-joint-cbd.log"
+require_audit_lemma r1_enc_eq "$workdir/Audit_R1_Hash_PKE_Clone-c01-joint-cbd.log"
+require_audit_lemma r1_dec_eq "$workdir/Audit_R1_Hash_PKE_Clone-c01-joint-cbd.log"
+require_audit_lemma main_theorem "$workdir/Audit_R1_Hash_PKE_Clone-c01-joint-cbd.log"
 for name in Audit_R1_CBD_Bad_Transfer Audit_R1_CBD_Bad_Probability Audit_R1_CBD_Bad_Five_Draw_Law Audit_R1_FO_Bad_Ideal_Gap Audit_R1_FO_Actual_Law Audit_R1_Honest_Bad_Exact_Law Audit_R1_FO_Actual_Ideal_Gap Audit_R1_N25_PRG_Game Audit_R1_N_Lazy_Eager Audit_R1_N25_Lazy_Instance Audit_R1_Independent_Corr_Bad Audit_R1_Source_FO_Bad_Composed Audit_R1_Source_FO_Ideal_Certificate Audit_R1_Source_FO_Tail_Certificate; do
   if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-c01-new-bridges.log"; then
     echo "unexpected axiom or admission in $name audit" >&2; exit 1
@@ -861,7 +869,7 @@ for name in Audit_R1_Bad_Union Audit_R1_Byte_Bad_Union Audit_R1_N25_Projection A
     echo "unexpected axiom or admission in $name audit" >&2; exit 1
   fi
 done
-for name in Audit_R1_N25_Joint_List Audit_R1_CBD_IID_BitGroups; do
+for name in Audit_R1_N25_Joint_List Audit_R1_N25_Calendar_Law Audit_R1_CBD_IID_BitGroups Audit_R1_CBD_Sampler_Bridge Audit_R1_Hash_PKE_Clone; do
   if grep -Eq '^[[:space:]]*(axiom|admit)[[:space:]]' "$workdir/$name-c01-joint-cbd.log"; then
     echo "unexpected axiom or admission in $name audit" >&2; exit 1
   fi

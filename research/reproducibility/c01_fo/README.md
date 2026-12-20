@@ -121,8 +121,11 @@ idéale totale `N25Total`. Son audit est rejoué strictement. La projection
 `R1_N25_Joint_List.ec` prouve maintenant que la projection d'une fonction
 idéale totale sur toute liste d'adresses distinctes a exactement la loi
 de tirages indépendants. Son audit est inclus dans le rejeu strict. La
-preuve doit encore être instanciée sur les calendriers R1 de 12 et 13
-appels, avec le cas de collision des graines traité séparément.
+preuve `R1_N25_Calendar_Law.ec` instancie ce résultat sur le calendrier
+R1 de 12 et 13 appels et traite séparément le cas où les deux graines
+coïncident. Les sorties de table ont leur loi ; l'égalité du jeu entier
+`N25Total` avec `Ideal25`, y compris l'empaquetage des 25 sorties en
+vecteurs, reste ouverte.
 
 `R1_FO_Phase_Contracts.ec` transporte universellement les certificats
 Hoare et de terminaison des deux phases aux deux prémisses du théorème
@@ -172,10 +175,12 @@ le calcul rationnel ne la remplace pas dans EasyCrypt.
 `R1_CBD_IID_BitGroups.ec` prouve que 192 octets uniformes donnent 1 536
 bits indépendants, puis 256 groupes indépendants de six bits et 256
 coefficients CBD(3) indépendants. Il fixe également l'ordre des bits
-dans chaque octet. Son audit est rejoué strictement. Le raccord final
-au tableau `Array192` du modèle et la factorisation MGF du coefficient
-de convolution restent à établir ; la borne numérique ne découle pas
-de ce seul théorème.
+dans chaque octet. Son audit est rejoué strictement.
+`R1_CBD_Sampler_Bridge.ec` relie ensuite cette liste au tableau
+`Array192` utilisé par `R1_Seeded_Correction.dbytes192` et prouve la
+loi jointe CBD(3) des 256 coefficients signés du modèle. La
+factorisation MGF du coefficient de convolution reste à établir ; la
+borne numérique ne découle pas de ces seuls théorèmes.
 `R1_Source_FO_Coeff_Certificate.ec` importe cette union dans le certificat
 FO source complet. Son membre droit porte désormais
 `(cap_Q+1) × (256×tail_coeff + 2^-256 + eps_N)` sous une seule prémisse
@@ -454,7 +459,18 @@ avantages du PKE ou du rejet aux ressources induites, ni le passage
 
 `R1_Ring.ec` fixe `q=7681` et le quotient par `X^256+1`. `R1_PKE_Algebra.ec` fixe le rang 6 et les équations de génération, chiffrement et déchiffrement ; son lemme de bruit annule le produit matrice–secret. `R1_PKE_Semantics.ec` compose ces équations avec les tailles sérialisées et la suite de nonces R1. Le second clone FO utilise ces fonctions définies, et `Audit_R1_PKE_FO.ec` les importe séparément.
 
-Les fonctions d'expansion et d'échantillonnage, le hachage de la clé publique et le rejet restent **déclarés**. Les nouveaux modules `R1_ByteCodec.ec`, `R1_RingCodec.ec`, `R1_VectorCodec.ec`, `R1_Quantize.ec`, `R1_PolyCompression.ec`, `R1_MessageCodec.ec`, `R1_PKE_Codec_Semantics.ec` et `R1_FO_Codec_Adapter.ec` définissent les codecs mathématiques, leurs allers-retours et le résidu de compression. Ils n'établissent ni le transfert probabiliste des graines, ni la conformité du code Rust ou du binaire. Il manque également la totalité de l'échantillonneur, une borne de correction pour les sorties effectives et les avantages CPA/COR au budget induit. Le modèle QROM et les fonctions fixées ne sont pas couverts par ce lot.
+Les fonctions d'expansion et d'échantillonnage, le hachage de la clé publique et le rejet restent **déclarés**. Les nouveaux modules `R1_ByteCodec.ec`, `R1_RingCodec.ec`, `R1_VectorCodec.ec`, `R1_Quantize.ec`, `R1_PolyCompression.ec`, `R1_MessageCodec.ec`, `R1_PKE_Codec_Semantics.ec` et `R1_FO_Codec_Adapter.ec` définissent les codecs mathématiques, leurs allers-retours et le résidu de compression. Ils n'établissent ni le transfert probabiliste des graines, ni la conformité du code Rust ou du binaire. Il manque encore le raccord complet de l'échantillonnage, une borne de correction pour les sorties effectives et les avantages CPA/COR au budget induit. Le modèle QROM et les fonctions fixées ne sont pas couverts par ce lot.
+
+`R1_Hash_PKE_Clone.ec` instancie maintenant le théorème CPA du PKE à
+matrice issue d'une graine sur le rang 6, l'anneau R1, la loi idéale
+CBD(3) et les codecs R1. Il démontre les égalités point par point de
+`kg`, `enc` et `dec` avec le PKE algébrique R1. Son audit imprime le
+théorème et les trois égalités. La borne conserve séparément deux
+avantages de réseau et deux avantages d'expansion des graines, sans
+leur attribuer de valeur. L'égalité du jeu CPA de ce clone avec les
+deux jeux CPA du certificat CCA reste à démontrer ; les interfaces
+`kg_expand`, `uniform_poly` et `noise_poly` ne sont toujours pas les
+fonctions SHA3/SHAKE fixées dans cette preuve.
 
 ## Rencontre pré-défi : portée du lemme
 

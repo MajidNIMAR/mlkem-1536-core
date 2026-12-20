@@ -54,14 +54,29 @@ pas encore que les 192 octets uniformes de chaque polynôme induisent
 la loi CBD(3) indépendante requise pour le moment calculé. Une autre
 capsule privée, rejouée strictement, prouve la projection d'une
 fonction idéale totale sur toute liste d'adresses distinctes ; son
-instanciation au calendrier complet de 25 sorties reste à finir.
+instanciation au calendrier de 12+13 sorties distinctes et au cas de
+collision est maintenant scellée et auditée séparément. L'égalité du
+jeu entier `N25Total` avec `Ideal25` reste à prouver.
 Le raccord intermédiaire des octets a ensuite été prouvé dans une
 capsule EasyCrypt scellée et auditée : 192 octets uniformes donnent
 1 536 bits indépendants, puis 256 coefficients CBD(3) indépendants.
 Le lecteur de cette capsule a été relancé indépendamment avec succès.
-L'identification finale de cette représentation par listes au
-`cbd3_coeff` appliqué à `Array192`, et la factorisation du moment de
-la convolution, restent à prouver ; `δ_004` reste conditionnel.
+Une capsule suivante, également scellée et auditée, identifie la loi
+jointe des 256 coefficients signés obtenus par `cbd3_coeff` sur le
+tirage `Array192` du modèle à 256 CBD(3) indépendants. Son lecteur a
+passé après contre-vérification. La factorisation du moment de la
+convolution reste à prouver ; `δ_004` reste conditionnel.
+Les deux preuves génériques ont été publiées au commit `41666cf` avec
+leur rejeu ; sa CI était en cours au moment de cette note. Le
+calendrier exact est intégré à la prochaine livraison.
+
+Une capsule privée distincte instancie strictement le théorème CPA
+`MLWE_PKE_Hash` aux paramètres R1 et démontre les égalités point par
+point de `kg`, `enc` et `dec` avec le PKE algébrique R1. Son audit
+imprime ces lemmes et la réduction en quatre avantages, sans les
+chiffrer. L'égalité de son jeu CPA avec celui utilisé dans la borne
+CCA reste ouverte. La capsule ne qualifie ni SHA3/SHAKE fixées ni le
+binaire Rust.
 
 Une note privée, contre-lue et munie d'un lecteur de sources et
 d'arithmétique, factorise sur papier le saut de correction vers 25
