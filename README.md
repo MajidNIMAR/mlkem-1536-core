@@ -39,15 +39,17 @@ evidence needed to examine its evolution.
 
 ## Project checkpoint — 20 December 2026
 
-A renewed audit found that the historical QROM/RC1 proof package had
-two composition links needing review. A corrected full-interface ideal
-oracle adapter now passes a sealed verifier and independent audit; the
-quantum prechallenge composition remains open. Its proposed wrapper
-also exceeds the historical H7 reduction budget, so a newly costed
-premise would be required even if that composition is proved. Its previous complete
-conditional characterization is therefore suspended; the verified
-classical source results and ideal calculations retain their stated
-scope. This is a proof-scope correction, not an engine failure.
+A renewed audit withdrew the historical QROM/RC1 completeness claim:
+its full-oracle and prechallenge links were not established at the old
+resource budget. A corrected ideal-oracle adapter and a prechallenge
+coupling now pass sealed checks. A source-pinned paper composition and
+exact-arithmetic replay recover a bound below the illustrative RC1
+target **only if** a new, larger resource-indexed hardness premise H7′
+holds, alongside the declared ideal-oracle and dispatch assumptions.
+An internal counter-review found no new mismatch in that scope; it is
+not a machine-checked proof of every quantum hybrid or an external audit.
+The old H7 premise does not imply H7′, and no independent bound for H7′
+is established. This is a proof-scope correction, not an engine failure.
 
 A strict theorem now bounds the PKE correction game for every
 terminating message choice made after seeing an honest key by
@@ -55,10 +57,10 @@ terminating message choice made after seeing an honest key by
 worst-message selector and bounds its game. A third strict proof identifies
 that game's probability with the QROM theorem's expected maximum over
 honest keys, messages and fresh encryption randomness. These results
-still depend on three unbounded primitive-game gaps. A separate
-review found a QROM FO bound whose message term avoids an arithmetic
-obstacle in an earlier bound, but its construction and costs are not yet
-instantiated for R1. The fixed SHA3/SHAKE and native PKE assumptions
+still depend on three unbounded primitive-game gaps. The separate
+`2^-128` stress test for a tighter FO inequality remains a diagnostic;
+the new conditional composition addresses the distinct RC1 `2^-32`
+target. The fixed SHA3/SHAKE and native PKE assumptions
 remain open. **Concrete C01 is open; R1 is experimental.**
 
 An independent source audit has isolated the two remaining

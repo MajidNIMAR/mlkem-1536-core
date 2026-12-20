@@ -7,6 +7,15 @@ standardization remains to be established through further cryptanalysis
 and review. No NIST certification,
 formal constant-time guarantee or production-security claim is made.
 
+The December C01 audit now has a strict source-model proof of the
+worst-message PKE correction expectation. A separately checked paper
+composition gives a favorable **ideal QROM** result only under a new
+resource-indexed hardness premise H7′ and the declared model and cost
+conventions. H7′ has no independent numerical justification in the
+reviewed native evidence, and no theorem here transfers the result to
+the fixed SHA3/SHAKE functions used by R1. The earlier conditional claim
+under the smaller H7 budget remains withdrawn. **Concrete C01 is open.**
+
 ## Current assurance boundary
 
 The `M` numbers identify work packages, not versions or certification levels.
@@ -14,8 +23,8 @@ M10 remains the delivered engine reference. M15 is the historical public
 replay lot pinned to its original source commit. M23 is the latest numbered
 engine qualification cycle; M28 is the latest numbered C01 research cycle.
 Post-M28 blocks, the 20–21 November 2026 C01/R2 studies and the 10 December
-R2 parameter campaign are unnumbered. The December campaign is the newest
-work. **Concrete C01 is still open; R1 is experimental.**
+R2 parameter campaign are unnumbered. The 20 December C01 proof audit is the
+newest work. **Concrete C01 is still open; R1 is experimental.**
 
 The December [R2 selection protocol](docs/PROTOCOLE_SELECTION_R2.md) was
 published before new resistance acquisitions. Its local correction screen

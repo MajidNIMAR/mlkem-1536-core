@@ -2,23 +2,27 @@
 
 **20 décembre 2026 — réexamen du dossier QROM/RC1.** Une contre-lecture
 du témoin exécutable et du compte de ressources historiques a trouvé
-un raccord de l'interface publique complète qui n'est pas encore
-établi par les pièces conservées. La préphase quantique du jeu exact
-demande également une composition distincte à vérifier. Le verdict
-antérieur de complétude conditionnelle est suspendu en attendant ces
-preuves. Les certificats classiques et les calculs idéaux restent
+un raccord de l'interface publique complète qui n'était pas établi
+par les pièces conservées. La préphase quantique du jeu exact demandait
+également une composition distincte. Le verdict antérieur sous H7 est
+retiré. Les certificats classiques et les calculs idéaux restent
 valides dans leurs portées. Aucun défaut du moteur n'est établi.
 **C01 concret reste ouvert.**
 
 Un adaptateur réversible corrigé pour l'interface idéale `G` complète
 a ensuite passé un contrôle fini scellé et une relecture indépendante,
 y compris les adresses RC1 invalides. Son coût d'appels correspond à la
-carte M12 sous la convention de dispatch annoncée. Il répare ce raccord
-local, sans établir encore la composition avec la préphase quantique.
-Le wrapper envisagé pour cette préphase ajoute de la mémoire au
-réducteur ; une contre-vérification de la carte M14 montre que l'ancienne
-hypothèse H7 ne couvre plus le budget résultant. Sa borne de probabilité
-idéale favorable ne suffit pas à rétablir l'ancien checkpoint.
+carte M12 sous la convention de dispatch annoncée. Un couplage distinct
+traite ensuite la véritable préphase quantique avec Décaps classique.
+Le wrapper ajoute de la mémoire au réducteur ; la carte M14 montre que
+l'ancienne hypothèse H7 ne couvre plus huit ressources. Une composition
+sur papier, des calculs rationnels rejoués et une contre-lecture interne
+retrouvent un majorant inférieur au repère RC1 `2^-32` **sous la nouvelle
+hypothèse** H7′ au budget élargi, la correction idéale et les conventions
+d'oracles et de coûts déclarées. Ce n'est pas une preuve assistée entière
+des hybrides quantiques. Une revue native séparée ne justifie pas
+indépendamment la valeur exigée pour H7′ ; les fonctions SHA3/SHAKE fixées
+restent hors de cette composition. **C01 concret reste ouvert.**
 
 **20 décembre 2026 — audit indépendant de l'instanciation fixée.** Neuf
 sources primaires et locales ont été épinglées et relues pour les six
@@ -34,6 +38,12 @@ examinées ne suffisent pas, en général, à déduire le saut passif conjoint.
 Sa combinatoire exacte est vérifiée ; sa borne de requêtes est un argument
 papier. Ce modèle synthétique ne vise ni R1 ni SHA3 fixé.
 **C01 concret reste ouvert.**
+
+Une [preuve récente au niveau binaire pour Kyber-1024](https://google-deepmind.github.io/code-verification/Tier-2___-definitions/Computational___Specifications___/Computational.Specifications.Assumptions.Kyber1024Correct/)
+conserve elle-même un écart explicite entre les fonctions SHA3/SHAKE
+fixées et le bruit idéal. Cette source ne porte pas sur R1 ; elle confirme
+qu'une preuve de code, même poussée jusqu'au binaire, ne chiffre pas à
+elle seule le saut de distribution qui manque encore ici.
 
 **20 décembre 2026 — entrée de correction pour le théorème FO quantique.**
 Un nouveau théorème EasyCrypt audité borne le jeu de correction PKE

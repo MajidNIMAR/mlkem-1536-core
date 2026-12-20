@@ -1,21 +1,22 @@
 # Current research scope and the conditional C01 argument
 
-A renewed audit of the historical QROM/RC1 composition found that its
-executable witness does not yet cover the full public oracle interface
-claimed by the report. The later resource ledger alone does not close
-that proof step. A separate composition for a quantum prechallenge
-phase is also under review. A corrected full-interface ideal `G`
-adapter now passes its sealed finite verifier and an independent
-source/cost audit, resolving the local oracle-dispatch issue under the
-declared RC1 conventions. The quantum prechallenge composition is still
-unestablished. A quantitative wrapper review shows that the historical
-H7 resource card does not cover the enlarged reduction budget; its
-probability-only checkpoint cannot be reused without a new premise.
-The earlier "complete conditional QROM"
-characterization remains suspended.
-The classical source certificates and ideal arithmetic keep their
-stated scope. This is a proof-scope finding, not an R1 break.
-**Concrete C01 remains open.**
+A renewed audit withdrew the historical QROM/RC1 completeness claim:
+its executable witness did not cover the full public oracle interface,
+and the true quantum prechallenge phase needed a separate coupling.
+A corrected complete ideal `G` adapter, the prechallenge coupling and
+their finite verifiers now pass. A source-pinned paper composition and
+exact-arithmetic replay give an upper bound below the illustrative
+RC1 `2^-32` target **conditional on** a new H7′ hardness premise at the
+enlarged resource vector, the declared M12 dispatch convention and the
+ideal-oracle theorem conditions. A separate internal counter-review
+found no new mismatch in this limited scope; it is not a full
+proof-assistant verification of the quantum hybrids or an external audit.
+The old H7 resource card fails to cover eight enlarged coordinates.
+No independent analysis establishes `Adv_MLWE7(H7′)≤2^-92` at this vector;
+earlier attack-cost screens do not bound every admissible adversary.
+The former claim under old H7 remains withdrawn. The classical source
+certificates and ideal calculations retain their stated scope. This is
+a proof-scope finding, not an R1 break. **Concrete C01 remains open.**
 
 The strict, import-audited `R1_Duman_Delta_Conditional` proves a
 universal correctness-game bound for every terminating adversarial
@@ -29,19 +30,21 @@ is symbolic, and the three primitive gaps have no numeric
 bound for the fixed instance. **Concrete C01 remains open.**
 
 A source-pinned [QROM FO theorem screen](https://opencryptology.org/2021/1351/versions/20240114T061328Z.pdf)
-now includes adaptive classical
-Decaps in its exact query count and provides a conditional numerical
-diagnostic in the ideal-oracle model. Its oracle-role mapping, PKE
-correctness quantity, induced CPA resource vector and fixed-function
-transfer have not been established for exact R1. One published
+includes adaptive classical Decaps in its query count and a conditional
+diagnostic in the ideal-oracle model. Its PKE correctness quantity is
+now linked to the strict expected-maximum theorem above; its remaining
+oracle roles, CPA resources and fixed-function transfer are not
+instantiated for exact R1. One published
 inequality also cannot certify a bias below `2^-128` with this 256-bit
 message space, even with zero CPA and correction terms; that is a
 limitation of that bound, not an R1 attack. A second source-pinned
 [FO theorem](https://opencryptology.org/2024/777/versions/20260428T172000Z.pdf)
-avoids that arithmetic floor, but uses different key-derivation roles
-and leaves its PKE advantage, resource map and fixed-function transfer
-unestablished for R1. Its `2^-128` illustration is a stress test, not
-the existing RC1 `2^-32` target. **Concrete C01 remains open.**
+avoids that arithmetic floor. The new conditional ideal composition
+uses this GLX route, an explicit graph adapter and the H7′ resource
+card for the **different** RC1 `2^-32` target. Its PKE advantage at H7′
+and fixed-function transfer remain unestablished. The earlier `2^-128`
+illustration is a stress test, not an R1 security result.
+**Concrete C01 remains open.**
 
 An independent read-only audit replayed the five sealed certificates,
 checked their public copies and recomputed the rational gate. It found

@@ -4,20 +4,25 @@
 
 Une contre-lecture de la chaîne QROM/RC1 antérieure a identifié un
 raccord non couvert par son témoin exécutable pour l'interface publique
-complète, ainsi qu'une composition à confirmer pour la préphase quantique.
+complète, ainsi qu'une composition manquante pour la préphase quantique.
 Le compte de ressources ne prouve pas à lui seul ces raccords. Le verdict
-de complétude conditionnelle est donc suspendu jusqu'à une construction
-vérifiée. Les certificats classiques et les calculs idéaux conservent
+de complétude conditionnelle sous H7 est retiré. Les certificats classiques
+et les calculs idéaux conservent
 leur portée. Aucun défaut de R1 n'est déduit. **C01 concret reste ouvert.**
 
 Un adaptateur corrigé de l'oracle `G` idéal complet a ensuite passé son
 vérificateur scellé et une relecture indépendante, y compris les bords
 d'adressage RC1 et les comptes d'appels. Ce résultat ferme le raccord
-local de distribution et de dispatch ; la composition QROM avec une vraie
-préphase et les hypothèses quantitatives restent à établir. Une
-contre-vérification du wrapper de préphase montre que son coût mémoire
-agrandit le budget du réducteur au-delà de l'ancienne hypothèse H7.
-La marge de probabilité idéale seule ne rétablit donc pas le repère RC1.
+local de distribution et de dispatch. Un couplage distinct couvre ensuite
+la vraie préphase quantique avec Décaps classique, sous les hypothèses
+d'oracles idéaux et de message frais déclarées. Une contre-vérification
+du wrapper montre que son coût mémoire agrandit le budget au-delà de H7.
+Une composition sur papier et son calcul rationnel rejoué donnent une
+borne inférieure au repère RC1 **si** H7′ tient au nouveau budget, avec
+les conventions de dispatch et de correction idéale annoncées. Une
+contre-lecture interne n'a pas trouvé de nouvelle divergence dans cette
+portée. H7′ n'est pas justifiée par une borne native indépendante ; les
+fonctions fixées restent ouvertes. **C01 concret reste ouvert.**
 
 ## 20 décembre 2026 — audit indépendant des fonctions fixées
 
