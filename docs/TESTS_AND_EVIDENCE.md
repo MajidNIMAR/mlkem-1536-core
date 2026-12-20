@@ -1,5 +1,31 @@
 # Selected verification and test record
 
+Public CI run `50668678239` for commit `7e34f06` completed successfully:
+the conditional FO proof replay, both Rust platform jobs, the R1 source
+contract check and the historical M15 replay all passed. This run covers
+the prior ideal coefficient event publication; the newly sealed whole-game
+proofs below are queued for the next export.
+
+`R1_MGF_Ideal_Correction` and its import audit passed strict EasyCrypt
+replay in a sealed capsule, and its independent verifier passed. The
+theorems transport any fixed coefficient event to the abstract law,
+apply a union bound to all 256 coefficients, and bound the ideal
+`BadAlone` event under the displayed rational comparison. The exact
+fraction reader confirms the run-004 comparison and `delta_004 < 2^-310`.
+Fixed SHA3/SHAKE and native IND-CCA advantages are not bounded here.
+
+`R1_N25_Ideal25_Final` passed strict EasyCrypt source replay (300/300)
+and an independent import audit (100%). Its sealed capsule verifier
+passed. It equates the actual-address 25-output total ideal N bad-event
+probability with sequential `Ideal25`, including exact seed-collision
+aliasing and the real KG seed derivation. It gives no fixed-SHAKE bound.
+
+`R1_MGF_Five_Law` and its import audit passed strict EasyCrypt replay in
+a sealed capsule. Its independent verifier passed and found no admitted
+or axiom-backed theorem. For each coefficient, the exact five-draw ideal
+R1 noise has the abstract twelve-block correction law. The whole-game
+event and fixed-function transfer are separate.
+
 `R1_MGF_Byte25_Event` and its import audit passed strict EasyCrypt replay
 in a sealed capsule, and its independent verifier passed. For any one
 coefficient and any Boolean event, it equates the 25-block ideal byte

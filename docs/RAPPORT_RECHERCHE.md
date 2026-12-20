@@ -2,16 +2,19 @@
 
 **20 décembre 2026 — chaîne de loi idéale approfondie.** Le rejeu strict
 relie désormais la table idéale à une liste conditionnelle puis aux
-tirages typés, en conservant la branche de collision. Un autre certificat
+tirages typés puis au programme `Ideal25`, en conservant la branche de
+collision et sa loi exacte. Un autre certificat
 relie, par coefficient, le programme séquentiel des 25 blocs d'octets
 idéaux au calcul sur cinq tirages CBD(3), pour tout événement sur ce
 coefficient. L'identité déterministe de ce
-calcul avec la somme signée de douze blocs est prouvée. La loi abstraite
+calcul avec la somme signée de douze blocs est prouvée, et une nouvelle
+preuve auditée établit l'égalité de leurs lois dans le jeu idéal. La loi abstraite
 de cette somme dispose d'une borne MGF conditionnelle, dont les moments
 sont formalisés et dont la comparaison rationnelle est vérifiée par un
-lecteur exact. Le passage final de la loi des cinq tirages à la somme
-abstraite, celui du jeu typé au programme `Ideal25`, les primitives
-fixes et les avantages aux ressources induites restent ouverts.
+lecteur exact. Un nouveau certificat strict et audité transporte cette
+borne au mauvais événement de correction entier dans le jeu idéal, sous
+la comparaison rationnelle explicite. Le transfert aux primitives fixées et les
+avantages aux ressources induites restent ouverts.
 **C01 concret reste ouvert.**
 
 Le rejeu public FO du commit `ec27f09` a réussi intégralement, avec les

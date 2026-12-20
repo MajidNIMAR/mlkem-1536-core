@@ -50,11 +50,13 @@ that the prechallenge Decaps log exceeds `q`. The proof states its
 adversary termination premises explicitly; source files and separate
 import audits are included for replay.
 
-This is a bound for one ideal-oracle game hop. The sampler laws and a
-numerical failure bound for the seeded R1 construction, resource-indexed
-PKE and rejection assumptions, fixed SHA3/SHAKE functions, and the
-Rust-engine security claim remain open. **Concrete C01 remains open;
-R1 is experimental.**
+This is a bound for one ideal-oracle game hop. Audited proofs now cover
+several ideal sampler laws, the per-coefficient R1 noise calculation, and
+the finite moments used by an ideal whole-game correction bound. A
+numerical failure bound for seeded R1,
+resource-indexed PKE and rejection assumptions, fixed SHA3/SHAKE
+functions, and the Rust-engine security claim remain open. **Concrete
+C01 remains open; R1 is experimental.**
 
 A separately checked equality now couples the CCA games of the two FO
 clones while retaining `R1OracleKEM` and each clone's own ideal oracle.

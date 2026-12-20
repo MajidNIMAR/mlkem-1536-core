@@ -1,5 +1,34 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — borne de correction du jeu idéal
+
+Une capsule EasyCrypt stricte et auditée relie le programme idéal à
+25 blocs d'octets, puis à la loi de 3 072 produits CBD(3) par coefficient.
+L'union des 256 événements donne une borne du mauvais événement idéal
+de correction. Le théorème substitue les moments finis et conserve la
+comparaison rationnelle comme prémisse explicite ; un lecteur indépendant
+la vérifie en fractions exactes pour `run-004`. Le vérificateur de capsule
+passe. SHA3/SHAKE fixés et les avantages de résistance demeurent ouverts ;
+**C01 concret reste ouvert.**
+
+## 20 décembre 2026 — raccord intégral des 25 sorties idéales
+
+Une capsule EasyCrypt stricte et auditée prouve l'égalité de probabilité
+du mauvais événement entre le jeu à fonction N idéale totale et le
+programme séquentiel `Ideal25`. Elle couvre les adresses exactes 12 + 13,
+les alias en cas de collision et la graine KG telle que dérivée par R1.
+Le vérificateur de capsule passe. Le transfert à SHAKE fixé reste ouvert ;
+**C01 concret reste ouvert.**
+
+## 20 décembre 2026 — loi complète d'un coefficient idéal R1
+
+Une capsule EasyCrypt stricte et auditée prouve, pour chaque coefficient,
+que le calcul des cinq tirages CBD(3) indépendants de R1 a exactement la
+loi de la somme abstraite à douze blocs utilisée par la borne rationnelle.
+Le vérificateur de capsule passe. Le théorème est limité au jeu idéal ;
+le corollaire sur l'événement entier est en préparation et les fonctions
+fixées restent ouvertes. **C01 concret reste ouvert.**
+
 ## 20 décembre 2026 — événement sur un coefficient idéal et rejeu public
 
 Une capsule EasyCrypt stricte et auditée transporte tout événement booléen

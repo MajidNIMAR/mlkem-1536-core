@@ -6,20 +6,26 @@ proves that the sequential 25-block ideal byte program has, at each
 coefficient, exactly the law of the five-draw CBD(3) calculation, including
 the probability of every Boolean event on that coefficient. The
 deterministic R1 coefficient calculation is also identified with twelve
-signed product blocks and an additive term. The probability law of that
-five-draw calculation as the abstract twelve-block sum remains open.
+signed product blocks and an additive term. A further strict, audited
+theorem proves that the five-draw coefficient has exactly the abstract
+twelve-block law under ideal independent draws. A strict audited
+corollary now applies it to every coefficient and the entire ideal
+`BadAlone` correction event, with the finite-moment rational comparison
+retained as an explicit premise.
 
 A separate strict, audited chain equates the total-function 25-output
 event with a conditional list game, then equates that list event with
 the typed 25/13-draw law. The exact collision aliases are retained and
 no uniformity of the key-expansion seed is assumed. The final typed-law
-link to the sequential `Ideal25` program remains open.
+link to the sequential `Ideal25` program is now strict, audited and sealed.
+The theorem gives exact bad-event probability equality between `N25Total`
+and `Ideal25` under a total ideal N function. It does not bound fixed SHAKE.
 
 A strict, audited theorem now shows that twelve independent ideal CBD(3)
 polynomial pairs plus the independent additive CBD(3) term have exactly
-the abstract coefficient law used by the rational tail. The remaining
-mathematical link is the probability law from the five-draw coefficient
-calculation to that twelve-block sum.
+the abstract coefficient law used by the rational tail. The five-draw
+coefficient law is now linked to that twelve-block sum by
+`R1_MGF_Five_Law` under ideal independent draws.
 Fixed SHAKE and native cryptographic advantages remain
 separate obligations. **Concrete C01 remains open.**
 
@@ -32,13 +38,14 @@ as exact fractions, matches the run-004 certificate, and verifies
 `delta_004 < 2^-310` at the selected point. The EasyCrypt corollary keeps
 the rational comparison as an explicit premise; the reader checks it
 outside EasyCrypt.
-The theorem does not yet identify that abstract law with the complete R1
-coefficient distribution, nor transfer it to fixed SHAKE. **C01 concrete
-remains open.**
+The ideal R1 coefficient and whole-game bad-event laws are now connected
+by `R1_MGF_Ideal_Correction`. The rational premise is checked by exact
+Python arithmetic outside EasyCrypt; fixed SHAKE remains unbounded.
+**C01 concrete remains open.**
 Another strict, audited lemma connects the signed list for one ideal CBD(3)
 polynomial pair to the exact `Array256` convolution at a fixed coefficient.
-The twelve-pair abstract sum is established above; the byte-block game
-connection remains open.
+The twelve-pair abstract sum and its byte-block game connection are now
+established in the ideal independent model.
 
 A source-pinned independent review reconfirmed that the current ideal
 FO and random-permutation results do not yield a numerical bound for
