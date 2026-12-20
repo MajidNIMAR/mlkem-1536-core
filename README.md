@@ -38,6 +38,14 @@ evidence needed to examine its evolution.
 
 ## Project checkpoint — 20 December 2026
 
+The public [source-game proof](research/reproducibility/c01_fo/README.md)
+now connects the genuine prechallenge CCA game to the published
+ideal-oracle game. Under an explicit termination premise, it bounds
+their success-probability difference by an event whose probability is
+still unproved for the source game. Independent import audits and a
+sealed local review checked this exact scope. This does not establish a
+fixed-function security bound or close concrete C01.
+
 The public [matrix-game replay](research/reproducibility/c01_matrix_game/README.md)
 checks a conditional one-key coupling between the source matrix sampler
 and its bounded mathematical model, including adaptive Decaps responses.

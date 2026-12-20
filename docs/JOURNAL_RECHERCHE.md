@@ -1,5 +1,18 @@
 # Journal de recherche — KEM 1536
 
+## 20 décembre 2026 — borne de l'écart du jeu CCA source
+
+Une capsule EasyCrypt scellée et contre-lue compose la préphase réelle,
+les deux variantes de l'oracle de décapsulation et le jeu CCA mathématique
+R1 avec la même fonction idéale. Sous terminaison explicite des procédures
+adverses, l'écart de probabilité de succès est majoré par la probabilité
+d'un événement défini dans le jeu. Les sources passent 192 et 122
+obligations ; les audits d'import en passent 5 et 6. La probabilité de
+cet événement n'est pas encore bornée dans le jeu source. Les fonctions
+fixées et le binaire restent hors de ce théorème ; **C01 concret reste
+ouvert**.
+
+
 ## 20 décembre 2026 — raccord de la préphase au jeu source
 
 Un nouveau certificat EasyCrypt, scellé et contre-lu, relie le jeu CCA

@@ -1,5 +1,13 @@
 # Current research scope and the conditional C01 argument
 
+An independently checked EasyCrypt capsule now bounds the difference
+between the genuine prechallenge CCA game and the published ideal-oracle
+game by an explicit bad-event probability. The source proofs passed 192
+and 122 obligations, and their separate import audits passed 5 and 6.
+The theorem assumes lossless adversary procedures. The event probability,
+the fixed SHA3/SHAKE functions and the Rust implementation are not covered
+by a numerical security conclusion. **Concrete C01 remains open.**
+
 Scope statement updated 20 December 2026. **MLKEM-1536 Core** develops the
 working experimental profile `KEM1536-DEV-Q7681-R1`, with six polynomials
 of 256 coefficients. The number 1536 counts coefficients; it is not a

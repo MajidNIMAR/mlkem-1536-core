@@ -1,5 +1,18 @@
 # Rapport de recherche — MLKEM-1536 Core, KEM à six blocs de 256 coefficients
 
+**20 décembre 2026 — écart du jeu CCA source sous fonction idéale.**
+Un nouveau certificat EasyCrypt, scellé et contre-lu, assemble le jeu à
+préphase authentique et la version FO publiée : sous une hypothèse
+explicite de terminaison de l'adversaire, leur écart de probabilité de
+succès est majoré par un événement précis du jeu idéal. Les deux sources
+et leurs audits d'import passent respectivement 192, 122, 5 et 6
+obligations. Le [rejeu public](../research/reproducibility/c01_fo/README.md)
+contient désormais ces fichiers. La probabilité de l'événement, les
+avantages du PKE aux ressources composées, le passage à SHA3/SHAKE
+fixées et le rattachement au binaire ne sont pas établis par cette
+preuve. **C01 concret reste ouvert.**
+
+
 **20 décembre 2026 — raccord formel du jeu source et de la préphase.**
 Une capsule EasyCrypt scellée et contre-lue, désormais ajoutée au
 [rejeu public](../research/reproducibility/c01_fo/README.md), prouve

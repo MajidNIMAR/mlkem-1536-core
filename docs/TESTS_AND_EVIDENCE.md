@@ -1,5 +1,13 @@
 # Selected verification and test record
 
+The new [source-game gap replay](../research/reproducibility/c01_fo/README.md)
+passed 192 and 122 EasyCrypt obligations, with 5 and 6 independent import
+obligations. A sealed local capsule and a separate read-only review checked
+the precise scope: an ideal-oracle game difference bounded by an event
+whose probability is still open. It provides no concrete C01 verdict.
+The preceding public commit `261e46b` passed all five GitHub CI jobs.
+
+
 Documentation updated 20 December 2026 for `KEM1536-DEV-Q7681-R1`.
 The construction and Rust engine are experimental. Concrete security
 qualification C01 remains open. This page reports what was checked and how

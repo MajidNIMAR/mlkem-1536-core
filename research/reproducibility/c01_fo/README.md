@@ -1,5 +1,13 @@
 # Rejeu EasyCrypt de l'argument FO typé
 
+Le rejeu inclut désormais un couplage du jeu CCA source avec la vraie
+préphase de l'adversaire. Sous une prémisse explicite de terminaison de
+ses deux procédures, `source_gap_bound` majore l'écart de probabilité de
+succès entre ces jeux par un événement du jeu idéal qu'il reste à
+chiffrer. Les deux fichiers de preuve passent 192 et 122 obligations ;
+leurs audits d'import séparés en passent 5 et 6. Le résultat ne donne
+aucune borne IND-CCA pour SHA3/SHAKE fixées ni pour le moteur Rust.
+
 Ce lot rejoue la preuve générique FO publiée par [Almeida et al.](https://eprint.iacr.org/2024/843), puis vérifie des adaptateurs pour le profil expérimental R1 : tailles et types, algèbre de la PKE, codecs 13/5/1 bits et énumération bornée des messages. Les audits importent les théorèmes depuis un second fichier : cette étape détecte notamment une preuve laissée ouverte à la fin d'un clone. Le modèle de traces à deux phases ancien reste séparé du jeu FO source ; le nouveau raccord du jeu source à une préphase abstraite est décrit ci-dessous.
 
 Le script compile aussi le [contrôle KEM R1](../c01_kem_control/README.md),
