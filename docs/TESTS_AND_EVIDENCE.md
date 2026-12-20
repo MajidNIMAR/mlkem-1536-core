@@ -13,6 +13,10 @@ review confirm that the alternative message term can pass a stronger
 the required PKE/resource/fixed-function premises remain open. The
 screen's private verifier checked source pins and exact arithmetic;
 it is not a proof of R1 security.
+An initial transcription of the published formula misplaced a factor
+under a square root. The private calculation and independent review
+were corrected and replayed against the primary PDF. Earlier
+illustrative numbers are superseded; the qualitative scope is unchanged.
 
 A private, source-pinned QROM FO applicability capsule passed its
 independent verifier. It checks the theorem's combined query count,

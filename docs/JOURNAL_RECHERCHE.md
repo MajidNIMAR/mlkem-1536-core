@@ -13,6 +13,10 @@ Une seconde lecture du théorème FO de Ge–Liao–Xue trouve une borne dont
 le terme de message évite le plancher arithmétique de la première voie
 pour le stress test `2^-128`. Ses rôles de dérivation de clé diffèrent
 de R1, et les ressources PKE et les fonctions fixées restent à raccorder.
+Une première transcription avait placé trop de facteurs sous une racine ;
+le calcul et la relecture ont été corrigés d'après le PDF primaire avant
+de retenir cette conclusion qualitative. Les valeurs illustratives
+initiales sont annulées dans la capsule privée, sans changement du verdict.
 Ce test est distinct de la cible conditionnelle RC1 `2^-32`.
 **C01 concret reste ouvert.**
 
